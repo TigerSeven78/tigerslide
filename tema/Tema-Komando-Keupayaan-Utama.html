@@ -1,0 +1,106 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tema Komando · Keupayaan Utama TigerScan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070e;--ink:#eef3ff;--sub:#9aa8c4;--mute:#5d6b88;--or:#ff8a1f;--em:#f2c069;--cy:#4fd2ff;--ln:rgba(255,138,31,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#vp{position:fixed;inset:0;display:grid;place-items:center}
+#st{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:
+ radial-gradient(900px 600px at 12% 88%,rgba(255,120,20,.20),transparent 60%),
+ radial-gradient(900px 520px at 92% 8%,rgba(60,140,255,.16),transparent 60%),
+ linear-gradient(180deg,#060b18,#03050b)}
+/* grid & imbasan */
+.grid{position:absolute;inset:0;background:linear-gradient(rgba(120,160,255,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(120,160,255,.06) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:radial-gradient(1200px 800px at 50% 50%,#000 30%,transparent 85%);mask:radial-gradient(1200px 800px at 50% 50%,#000 30%,transparent 85%)}
+.imbas{position:absolute;left:0;right:0;height:220px;top:-220px;background:linear-gradient(180deg,transparent,rgba(255,138,31,.04) 70%,rgba(255,170,80,.14) 99%,transparent);animation:imbas 7s linear infinite;pointer-events:none}
+@keyframes imbas{to{top:1080px}}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 260px 60px #000;pointer-events:none}
+.bucu{position:absolute;width:44px;height:44px;border:2px solid var(--ln)}
+.bucu.a{left:28px;top:28px;border-right:0;border-bottom:0}.bucu.b{right:28px;top:28px;border-left:0;border-bottom:0}
+.bucu.c{left:28px;bottom:28px;border-right:0;border-top:0}.bucu.d{right:28px;bottom:28px;border-left:0;border-top:0}
+/* bar atas */
+.atas{position:absolute;left:96px;right:96px;top:48px;display:flex;align-items:center;gap:22px;font:600 15px Oxanium,sans-serif;letter-spacing:.32em;color:var(--sub)}
+.atas .gr{flex:1;height:1px;background:linear-gradient(90deg,var(--ln),rgba(255,138,31,.05));position:relative}
+.atas .gr::after{content:"";position:absolute;left:0;top:-3px;width:120px;height:7px;background:repeating-linear-gradient(90deg,var(--or) 0 2px,transparent 2px 10px);opacity:.7}
+.jenama{display:flex;align-items:center;gap:14px;color:var(--ink)}
+.jenama i{width:46px;height:46px;border-radius:50%;background:url(data:image/webp;base64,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) center/cover;box-shadow:0 0 0 2px rgba(242,192,105,.6),0 0 24px rgba(255,138,31,.45)}
+.jenama b{font:800 20px Oxanium,sans-serif;letter-spacing:.14em}
+.jenama small{display:block;font:600 10px Oxanium,sans-serif;letter-spacing:.5em;color:var(--em)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3dff9a;box-shadow:0 0 12px #3dff9a;animation:kelip 1.6s infinite}
+@keyframes kelip{50%{opacity:.25}}
+/* tajuk */
+.tj{position:absolute;left:96px;top:118px;width:620px}
+.tj .k{font:700 16px Oxanium,sans-serif;letter-spacing:.42em;color:var(--or)}
+.tj h1{margin-top:14px;font:800 84px/0.95 Oxanium,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.tj h1 span{display:block;background:linear-gradient(180deg,#ffd08a,#ff8a1f 70%,#d8641a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,138,31,.35))}
+.tj p{margin-top:22px;padding-left:18px;border-left:3px solid var(--or);font:600 21px/1.5 Inter,sans-serif;color:#c9d4ea;max-width:560px}
+/* telefon wayar */
+.fon{position:absolute;left:270px;top:515px;width:220px;height:420px;transform:perspective(1400px) rotateY(18deg) rotateX(6deg);transform-style:preserve-3d}
+.fon .bd{position:absolute;inset:0;border-radius:40px;border:2px solid rgba(255,170,90,.85);box-shadow:0 0 30px rgba(255,138,31,.35),inset 0 0 30px rgba(255,138,31,.15);background:linear-gradient(160deg,rgba(255,138,31,.08),rgba(10,16,32,.85))}
+.fon .sk{position:absolute;inset:12px;border-radius:30px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(79,210,255,.06) 0 2px,transparent 2px 6px),linear-gradient(170deg,#0b1a36,#050a16);display:grid;place-items:center;text-align:center;font:700 13px Oxanium,sans-serif;letter-spacing:.3em;color:#7fa6d6;border:1px solid rgba(79,210,255,.25)}
+.fon .pl{position:absolute;left:50%;top:22px;width:70px;height:20px;margin-left:-35px;border-radius:12px;background:#000;border:1px solid rgba(255,170,90,.5);z-index:2}
+.fon .lp{position:absolute;left:-30px;right:-30px;bottom:-46px;height:50px;border-radius:50%;border:2px solid rgba(255,138,31,.5);transform:rotateX(75deg);box-shadow:0 0 40px rgba(255,138,31,.35)}
+.fon .lp::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1.5px dashed rgba(79,210,255,.5);animation:pusing 9s linear infinite}
+@keyframes pusing{to{transform:rotate(360deg)}}
+.fon .sinar{position:absolute;left:12px;right:12px;top:12px;height:80px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,rgba(79,210,255,.25),transparent);animation:sinar 3.2s ease-in-out infinite}
+@keyframes sinar{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(310px);opacity:0}}
+/* senarai */
+.ls{position:absolute;left:780px;right:96px;top:128px;bottom:110px;display:flex;flex-direction:column;gap:12px}
+.it{position:relative;flex:1 1 0;min-height:0;display:grid;grid-template-columns:96px 300px 1fr;align-items:center;padding:0 30px 0 0;opacity:0;transform:translateX(80px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.it::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));background:linear-gradient(90deg,rgba(255,138,31,.14),rgba(18,28,52,.78) 22%,rgba(12,20,40,.62));border:0}
+.it::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px),0 0,2px 2px,2px calc(100% - 27px),27px calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 27px,calc(100% - 27px) 2px,2px 2px);background:linear-gradient(90deg,rgba(255,138,31,.9),rgba(255,138,31,.15) 40%,rgba(79,210,255,.25));opacity:.55;transition:opacity .4s}
+.it>*{position:relative;z-index:1}
+.it.nampak{opacity:1;transform:none}
+.it.baru::after{opacity:1}
+.it.baru .no{color:transparent;-webkit-text-stroke:0;background:linear-gradient(180deg,#ffd08a,#ff8a1f);-webkit-background-clip:text;background-clip:text}
+.it .sapu{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));overflow:hidden}
+.it .sapu::before{content:"";position:absolute;top:0;bottom:0;width:30%;left:-35%;background:linear-gradient(100deg,transparent,rgba(255,200,140,.22),transparent)}
+.it.baru .sapu::before{animation:sapu 1.2s .15s ease-out}
+@keyframes sapu{to{left:110%}}
+.no{font:800 46px Oxanium,sans-serif;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(255,170,90,.8);letter-spacing:.02em}
+.nm{font:700 25px/1.15 Oxanium,sans-serif;letter-spacing:.01em;padding-right:20px;border-right:1px solid rgba(255,138,31,.3)}
+.nm small{display:block;margin-top:6px;font:600 11px Oxanium,sans-serif;letter-spacing:.32em;color:var(--or)}
+.hr{padding-left:26px;font:500 16.5px/1.45 Inter,sans-serif;color:#c3cde2}
+.hr b{color:var(--em);font-weight:700}
+.ruang{position:absolute;right:26px;top:50%;margin-top:-28px;display:none}
+/* bawah */
+.bwh{position:absolute;left:96px;right:96px;bottom:46px;display:flex;align-items:center;gap:20px;font:600 13px Oxanium,sans-serif;letter-spacing:.3em;color:var(--mute)}
+.bwh .bar{flex:1;height:4px;background:rgba(255,255,255,.07);position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.bwh .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--or),#ffd08a);box-shadow:0 0 14px var(--or);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bwh b{color:var(--ink);font-weight:700}
+.bwh kbd{font:700 12px Oxanium,sans-serif;color:var(--ink);border:1px solid rgba(255,138,31,.5);padding:4px 9px;letter-spacing:.1em}
+/* masuk */
+.tj,.fon,.atas{animation:masuk 1.2s cubic-bezier(.2,.8,.2,1) both}
+.fon{animation-delay:.35s}
+@keyframes masuk{from{opacity:0;filter:blur(10px);transform:translateY(24px)}}
+.fon{animation-name:masukF}
+@keyframes masukF{from{opacity:0;filter:blur(10px);transform:perspective(1400px) rotateY(60deg) rotateX(6deg)}}
+</style></head><body>
+<div id="vp"><div id="st">
+<div class="grid"></div><div class="imbas"></div><div class="vig"></div>
+<i class="bucu a"></i><i class="bucu b"></i><i class="bucu c"></i><i class="bucu d"></i>
+<div class="atas"><span class="dot"></span><span>AGENDA [00] · [00.1]</span><span class="gr"></span><div class="jenama"><i></i><div><b>TIGERSCAN</b><small>SMART INSPECTION</small></div></div></div>
+<div class="tj"><div class="k">// TAKLIMAT KEUPAYAAN</div><h1>Keupayaan Utama<span>TigerScan</span></h1><p>Periksa di lapangan. Rekod serta-merta. Kaitkan setiap maklumat.</p></div>
+<div class="fon"><div class="bd"></div><div class="sk">TANGKAPAN<br>SKRIN<br>(MASUKKAN)</div><div class="sinar"></div><div class="pl"></div><div class="lp"></div></div>
+<div class="ls">
+<div class="it"><span class="sapu"></span><span class="no">01</span><div class="nm">Bacaan Automatik daripada Gambar<small>IMBAS</small></div><div class="hr">Dokumen, plat kenderaan dan barangan dibaca sistem, jadi pegawai tidak perlu menaip panjang. Pegawai tetap menyemak dan mengesahkan setiap maklumat sebelum disimpan.</div></div>
+<div class="it"><span class="sapu"></span><span class="no">02</span><div class="nm">Padanan Rekod Lama<small>PADAN</small></div><div class="hr">Semasa imbasan, sistem menyemak sama ada orang (No. KP), kenderaan (No. plat) atau barangan (No. siri) pernah direkod. Pegawai boleh terus menggunakan rekod sedia ada.</div></div>
+<div class="it"><span class="sapu"></span><span class="no">03</span><div class="nm">Link Analisis<small>KAIT</small></div><div class="hr">Setiap sesi menghubungkan tempat, orang, kenderaan, barangan, aktiviti dan pegawai, jadi kaitan antara rekod dapat dikesan: siapa bersama siapa, kenderaan mana, di mana dan bila.</div></div>
+<div class="it"><span class="sapu"></span><span class="no">04</span><div class="nm">Bukti Lokasi dan Masa<small>SAHKAN</small></div><div class="hr">Rekod hanya boleh diambil dalam <b>radius 50 m</b> dari Tempat pemeriksaan, ditambah ketepatan GPS. Masa direkod dan masa dihantar disimpan. Penghantaran lewat lebih 3 jam ditanda <b>LEWAT</b>.</div></div>
+<div class="it"><span class="sapu"></span><span class="no">05</span><div class="nm">Berfungsi Tanpa Internet<small>LUAR TALIAN</small></div><div class="hr">Di kawasan tiada liputan, pemeriksaan disimpan dalam telefon secara terenkripsi, kemudian dihantar apabila internet pulih. Peringatan dipaparkan untuk sesi yang belum dihantar.</div></div>
+<div class="it"><span class="sapu"></span><span class="no">06</span><div class="nm">Penghantaran Pantas<small>HANTAR</small></div><div class="hr">Selepas Submit, pemeriksaan dihantar di belakang. Pegawai boleh terus memulakan pemeriksaan baharu tanpa menunggu.</div></div>
+<div class="it"><span class="sapu"></span><span class="no">07</span><div class="nm">Pelbagsi Agensi dan Organisasi<small>AKSES</small></div><div class="hr">Setiap pengguna hanya melihat data dalam skop organisasi dan peranannya.</div></div>
+
+</div>
+<div class="bwh"><span><b id="ki">00</b> / 07 KEUPAYAAN</span><span class="bar"><i id="br"></i></span><span><kbd>SPACE</kbd> &nbsp;SETERUSNYA</span></div>
+</div></div>
+<script>
+(function(){var st=document.getElementById('st'),it=[].slice.call(document.querySelectorAll('.it')),n=0;
+function sk(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')';}addEventListener('resize',sk);sk();
+var AC=null;function bunyi(f){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.4);}catch(e){}}
+function p(){it.forEach(function(x,i){x.classList.toggle('nampak',i<n);x.classList.toggle('baru',i===n-1);});document.getElementById('ki').textContent=('0'+n).slice(-2);document.getElementById('br').style.width=(n/it.length*100)+'%';}
+function ke(d){var m=Math.max(0,Math.min(it.length,n+d));if(m!==n){n=m;p();if(d>0)bunyi(520+n*40);}}
+addEventListener('keydown',function(e){if(e.key===' '||e.key==='ArrowRight'||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();ke(1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){ke(-1);}else if(e.key==='Home'){n=0;p();}else if(e.key==='End'){n=it.length;p();}});
+document.getElementById('vp').addEventListener('click',function(e){ke(e.clientX<innerWidth*.2?-1:1);});
+if(/semua/.test(location.search)){n=it.length;p();}else p();})();
+</script></body></html>
