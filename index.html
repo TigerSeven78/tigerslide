@@ -670,6 +670,27 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* ===== Video ===== */
 .ts-vid{display:block;width:100%;height:100%;border-radius:18px;background:#0a1838;object-fit:contain}
 .ts-vbox{box-shadow:0 40px 90px rgba(10,24,56,.25)}
+/* ===== Telefon titanium (bingkai CSS untuk tangkapan skrin) ===== */
+.ts-fon{position:absolute;width:400px;height:810px;border-radius:66px;padding:13px;background:linear-gradient(135deg,#f4f6f9,#9aa3b2 18%,#e9edf2 34%,#7d8697 52%,#dfe4ea 70%,#8e97a6 88%,#f2f4f7);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 0 5px rgba(40,50,70,.25),0 60px 90px -30px rgba(11,36,99,.55),0 20px 40px -20px rgba(11,36,99,.4)}
+.ts-fon::before{content:"";position:absolute;right:-5px;top:210px;width:5px;height:96px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,#8e97a6,#d9dee5)}
+.ts-fon::after{content:"";position:absolute;left:50%;bottom:-70px;width:440px;height:60px;margin-left:-220px;border-radius:50%;background:radial-gradient(ellipse,rgba(11,36,99,.28),transparent 70%);filter:blur(4px)}
+.ts-fon .lyr{position:relative;height:100%;border-radius:54px;overflow:hidden;background:linear-gradient(170deg,#13234d,#0a1430);box-shadow:inset 0 0 0 2px #05080f}
+.ts-fon .lyr img{display:block;width:100%;height:100%;object-fit:cover}
+.ts-fon .lyr .kosong{height:100%;display:grid;place-items:center;text-align:center;padding:30px;color:#c9d3ea;font-weight:800;font-size:20px;letter-spacing:.18em;line-height:1.6}
+.ts-fon .pulau{position:absolute;left:50%;top:26px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#05080f;z-index:2}
+/* ===== Senarai bernombor (gaya panel kanan Agenda Taklimat) ===== */
+.ts-ls{position:absolute;display:flex;flex-direction:column;gap:14px}
+.ts-ls>div>.kaca>.kaca-in{display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:6px;align-items:start;padding:18px 26px}
+.ts-ls .nom{width:44px;height:44px;font-size:20px;border-radius:12px;grid-row:span 3}
+.ts-ls .nm{font-weight:800;font-size:25px;color:var(--navy);line-height:1.25;padding-top:7px}
+.ts-ls .hr{font-weight:600;font-size:18px;line-height:1.45;color:var(--sub)}
+.ts-ls .st{justify-self:start}
+.ts-ls.padat{gap:10px}.ts-ls.padat>div>.kaca>.kaca-in{padding:12px 22px}.ts-ls.padat .nm{font-size:22px;padding-top:4px}.ts-ls.padat .hr{font-size:16px}.ts-ls.padat .nom{width:38px;height:38px;font-size:17px}
+.ts-ls.padat{gap:9px}
+.ts-ls.padat>div{flex:1 1 0;min-height:0}.ts-ls.padat>div>.kaca{height:100%}
+.ts-ls.padat>div>.kaca>.kaca-in{height:100%;align-content:center;padding:8px 22px;row-gap:3px;overflow:hidden}
+.ts-ls.padat .nm{font-size:21px;padding-top:0}.ts-ls.padat .hr{font-size:15.5px;line-height:1.38}.ts-ls.padat .nom{align-self:center;grid-row:span 2}
 </script>
 <script type="text/plain" id="tplRun">/* ===== Masa jalan tayangan TigerSlide (dibenam dalam fail eksport) =====
    CFG = {mula, semua, auto, sfx, muzik}
@@ -959,7 +980,7 @@ function slaidHtml(s,i){
     var n=Math.max(1,it.length),W=Math.min(360,Math.floor(1620/n)-30);
     h=kp+'<div class="ts-rail"><i></i></div>';
     it.forEach(function(c,ci){
-      var x=150+(n===1?810:ci*1620/(n-1)),pos=(ci%2?'bawah':'atas');
+      var mg=Math.min(400,W/2+70),x=n===1?960:mg+ci*(1920-2*mg)/(n-1),pos=(ci%2?'bawah':'atas');
       h+='<div class="ts-nd '+pos+'" style="left:'+Math.round(x)+'px;--w:'+W+'px"><div'+lk()+'><span class="dot"></span>'+(c.tg?'<div class="tg">'+esc(c.tg)+'</div>':'')+'<div class="kc">'+kad(c,null,ci===n-1)+'</div></div></div>';
     });
   }else if(s.j==='orbit'){
