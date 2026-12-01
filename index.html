@@ -219,6 +219,15 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
   </div>
 </div></div>
 
+<div class="mdl" id="mCara" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mCaraT">
+  <h3 id="mCaraT">Guna gambar slaid asal</h3>
+  <p id="mCaraP"></p>
+  <div class="f">
+    <button class="btn pri" type="button" id="cTukar" style="height:auto;padding:12px 16px;flex-direction:column;align-items:flex-start;white-space:normal;text-align:left"><b>Tukar jadi slaid TigerSlide</b><span style="font-weight:600;font-size:13px;opacity:.85">Teks dibaca dari gambar, kemudian disusun semula dalam gaya Spatial Glass. Boleh disunting.</span></button>
+    <button class="btn" type="button" id="cGambar" style="height:auto;padding:12px 16px;flex-direction:column;align-items:flex-start;white-space:normal;text-align:left"><b>Kekalkan sebagai gambar penuh</b><span style="font-weight:600;font-size:13px;color:var(--mute)">Gambar dipaparkan besar dalam bingkai kaca, tanpa diubah.</span></button>
+  </div>
+</div></div>
+
 <div class="mdl" id="mPadam" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mPadamT">
   <h3 id="mPadamT">Padam slaid ini?</h3>
   <p id="mPadamP"></p>
@@ -861,6 +870,7 @@ function borang(){
   else if(s.j==='gambar'){h+=kepala(s)+'<div class="fld"><span>Gambar</span><div class="imgbox">'+(s.img?'<img src="'+s.img+'" alt="Gambar slaid">':'')+
       '<button type="button" class="btn kecil" data-act="img">'+(s.img?'Tukar gambar':'Muat naik gambar')+'</button>'+
       (s.img?'<button type="button" class="btn kecil" data-act="kabur">Kaburkan</button><button type="button" class="btn kecil" data-act="rmimg">Buang</button>':'')+'</div><small>Tajuk boleh dikosongkan supaya gambar lebih besar.</small></div>'+
+      (s.img?'<button type="button" class="btn pri" data-act="tukar"><svg viewBox="0 0 24 24"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>Tukar gambar ini jadi slaid (baca teks)</button>':'')+
       (s.img&&!s.kabur?'<p class="hint">Pastikan nama, No. KP, plat, telefon dan lokasi sudah dikaburkan.</p>':'')+inp('kap','Kapsyen (pilihan)',s.kap,'','Letak &lt;em&gt;…&lt;/em&gt; untuk perkataan emas.');}
   else if(s.j==='petikan'){h+=inp('k','Kicker (pilihan)',s.k,'AGENDA 08 · 08.1')+ta('q','Petikan',s.q,'')+inp('who','Sumber petikan',s.who,'cth: PEGAWAI LAPANGAN','Jangan letak nama penuh atau No. KP.');}
   else if(s.j==='tajuk'){h+=kepala(s)+ta('lead','Ayat pengenalan (muncul selepas ketik)',s.lead,'');}
@@ -922,6 +932,12 @@ $('form').addEventListener('click',function(e){
   else if(a==='img'){pilihGambar();return;}
   else if(a==='rmimg'){s.img='';s.iw=s.ih=0;}
   else if(a==='kabur'){bukaKabur();return;}
+  else if(a==='tukar'){
+    b.disabled=true;b.lastChild.textContent='Sedang membaca teks…';var idx=S.cur;caraBaca='';
+    gambarKeSlaid(s.img,s.imp||'gambar',idx+1).then(function(ns){ns.lt=s.lt||'perak';S.slaid.splice(idx,1,ns);S.cur=idx;semua(true);setTimeout(function(){stat('Gambar ditukar jadi slaid '+JN[ns.j]+' (dibaca menggunakan '+caraBaca+'). Semak teks dan fakta. Guna "Salin slaid" dahulu jika mahu simpan gambar asal.','ok');},600);})
+      .catch(function(e){b.disabled=false;b.lastChild.textContent='Tukar gambar ini jadi slaid (baca teks)';stat(e.message||'Teks tidak dapat dibaca.','bad');});
+    return;
+  }
   borang();pratonton();simpan();
 });
 
@@ -1148,6 +1164,7 @@ async function dariPdf(f){
     var pg=await doc.getPage(i),v=pg.getViewport({scale:1}),sc=1400/Math.max(v.width,v.height),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');
     c.width=Math.round(vp.width);c.height=Math.round(vp.height);var cx2=c.getContext('2d');cx2.fillStyle='#fff';cx2.fillRect(0,0,c.width,c.height);
     await pg.render({canvasContext:cx2,viewport:vp}).promise;
+    if(CARA==='tukar'){try{out.push(await pdfKeSlaid(pg,c.toDataURL('image/jpeg',.85),f.name,i));continue;}catch(e){salahLuar.push('Halaman '+i+': '+e.message);}}
     out.push({id:uid(),j:'gambar',k:'SLAID ASAL '+i,t:'',e:'',kap:'',img:c.toDataURL('image/jpeg',.78),iw:c.width,ih:c.height,gm:GMK[(GMI++)%GMK.length],lt:'perak',imp:f.name});
   }
   return out;
@@ -1166,7 +1183,9 @@ async function importSatu(f){
   if((f.type||'').indexOf('image/')===0||/^(jpe?g|png|gif|webp|bmp|heic|heif|avif)$/.test(ext)){
     var g=await kecilP(await bacaUrl(f),1100,.8);
     if(!g)throw new Error('Gambar "'+n+'" tidak dapat dibaca oleh pelayar ini.'+(/hei[cf]/.test(ext)?' Format HEIC: tukar kepada JPG dahulu, atau pilih gambar terus dari galeri telefon.':''));
-    return [{id:uid(),j:'gambar',k:'',t:'',e:'',kap:'',img:g.img,iw:g.iw,ih:g.ih,gm:GMK[(GMI++)%GMK.length],lt:'perak',imp:n}];
+    var gs={id:uid(),j:'gambar',k:'',t:'',e:'',kap:'',img:g.img,iw:g.iw,ih:g.ih,gm:GMK[(GMI++)%GMK.length],lt:'perak',imp:n};
+    if(CARA!=='tukar')return [gs];
+    try{return [await gambarKeSlaid((await kecilP(await bacaUrl(f),1600,.85)||g).img,n,1)];}catch(e){salahLuar.push(e.message);return [gs];}
   }
   if(ext==='pptx')return dariPptx(f);
   if(ext==='docx')return dariDocx(f);
@@ -1181,9 +1200,133 @@ async function importSatu(f){
   return dariTeks(t,n);
 }
 
+/* ---------- tukar gambar / PDF slaid asal kepada slaid TigerSlide sebenar ----------
+   Di claude.ai: Claude membaca gambar (lebih tepat, faham susunan).
+   Di tempat lain (GitHub Pages / fail): OCR Tesseract (Bahasa Melayu + Inggeris) dalam pelayar. */
+LIB.tess='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+var sampleFn=null,ocrW=null;
+try{ if(window.claude&&window.claude.use) window.claude.use('sample').then(function(x){sampleFn=x;}).catch(function(){}); }catch(e){}
+function keBlob(d){var p=d.split(','),m=(p[0].match(/:(.*?);/)||[])[1]||'image/jpeg',b=atob(p[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:m});}
+var ARAHAN='Gambar ini ialah satu slaid pembentangan (Bahasa Melayu). Baca SEMUA teks pada slaid dan susun semula sebagai JSON sahaja, tanpa penerangan lain.\n'+
+ 'Peraturan: salin teks TEPAT seperti dalam gambar (ejaan, angka, huruf besar). JANGAN tambah fakta, angka, nama atau ayat yang tiada dalam gambar. Abaikan logo, nombor halaman, tarikh pengaki dan teks hiasan berulang. Maksimum 6 item.\n'+
+ 'Pilih "jenis" yang paling sesuai dengan susunan slaid: tajuk (slaid tajuk / pembuka), grid (2-4 perkara setara), tangga (langkah berurutan / proses), garis (garis masa / fasa / tahun), lapisan (lapisan bertindan / hierarki), banding (perbandingan dua lajur, cth sebelum lwn selepas), akordion (5-6 perkara atau soalan-jawapan), angka (statistik / angka besar), petikan (kata-kata / petikan), mesej (satu mesej utama), skrin (senarai poin biasa).\n'+
+ 'Format: {"kicker":"teks kecil di atas tajuk jika ada","tajuk":"bahagian awal tajuk","emas":"perkataan akhir tajuk yang ditekankan (boleh kosong)","jenis":"...","lead":"ayat pengenalan jika ada","item":[{"tg":"label masa/fasa (untuk garis)","t":"tajuk item","d":"huraian item","n":"angka (untuk angka)","u":"unit"}],"kiri":"tajuk lajur kiri (banding)","kanan":"tajuk lajur kanan (banding)","petikan":"teks petikan","sumber":"sumber petikan/angka jika tertulis"}\n'+
+ 'Untuk banding, setiap item: t = teks lajur kiri, d = teks lajur kanan yang sepadan.';
+async function bacaClaude(img){
+  if(!sampleFn)throw {code:'tiada'};
+  stat('Claude sedang membaca slaid… (pertama kali, benarkan akses jika ditanya)','');
+  return await sampleFn.json(ARAHAN,{images:[keBlob(img)]});
+}
+async function bacaOcr(img){
+  var T=await pustaka('tess','Tesseract');
+  function had(p,ms){return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('masa'));},ms);})]);}
+  if(!ocrW)ocrW=await had(T.createWorker(['msa','eng'],1,{logger:function(m){if(m.status==='recognizing text')stat('Membaca teks dari gambar… '+Math.round(m.progress*100)+'%','');else if(/load/.test(m.status||''))stat('Menyediakan pembaca teks (kali pertama agak lama)…','');}}),120000);
+  var r=await had(ocrW.recognize(img),120000),seg=[];
+  function med(a){a=a.slice().sort(function(x,y){return x-y;});return a.length?a[a.length>>1]:0;}
+  (r.data.lines||[]).forEach(function(l){
+    var ws=(l.words||[]).filter(function(w){return w.confidence>30&&bersih(w.text);});if(!ws.length)return;
+    var h=med(ws.map(function(w){return w.bbox.y1-w.bbox.y0;}))||10,cur=null;
+    ws.forEach(function(w){
+      if(cur&&w.bbox.x0-cur.x1<h*1.8){cur.w.push(w);cur.x1=w.bbox.x1;}
+      else{cur={w:[w],x:w.bbox.x0,x1:w.bbox.x1};seg.push(cur);}
+    });
+  });
+  var L=[];
+  seg.forEach(function(g){
+    var t=bersih(g.w.map(function(w){return w.text;}).join(' ')).replace(/^[•●▪■◆►▸\-–—*·©@|]+\s*/,'').replace(/^(\S{1,3}\s*[|\]]\s*|\d{1,2}[\].)]?\s+)/,'').replace(/\s*[|]+\s*$/,'');
+    var hs=g.w.filter(function(w){return /[A-Za-z]/.test(w.text);}).map(function(w){return w.bbox.y1-w.bbox.y0;});
+    var huruf=(t.match(/[A-Za-z]/g)||[]).length;
+    if(t.length<2||huruf<2||huruf/t.length<.5)return;
+    L.push({t:t,h:med(hs)||10,y:Math.min.apply(null,g.w.map(function(w){return w.bbox.y0;})),x:g.x,x1:g.x1});
+  });
+  return susunBaris(L,null);
+}
+/* segmen {t,h,y,x} → {kicker, tajuk, baris[]}: tajuk = teks paling besar di separuh atas; lajur dikesan ikut x */
+function susunBaris(L,W){
+  if(!L.length)return {tajuk:'',baris:[]};
+  var maxY=Math.max.apply(null,L.map(function(l){return l.y+l.h;}))||1;
+  W=W||Math.max.apply(null,L.map(function(l){return l.x1||l.x+1;}))||1;
+  var cal=L.filter(function(l){return l.y<maxY*.45&&l.t.length>=3;}),pil=(cal.length?cal:L).reduce(function(a,b){return b.h>a.h?b:a;});
+  var tj=L.filter(function(l){return Math.abs(l.h-pil.h)<pil.h*.18&&Math.abs(l.y-pil.y)<pil.h*2.6;}).sort(function(a,b){return a.y-b.y||a.x-b.x;});
+  var tajuk=tj.map(function(l){return l.t;}).join(' '),ty=Math.min.apply(null,tj.map(function(l){return l.y;}));
+  function isK(l){return l.y<ty&&l.h<pil.h*.8&&l.t===l.t.toUpperCase();}
+  var lain=L.filter(function(l){return tj.indexOf(l)<0;});
+  var kick=lain.filter(isK).map(function(l){return l.t;}).join(' · ');
+  lain=lain.filter(function(l){return !isK(l);});
+  var multi=lain.some(function(a){return lain.some(function(b){return a!==b&&Math.abs(a.y-b.y)<a.h*.6&&Math.abs(a.x-b.x)>W*.12;});});
+  var col=function(){return 0;};
+  if(multi&&lain.length){var xs=lain.map(function(l){return l.x;}).sort(function(a,b){return a-b;}),bins=[xs[0]];xs.forEach(function(x){if(x-bins[bins.length-1]>W*.1)bins.push(x);});
+    col=function(l){var k=0;bins.forEach(function(b,i){if(l.x>=b-W*.02)k=i;});return k;};}
+  lain.sort(function(a,b){return col(a)-col(b)||a.y-b.y||a.x-b.x;});
+  var baris=[],cur=null;
+  lain.forEach(function(l){
+    var sama=cur&&col(l)===cur.c&&l.y-cur.yb<cur.h*1.1;
+    if(sama&&!cur.d&&Math.abs(l.h-cur.h)<cur.h*.2){cur.t+=' '+l.t;cur.yb=l.y+l.h;}
+    else if(sama&&!cur.d&&l.h<cur.h*.85){cur.d=l.t;cur.h=l.h;cur.yb=l.y+l.h;}
+    else if(sama&&cur.d&&Math.abs(l.h-cur.h)<cur.h*.2){cur.d+=' '+l.t;cur.yb=l.y+l.h;}
+    else{cur={t:l.t,h:l.h,yb:l.y+l.h,c:col(l)};baris.push(cur);}
+  });
+  return {kicker:kick,tajuk:tajuk,baris:baris.map(function(b){return b.d?b.t+': '+b.d:b.t;})};
+}
+/* hasil Claude (JSON) → slaid */
+function dariStruktur(o,imp,no){
+  var j=o&&o.jenis,ok=JN[j]&&j!=='gambar'&&j!=='balik'?j:null;
+  var it=(o&&o.item||[]).filter(function(x){return x&&(x.t||x.d||x.n);}).slice(0,6);
+  if(!ok){var b=[];it.forEach(function(x){b.push([x.t,x.d].filter(Boolean).join(': '));});return jadiSlaid(imp,no,[o&&o.tajuk,o&&o.emas].filter(Boolean).join(' '),[o&&o.lead].concat(b),null);}
+  var s=baru(ok);s.imp=imp;s.k=o.kicker||('SLAID ASAL '+no);s.t=o.tajuk||'';s.e=o.emas||'';
+  function lim(n){var F=ITF[ok];return it.slice(0,F?F.max:6);}
+  if(ok==='tajuk')s.lead=o.lead||it.map(function(x){return x.t||x.d;}).join('. ');
+  else if(ok==='grid'){s.lead=o.lead||'';s.kad=it.slice(0,4).map(function(x,i){return {t:x.t||'',d:x.d||'',st:'',sorot:i===1&&it.length>2};});if(!s.kad.length)s.kad=[{t:'',d:'',st:'',sorot:false}];}
+  else if(ok==='skrin'){s.ph='';s.poin=it.map(function(x){return {b:x.d?x.t:'',t:x.d||x.t||'',st:''};});}
+  else if(ok==='mesej'){s.lbl=o.kicker||'MESEJ UTAMA';s.l1=[o.tajuk,o.emas?'':''].join('')||o.lead||'';s.l2=o.emas||'';}
+  else if(ok==='petikan'){s.q=o.petikan||o.lead||o.tajuk||'';s.who=o.sumber||'';}
+  else if(ok==='banding'){s.kiri=o.kiri||'Sebelum';s.kanan=o.kanan||'Selepas';s.it=lim().map(function(x){return {a:x.t||'',b:x.d||''};});}
+  else if(ok==='angka'){s.it=lim().map(function(x,i){return {n:x.n||'',u:x.u||'',t:x.t||x.d||'',src:o.sumber||(x.n?'Slaid asal ('+imp+')':''),sorot:i===1};});}
+  else{s.it=lim().map(function(x){return {tg:x.tg||'',t:x.t||'',d:x.d||'',st:''};});if(ok==='orbit')s.pusat=o.emas||'TIGERSCAN';}
+  if(s.it&&ITF[ok]&&s.it.length<ITF[ok].min){while(s.it.length<ITF[ok].min)s.it.push(JSON.parse(JSON.stringify(ITF[ok].baru)));}
+  s.gm=GMK[(GMI++)%GMK.length];
+  return s;
+}
+/* satu gambar → slaid (Claude dahulu, kemudian OCR) */
+var caraBaca='';
+async function gambarKeSlaid(img,imp,no){
+  if(sampleFn){
+    try{var o=await bacaClaude(img);caraBaca='Claude';return dariStruktur(o,imp,no);}
+    catch(e){ if(e&&e.code==='rate_limited')throw new Error('Claude sibuk. Cuba lagi sebentar.'); }
+  }
+  try{var r=await bacaOcr(img);caraBaca='OCR';if(!r.tajuk&&!r.baris.length)throw new Error('kosong');var o2=jadiSlaid(imp,no,r.tajuk,r.baris,null);if(r.kicker)o2.k=r.kicker;return o2;}
+  catch(e){
+    if(e&&e.message==='kosong')throw new Error('Tiada teks dapat dibaca dalam "'+imp+'". Ia dikekalkan sebagai gambar penuh.');
+    throw new Error('Bacaan teks tidak dapat dijalankan di sini. Buka TigerSlide di tigerseven78.github.io/tigerslide (perlukan internet), atau benarkan Claude apabila ditanya.');
+  }
+}
+/* PDF ikut lapisan teks (tanpa OCR); jika tiada teks, guna OCR pada imej halaman */
+async function pdfKeSlaid(pg,img,imp,no){
+  var tc=await pg.getTextContent(),L=[],vh=pg.getViewport({scale:1}).height;
+  tc.items.forEach(function(it){var t=bersih(it.str);if(!t)return;var h=Math.abs(it.transform[3])||Math.abs(it.height)||10,y=vh-it.transform[5]-h,x=it.transform[4];
+    var ln=L.filter(function(l){return Math.abs(l.y-y)<h*.5&&Math.abs(l.h-h)<h*.3;})[0];
+    if(ln){ln.p.push({x:x,t:t});}else L.push({y:y,h:h,x:x,p:[{x:x,t:t}]});});
+  L.forEach(function(l){l.t=l.p.sort(function(a,b){return a.x-b.x;}).map(function(p){return p.t;}).join(' ').replace(/\s+/g,' ').replace(/^[•●▪■◆►▸\-–—*·]+\s*/,'');});
+  L=L.filter(function(l){return l.t.length>1;});
+  if(L.length){caraBaca='teks PDF';var r=susunBaris(L);var o3=jadiSlaid(imp,no,r.tajuk,r.baris,null);if(r.kicker)o3.k=r.kicker;return o3;}
+  return gambarKeSlaid(img,imp,no);
+}
+/* tanya cara guna gambar/PDF */
+function tanyaCara(n){
+  return new Promise(function(ok){
+    $('mCaraP').textContent=n+' fail gambar/PDF dipilih. Bagaimana mahu digunakan?';
+    buka('mCara');
+    $('cTukar').onclick=function(){tutup('mCara');ok('tukar');};
+    $('cGambar').onclick=function(){tutup('mCara');ok('gambar');};
+  });
+}
+
+var CARA='',salahLuar=[];
 $('fBuka').addEventListener('change',async function(){
   var fs=[].slice.call(this.files||[]);if(!fs.length)return;
   var semuaS=[],salah=[];
+  var gb=fs.filter(function(f){return (f.type||'').indexOf('image/')===0||/\.(jpe?g|png|gif|webp|bmp|heic|heif|avif|pdf)$/i.test(f.name);});
+  CARA=gb.length?await tanyaCara(gb.length):'';salahLuar=[];caraBaca='';
   stat('Membaca '+fs.length+' fail…','');
   for(var i=0;i<fs.length;i++){
     var f=fs[i];
@@ -1198,6 +1341,8 @@ $('fBuka').addEventListener('change',async function(){
     semua(true);
   }
   var msg=semuaS.length?(asalTS?'Fail TigerSlide dibuka: '+semuaS.length+' slaid.':semuaS.length+' slaid diimport dan ditambah di hujung senarai. Semak teks dan pilih susun atur yang sesuai.'):'';
+  salah=salah.concat(salahLuar.filter(function(x,i){return salahLuar.indexOf(x)===i;}));
+  if(semuaS.length&&caraBaca)msg+=' Teks dibaca menggunakan '+caraBaca+'; semak ejaan dan fakta.';
   if(salah.length)msg+=(msg?' ':'')+salah.join(' ');
   setTimeout(function(){stat(msg,semuaS.length&&!salah.length?'ok':'bad');try{$('status').scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}},600);
   this.value='';
