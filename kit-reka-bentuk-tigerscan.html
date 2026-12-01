@@ -106,7 +106,13 @@ E. MEMADANKAN GAMBAR SLAID ASAL
     nombor item bersambung.
  5. Gambar, ikon dan foto dalam slaid asal TIDAK boleh disalin. Guna ruang
     kosong .ts-fon .kosong atau .skrin-in bertulis "TANGKAPAN SKRIN
-    (MASUKKAN)". Jangan lukis semula logo atau lencana.
+    (MASUKKAN)". Untuk ruang gambar lain, guna <div data-gambar="contain">
+    (atau "cover" untuk isi penuh) dengan saiz dan kedudukan tetap.
+    Anggota akan KETIK ruang itu sendiri untuk memasukkan gambar dan
+    menyimpan fail (skrip kit sudah mengurusnya). JANGAN cuba benamkan
+    gambar yang dilampirkan sebagai base64. Jangan lukis semula logo atau
+    lencana. Di akhir jawapan, ingatkan pengguna: "Muat turun fail ini,
+    buka di Safari/Chrome, ketik ruang gambar, kemudian tekan Simpan fail."
 
 F. PERATURAN WAJIB
  . Jangan reka angka, peratus, nama atau fakta yang tiada dalam gambar.
@@ -364,6 +370,68 @@ addEventListener('keydown',function(e){
 });
 addEventListener('resize',sk);sk();p(1);
 if(AUTO){var m=mx(sl[s]),t=setInterval(function(){if(l>=m){clearInterval(t);return;}l++;p(0);},750);}
+})();
+
+/* ===== Masukkan gambar (tanpa Claude): ketik ruang TANGKAPAN SKRIN, pilih gambar, kaburkan, simpan fail ===== */
+(function(){
+var SEL='[data-gambar],.kosong,.skrin-in',ubah=false,sasar=null,ui,cv,cx,asal,inp,bSimpan;
+var css='.x-gbr-boleh{cursor:pointer;position:relative}'+
+'.x-gbr-boleh:not(.x-ada):after{content:"\\FF0B  Ketik untuk masukkan gambar";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);white-space:nowrap;font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#0b1e3f;background:linear-gradient(135deg,#f3d98b,#c9a227);padding:9px 14px;border-radius:99px;box-shadow:0 6px 18px rgba(201,162,39,.35)}'+
+'.x-ada{padding:0!important;overflow:hidden}.x-ada>img.x-gbr{display:block;width:100%;height:100%;object-fit:var(--x-fit,contain);border-radius:inherit}'+
+'#x-gbr-ui{position:fixed;inset:0;z-index:99999;background:rgba(6,14,30,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:15px Inter,system-ui,sans-serif;color:#fff;padding:16px;box-sizing:border-box;touch-action:none}'+
+'#x-gbr-ui.buka{display:flex}#x-gbr-ui canvas{max-width:100%;max-height:calc(100vh - 170px);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5);touch-action:none;cursor:crosshair}'+
+'#x-gbr-ui p{margin:0;text-align:center;max-width:640px;line-height:1.45}#x-gbr-ui p b{color:#f3d98b}'+
+'#x-gbr-ui .x-bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}'+
+'#x-gbr-ui button,#x-gbr-simpan button{font:600 15px Inter,system-ui,sans-serif;border:0;border-radius:99px;padding:11px 20px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}'+
+'#x-gbr-ui button.x-u,#x-gbr-simpan button.x-u{background:linear-gradient(135deg,#f3d98b,#c9a227);color:#0b1e3f}'+
+'#x-gbr-simpan{position:fixed;left:50%;transform:translateX(-50%);top:14px;z-index:99998;display:none;gap:8px;background:rgba(11,30,63,.9);padding:8px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.3)}#x-gbr-simpan.buka{display:flex}';
+function el(t,a,h){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e;}
+function mula(){
+  if(!document.getElementById('x-gbr-css'))document.head.appendChild(el('style',{id:'x-gbr-css'},css));
+  document.querySelectorAll(SEL).forEach(function(x){if(x.closest('.ts-3d'))return;x.classList.add('x-gbr-boleh');if(x.querySelector('img.x-gbr'))x.classList.add('x-ada');});
+  ui=el('div',{id:'x-gbr-ui'},'<p><b>Kaburkan data peribadi:</b> seret kotak di atas nama, No. KP, telefon, plat atau lokasi.</p><canvas></canvas><div class="x-bt"><button data-x="asal">Buat asal</button><button data-x="batal">Batal</button><button data-x="tukar">Pilih gambar lain</button><button data-x="ok" class="x-u">Masukkan ke slaid</button></div>');
+  document.body.appendChild(ui);cv=ui.querySelector('canvas');cx=cv.getContext('2d');
+  inp=el('input',{type:'file',accept:'image/*',id:'x-gbr-inp',style:'display:none'});document.body.appendChild(inp);
+  bSimpan=el('div',{id:'x-gbr-simpan'},'<button data-x="simpan" class="x-u">Simpan fail</button>'+(navigator.canShare?'<button data-x="kongsi">Kongsi</button>':''));
+  document.body.appendChild(bSimpan);
+  inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];inp.value='';if(f)baca(f);});
+  ui.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('button');if(!b)return;var x=b.dataset.x;
+    if(x==='asal')cx.putImageData(asal,0,0);else if(x==='batal')tutup();else if(x==='tukar')inp.click();else if(x==='ok')masuk();});
+  bSimpan.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('button');if(b)simpan(b.dataset.x==='kongsi');});
+  // seret untuk kaburkan
+  var d=null;
+  function pt(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+  cv.addEventListener('pointerdown',function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);d={a:pt(e),img:cx.getImageData(0,0,cv.width,cv.height)};});
+  cv.addEventListener('pointermove',function(e){if(!d)return;var b=pt(e);cx.putImageData(d.img,0,0);cx.strokeStyle='#f3d98b';cx.lineWidth=Math.max(2,cv.width/300);cx.strokeRect(d.a.x,d.a.y,b.x-d.a.x,b.y-d.a.y);});
+  cv.addEventListener('pointerup',function(e){if(!d)return;var b=pt(e);cx.putImageData(d.img,0,0);kabur(d.a,b);d=null;});
+  // ketik ruang gambar (fasa tangkap supaya slaid tidak bertukar)
+  addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.x-gbr-boleh');if(!t)return;e.stopPropagation();e.preventDefault();sasar=t;inp.click();},true);
+  addEventListener('keydown',function(e){if(ui.classList.contains('buka')){e.stopPropagation();if(e.key==='Escape')tutup();}},true);
+  addEventListener('beforeunload',function(e){if(ubah){e.preventDefault();e.returnValue='';}});
+}
+function kabur(a,b){var x=Math.round(Math.min(a.x,b.x)),y=Math.round(Math.min(a.y,b.y)),w=Math.round(Math.abs(b.x-a.x)),h=Math.round(Math.abs(b.y-a.y));
+  if(w<4||h<4)return;var s=Math.max(8,Math.round(Math.min(cv.width,cv.height)/45)),im=cx.getImageData(x,y,w,h),p=im.data;
+  for(var j=0;j<h;j+=s)for(var i=0;i<w;i+=s){var r=0,g=0,bb=0,n=0;
+    for(var v=j;v<Math.min(j+s,h);v++)for(var u=i;u<Math.min(i+s,w);u++){var k=(v*w+u)*4;r+=p[k];g+=p[k+1];bb+=p[k+2];n++;}
+    r/=n;g/=n;bb/=n;for(v=j;v<Math.min(j+s,h);v++)for(u=i;u<Math.min(i+s,w);u++){k=(v*w+u)*4;p[k]=r;p[k+1]=g;p[k+2]=bb;}}
+  cx.putImageData(im,x,y);}
+function baca(f){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var M=1600,k=Math.min(1,M/Math.max(im.width,im.height));
+  cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
+  asal=cx.getImageData(0,0,cv.width,cv.height);ui.classList.add('buka');};im.onerror=function(){alert('Gambar tidak dapat dibuka. Cuba JPG atau PNG.');};im.src=u;}
+function tutup(){ui.classList.remove('buka');}
+function masuk(){if(!sasar)return tutup();var src=cv.toDataURL('image/jpeg',.82);
+  var fit=sasar.dataset.gambar||(sasar.classList.contains('kosong')?'cover':'contain');
+  sasar.innerHTML='';var im=el('img',{class:'x-gbr',alt:'',src:src});sasar.appendChild(im);sasar.style.setProperty('--x-fit',fit==='cover'||fit==='penuh'?'cover':'contain');
+  sasar.classList.add('x-ada');tutup();ubah=true;bSimpan.classList.add('buka');}
+function nama(){var n=decodeURIComponent((location.pathname.split('/').pop()||'').replace(/\?.*/,''));return /\.html?$/i.test(n)?n:'Slaid-Bergambar.html';}
+function html(){var c=document.documentElement.cloneNode(true);
+  ['#x-gbr-ui','#x-gbr-simpan','#x-gbr-inp','#x-gbr-css'].forEach(function(q){var x=c.querySelector(q);if(x)x.remove();});
+  c.querySelectorAll('.x-gbr-boleh').forEach(function(x){x.classList.remove('x-gbr-boleh');});
+  return '<!DOCTYPE html>\n'+c.outerHTML;}
+function simpan(kongsi){var b=new Blob([html()],{type:'text/html'}),n=nama();
+  if(kongsi){try{var f=new File([b],n,{type:'text/html'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).then(function(){ubah=false;}).catch(function(){});return;}}catch(e){}}
+  var a=el('a',{href:URL.createObjectURL(b),download:n});document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);ubah=false;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mula);else mula();
 })();
 </script>
 </body></html>
