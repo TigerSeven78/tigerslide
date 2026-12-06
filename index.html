@@ -166,6 +166,8 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 <div class="top"><div class="in wrap">
   <div class="brand"><i></i><div><b>TigerSlide</b><span>STUDIO SLAID TIGERSCAN</span></div></div>
   <button class="btn pri" id="bMula" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Mula Baharu</button>
+  <a class="btn" id="bGaleri" href="https://tigerseven78.github.io/tigerslide/galeri/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Galeri</a>
+  <button class="btn" id="bPasang" type="button" hidden><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Pasang app</button>
   <button class="btn" id="bBuka" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h16M12 4v11M7 10l5 5 5-5" transform="rotate(180 12 12)"/></svg>Buka / import</button>
   <button class="btn" id="bTayang" type="button"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>Tayang</button>
   <button class="btn pri" id="bSimpan" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>Muat turun untuk bos</button>
@@ -277,6 +279,14 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
   <label class="chk" style="align-self:end"><input type="checkbox" id="smPecah" checked> Pecah jadi beberapa slaid jika item terlalu banyak</label></div>
   <p id="smRumus" style="margin-top:8px"></p>
   <div class="acts"><button type="button" class="btn" id="smBatal">Kekal sebagai gambar</button><button type="button" class="btn pri" id="smJana">Jana slaid</button></div>
+</div></div>
+<div class="mdl" id="mPasang" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mPasangT">
+  <h3 id="mPasangT">Pasang TigerSlide sebagai app</h3>
+  <p>Selepas dipasang, TigerSlide ada ikon sendiri di skrin utama, dibuka skrin penuh dan boleh digunakan tanpa internet (kecuali AI dan import kali pertama).</p>
+  <p><b>iPad / iPhone (Safari):</b> ketik butang Kongsi (petak dengan anak panah ke atas) → <b>Tambah ke Skrin Utama</b> → <b>Tambah</b>.</p>
+  <p><b>Android (Chrome):</b> ketik menu ⋮ di atas kanan → <b>Pasang aplikasi</b> atau <b>Tambah ke skrin utama</b>.</p>
+  <p><b>Komputer (Chrome / Edge):</b> klik ikon pasang di hujung kanan bar alamat, atau menu ⋮ → <b>Pasang TigerSlide</b>.</p>
+  <div class="acts"><button class="btn" type="button" id="pTutup">Tutup</button><button class="btn pri" type="button" id="pPasang" hidden>Pasang sekarang</button></div>
 </div></div>
 <div class="mdl" id="mMula" hidden><div class="box lebar" role="dialog" aria-modal="true" aria-labelledby="mMulaT">
   <div class="lng"><span data-l="1">1 · Pilih templat</span><span data-l="2">2 · Muat naik</span><span data-l="3">3 · Jana slaid</span></div>
@@ -2082,8 +2092,17 @@ $('bMula').addEventListener('click',bukaMula);
 $('tTema')&&kadTema($('tTema'),temaKini(),function(k){S.tetapan.tema=k;simpan();pratonton();});
 aiPasang();
 window.TS_UJI={ai:function(f){sampleFn=f;},S:function(){return S;},dokumen:dokumen,tetapan:tetapan};
-try{if(!localStorage.getItem('ts-mula')){localStorage.setItem('ts-mula','1');setTimeout(bukaMula,400);}}catch(e){}
+try{if(/[?&]mula=1/.test(location.search))setTimeout(bukaMula,400);else if(!localStorage.getItem('ts-mula')){localStorage.setItem('ts-mula','1');setTimeout(bukaMula,400);}}catch(e){}
 
+/* ===== PASANG SEBAGAI APP (PWA) ===== */
+var pasangEv=null,diApp=false;
+try{diApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){}
+if(/^https?:$/.test(location.protocol)&&!diApp)$('bPasang').hidden=false;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();pasangEv=e;$('pPasang').hidden=false;if(!diApp)$('bPasang').hidden=false;});
+addEventListener('appinstalled',function(){$('bPasang').hidden=true;tutup('mPasang');stat('TigerSlide sudah dipasang. Buka dari ikon di skrin utama.','ok');});
+$('bPasang').addEventListener('click',function(){$('pPasang').hidden=!pasangEv;buka('mPasang');});
+$('pTutup').addEventListener('click',function(){tutup('mPasang');});
+$('pPasang').addEventListener('click',function(){if(!pasangEv)return;pasangEv.prompt();pasangEv.userChoice.then(function(){pasangEv=null;$('pPasang').hidden=true;tutup('mPasang');});});
 var o=muat();S.slaid=o.slaid;S.tetapan=o.tetapan||{sfx:true,muzik:'tiada'};S.cur=Math.min(o.cur||0,S.slaid.length-1);
 try{if(localStorage.getItem(KEY+'-tutupPeraturan'))$('rules').open=false;}catch(e){}
 $('rules').addEventListener('toggle',function(){try{localStorage.setItem(KEY+'-tutupPeraturan',$('rules').open?'':'1');}catch(e){}});

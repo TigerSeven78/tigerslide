@@ -1,7 +1,7 @@
 {
   "name": "TigerSlide",
   "short_name": "TigerSlide",
-  "description": "Studio slaid TigerScan untuk anggota",
+  "description": "Studio slaid TigerScan: pilih templat, muat naik nota dan slaid asal, jana slaid",
   "lang": "ms",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,44 @@
   "background_color": "#0a1838",
   "theme_color": "#0a1838",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "Mula Baharu",
+      "url": "./?mula=1",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Galeri Tema",
+      "url": "./galeri/",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
