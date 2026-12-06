@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeri Tema TigerScan</title>
+<link rel="artifact-thumbnail" href="gambar/induk.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bilik pameran rasmi TigerScan, tenang dan kemas, untuk memilih tema pembentangan.
+   IDEA: rak dek pembentangan seperti kotak slaid berlabel di almari bilik taklimat.
+   PICTURE: pratonton 16:9 setiap dek ialah gambar utama; dek induk dipaparkan besar di atas.
+   COLOUR and TYPE: perak-putih, navy #0f2a5c, emas #c99a2e (warna jenama TigerScan); Plus Jakarta Sans.
+   LAYOUT: kepala ringkas, dek induk menonjol, cip penapis, kemudian grid kad mengikut kumpulan. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f6,#0b1222);--pn:light-dark(#ffffff,#121c33);--ink:light-dark(#0f1d3a,#e8edf7);
+--mu:light-dark(#56627a,#9aa7c0);--ln:light-dark(#d9dfea,#24304c);--nv:light-dark(#0f2a5c,#8fb0ff);
+--em:light-dark(#b0821c,#e2b955);--emb:light-dark(#fbf3df,#2b2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:linear-gradient(160deg,#0f2a5c,#183c80 60%,#0f2a5c);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+.brand img{width:44px;height:44px;border-radius:50%}
+.top h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:18px 0 12px;text-wrap:balance}
+.top p{color:#c9d5ee;max-width:52ch;margin:0 0 18px}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}
+.stat b{display:block;font-size:30px;color:#f0c75e;line-height:1.1}.stat span{font-size:14px;color:#c9d5ee}
+.hero{display:block;text-decoration:none;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.15);position:relative;transition:transform .3s}
+.hero:hover{transform:translateY(-4px)}
+.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(5,15,40,.88));color:#fff;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero .cap span{color:#f0c75e}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px}
+.cp{flex:none;font:inherit;font-size:14px;font-weight:600;padding:9px 14px;min-height:40px;border-radius:999px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer}
+.cp.on{background:var(--nv);color:var(--pn);border-color:var(--nv)}
+.cp:focus-visible,.bt:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+input{font:inherit;font-size:16px;padding:9px 14px;min-height:42px;border-radius:999px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);flex:0 1 260px}
+.nota{margin:0 0 6px;padding:14px 18px;border-radius:14px;background:var(--emb);color:var(--ink);font-size:15px}
+.kp{margin-top:clamp(28px,4vw,48px)}
+.kp header h2{font-size:24px;line-height:1.2;margin:0 0 4px}
+.kp header p{margin:0 0 18px;color:var(--mu);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.kad{background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(15,42,92,.35);transition:transform .25s,box-shadow .25s}
+.kad:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(15,42,92,.45)}
+.gb{position:relative;aspect-ratio:16/9;background:#0f2a5c}
+.gb img{width:100%;height:100%;object-fit:cover;display:block}
+.kosong{position:absolute;inset:10px;border:2px dashed rgba(240,199,94,.7);border-radius:10px;display:grid;place-items:center;color:#f0c75e;font-weight:600;background:repeating-linear-gradient(135deg,#0f2a5c 0 14px,#13336e 14px 28px)}
+.lc{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff;color:#0f2a5c;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.b-induk{background:#c99a2e;color:#fff}.b-lulus{background:#1f7a4d;color:#fff}.b-kiv{background:#6b5a2a;color:#fff}
+.b-bina{background:#f0c75e;color:#0f2a5c}.b-ruj{background:#fff;color:#0f2a5c}.b-alat{background:#0f2a5c;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.isi{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.isi h3{margin:0;font-size:19px;line-height:1.25}
+.lb{margin:2px 0 8px;color:var(--em);font-weight:600;font-size:14px}
+.ds{margin:0 0 10px;color:var(--mu);font-size:15px}
+.ln{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.ln a,.ln span{color:var(--nv);font-weight:600}.ln span{color:var(--mu)}
+.fail{margin:0 0 12px;font-size:13px;color:var(--mu);overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace}
+.bts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--ln);text-decoration:none;font-weight:700;font-size:15px;color:var(--nv);background:transparent}
+.bt.utama{background:var(--nv);color:var(--pn);border-color:var(--nv)}
+.bt.mati{color:var(--mu);border-style:dashed}
+.tiada{display:none;color:var(--mu);margin-top:28px}
+.cara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.cara div{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.cara h3{margin:0 0 6px;font-size:17px}.cara p{margin:0;color:var(--mu);font-size:15px}
+footer{color:var(--mu);font-size:14px;text-align:center;padding-bottom:36px}
+@media(max-width:820px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.kad,.hero{transition:none}}
+</style>
+</head>
+<body>
+<div class="top band"><div class="wrap">
+ <div>
+  <div class="brand"><img src="gambar/logo.webp" alt="">TigerScan · Smart Inspection</div>
+  <h1>Galeri Tema TigerScan</h1>
+  <p>Semua tema, reka bentuk dan dek pembentangan di satu tempat. Pilih pratonton, tekan Buka, terus bentang. Tiada yang dipadam atau ditulis ganti.</p>
+  <div class="stat"><div><b>4</b><span>tema dek penuh</span></div><div><b>13</b><span>item dalam galeri</span></div></div>
+ </div>
+ <a class="hero" href="#induk"><img src="gambar/induk-depan.jpg" alt="Muka hadapan dek induk Spatial Glass 3D"><div class="cap">Spatial Glass 3D <span>Dek induk</span></div></a>
+</div></div>
+<div class="bar"><div class="wrap"><div class="chips"><button class="cp on" data-f="semua">Semua</button><button class="cp" data-f="utama">Tema pembentangan penuh</button><button class="cp" data-f="dek">Dek dan babak berasingan</button><button class="cp" data-f="contoh">Tema contoh satu slaid</button><button class="cp" data-f="alat">Alat dan kit anggota</button><button class="cp" data-f="arkib">Arkib</button></div><input id="q" type="search" placeholder="Cari tema atau dek" aria-label="Cari"></div></div>
+<main class="band" style="padding-top:24px"><div class="wrap">
+ <p class="nota">Dek pembentangan penuh adalah peribadi dan tidak dikongsi di laman awam. Gambar di sini ialah pratonton rupa setiap tema. Untuk membina slaid sendiri, guna <b>TigerSlide</b>.</p>
+ <section class="kp" data-k="utama"><header><h2>Tema pembentangan penuh</h2><p>Dek Agenda Taklimat lengkap (14 agenda). Pilih satu tema untuk hari pembentangan.</p></header><div class="grid"><article class="kad k-utama" id="induk" data-cari="spatial glass 3d dek induk latar perak-putih, navy dan emas, panel kaca dengan objek 3d. prolog slaid lama pecah cermin, muka hadapan hologram dan 14 agenda. bahasa reka bentuk induk yang bos luluskan. induk">
+<div class="gb"><img src="gambar/induk.jpg" alt="Pratonton Spatial Glass 3D" loading="lazy"><span class="lc b-induk">Induk</span></div>
+<div class="isi"><h3>Spatial Glass 3D</h3><p class="lb">Dek induk</p><p class="ds">Latar perak-putih, navy dan emas, panel kaca dengan objek 3D. Prolog slaid lama pecah cermin, muka hadapan hologram dan 14 agenda. Bahasa reka bentuk induk yang bos luluskan.</p>
+<div class="bts"><span class="bt mati">Peribadi · tidak dikongsi awam</span></div></div></article><article class="kad k-utama" id="kaca" data-cari="kaca spatial tema gelap glassmorphism gelap: navy dalam, panel kaca terapung, aksen biru ais dan parallax. kandungan sama dengan dek induk. diluluskan">
+<div class="gb"><img src="gambar/kaca.jpg" alt="Pratonton Kaca Spatial" loading="lazy"><span class="lc b-lulus">Diluluskan</span></div>
+<div class="isi"><h3>Kaca Spatial</h3><p class="lb">Tema gelap</p><p class="ds">Glassmorphism gelap: navy dalam, panel kaca terapung, aksen biru ais dan parallax. Kandungan sama dengan dek induk.</p>
+<p class="ln"><span>Pratonton 6 slaid</span></p><div class="bts"><span class="bt mati">Peribadi · tidak dikongsi awam</span></div></div></article><article class="kad k-utama" id="aurora" data-cari="aurora tema cerah lembut latar krim dengan cahaya pastel bergerak perlahan, tajuk serif italik oren-emas, kad putih bulat. untuk suasana lembut dan mesra. diluluskan">
+<div class="gb"><img src="gambar/aurora.jpg" alt="Pratonton Aurora" loading="lazy"><span class="lc b-lulus">Diluluskan</span></div>
+<div class="isi"><h3>Aurora</h3><p class="lb">Tema cerah lembut</p><p class="ds">Latar krim dengan cahaya pastel bergerak perlahan, tajuk serif italik oren-emas, kad putih bulat. Untuk suasana lembut dan mesra.</p>
+<div class="bts"><span class="bt mati">Peribadi · tidak dikongsi awam</span></div></div></article><article class="kad k-utama" id="spatial-baharu" data-cari="reka bentuk spatial susun atur baharu, pratonton susun atur spatial baharu: menu karusel 3d dan lapisan kaca. siap muka hadapan, menu, agenda 01 dan 03; agenda lain sedang dibina. sedang dibina">
+<div class="gb"><img src="gambar/spatial-baharu.jpg" alt="Pratonton Reka Bentuk Spatial" loading="lazy"><span class="lc b-bina">Sedang dibina</span></div>
+<div class="isi"><h3>Reka Bentuk Spatial</h3><p class="lb">Susun atur baharu, pratonton</p><p class="ds">Susun atur spatial baharu: menu karusel 3D dan lapisan kaca. Siap muka hadapan, menu, Agenda 01 dan 03; agenda lain sedang dibina.</p>
+<div class="bts"><span class="bt mati">Peribadi · tidak dikongsi awam</span></div></div></article></div></section><section class="kp" data-k="dek"><header><h2>Dek dan babak berasingan</h2><p>Bahagian yang dibina sebagai fail sendiri. Boleh dipaparkan sebelum atau selepas dek utama.</p></header><div class="grid"><article class="kad k-dek" id="pembukaan" data-cari="pembukaan sinematik hitam dan emas babak harimau sinematik dengan logo emas tigerscan. slaid 3 masih menunggu tiga angka sebenar. rujukan">
+<div class="gb"><img src="gambar/pembukaan.jpg" alt="Pratonton Pembukaan sinematik" loading="lazy"><span class="lc b-ruj">Rujukan</span></div>
+<div class="isi"><h3>Pembukaan sinematik</h3><p class="lb">Hitam dan emas</p><p class="ds">Babak harimau sinematik dengan logo emas TigerScan. Slaid 3 masih menunggu tiga angka sebenar.</p>
+<div class="bts"><span class="bt mati">Peribadi · tidak dikongsi awam</span></div></div></article><article class="kad k-dek" id="kesan" data-cari="kesan dan akibat cara manual 7 slaid, latar cerah bahagian 2 versi awal. kandungannya kini juga ada dalam agenda 01.2 dek induk. rujukan">
+<div class="gb"><img src="gambar/kesan.jpg" alt="Pratonton Kesan dan Akibat Cara Manual" loading="lazy"><span class="lc b-ruj">Rujukan</span></div>
+<div class="isi"><h3>Kesan dan Akibat Cara Manual</h3><p class="lb">7 slaid, latar cerah</p><p class="ds">Bahagian 2 versi awal. Kandungannya kini juga ada dalam Agenda 01.2 dek induk.</p>
+<div class="bts"><span class="bt mati">Peribadi · tidak dikongsi awam</span></div></div></article><article class="kad k-dek" id="konsep" data-cari="konsep rumusan a, b, c 3 pilihan tiga konsep slaid rumusan kaedah manual. bos belum pilih satu. kiv">
+<div class="gb"><img src="gambar/konsep.jpg" alt="Pratonton Konsep Rumusan A, B, C" loading="lazy"><span class="lc b-kiv">KIV</span></div>
+<div class="isi"><h3>Konsep Rumusan A, B, C</h3><p class="lb">3 pilihan</p><p class="ds">Tiga konsep slaid rumusan kaedah manual. Bos belum pilih satu.</p>
+<div class="bts"><span class="bt mati">Peribadi · tidak dikongsi awam</span></div></div></article></div></section><section class="kp" data-k="contoh"><header><h2>Tema contoh satu slaid</h2><p>Rupa tema dicuba pada slaid Keupayaan Utama. Sesuai sebagai rujukan gaya.</p></header><div class="grid"><article class="kad k-contoh" id="komando" data-cari="komando gelap obsidian, oren harimau panel bersudut terpotong, hud grid dan imbasan, fon oxanium. gaya taktikal yang berani. kiv">
+<div class="gb"><img src="gambar/komando.jpg" alt="Pratonton Komando" loading="lazy"><span class="lc b-kiv">KIV</span></div>
+<div class="isi"><h3>Komando</h3><p class="lb">Gelap obsidian, oren harimau</p><p class="ds">Panel bersudut terpotong, HUD grid dan imbasan, fon Oxanium. Gaya taktikal yang berani.</p>
+<div class="bts"><span class="bt mati">Fail luar talian sahaja</span></div></div></article><article class="kad k-contoh" id="aurora-satu" data-cari="aurora (contoh asal) satu slaid slaid keupayaan utama pertama dalam gaya aurora, sebelum dek aurora penuh dibina. rujukan">
+<div class="gb"><img src="gambar/aurora-satu.jpg" alt="Pratonton Aurora (contoh asal)" loading="lazy"><span class="lc b-ruj">Rujukan</span></div>
+<div class="isi"><h3>Aurora (contoh asal)</h3><p class="lb">Satu slaid</p><p class="ds">Slaid Keupayaan Utama pertama dalam gaya Aurora, sebelum dek Aurora penuh dibina.</p>
+<p class="ln"><span title="kit-anggota/tema-baharu/Contoh-Hasil-Aurora.html">Contoh hasil Aurora</span></p><div class="bts"><span class="bt mati">Fail luar talian sahaja</span></div></div></article></div></section><section class="kp" data-k="alat"><header><h2>Alat dan kit anggota</h2><p>Untuk anggota membina slaid sendiri dalam gaya TigerScan.</p></header><div class="grid"><article class="kad k-alat" id="tigerslide" data-cari="tigerslide studio slaid tanpa claude bina slaid dengan borang, 25 susun atur, import powerpoint, pdf dan word. muat turun sebagai fail html. alat">
+<div class="gb"><img src="gambar/tigerslide.jpg" alt="Pratonton TigerSlide" loading="lazy"><span class="lc b-alat">Alat</span></div>
+<div class="isi"><h3>TigerSlide</h3><p class="lb">Studio slaid tanpa Claude</p><p class="ds">Bina slaid dengan borang, 25 susun atur, import PowerPoint, PDF dan Word. Muat turun sebagai fail HTML.</p>
+<div class="bts"><a class="bt utama" href="https://tigerseven78.github.io/tigerslide/" target="_blank" rel="noopener">Buka</a><a class="bt" href="https://tigerseven78.github.io/tigerslide/" target="_blank" rel="noopener">Laman web</a></div></div></article><article class="kad k-alat" id="kit" data-cari="kit reka bentuk untuk claude anggota 25 contoh slaid bernombor. anggota lampirkan kit dan gambar, kemudian tulis &quot;buat slaid ini&quot;. alat">
+<div class="gb"><img src="gambar/kit.jpg" alt="Pratonton Kit Reka Bentuk" loading="lazy"><span class="lc b-alat">Alat</span></div>
+<div class="isi"><h3>Kit Reka Bentuk</h3><p class="lb">Untuk Claude anggota</p><p class="ds">25 contoh slaid bernombor. Anggota lampirkan kit dan gambar, kemudian tulis &quot;buat slaid ini&quot;.</p>
+<p class="ln"><span title="kit-anggota/Contoh-Hasil-Keupayaan-Utama.html">Contoh hasil</span><span title="kit-anggota/PANDUAN-ANGGOTA.md">Panduan anggota</span></p><div class="bts"><a class="bt" href="https://tigerseven78.github.io/tigerslide/kit-reka-bentuk-tigerscan.html" target="_blank" rel="noopener">Laman web</a></div></div></article><article class="kad k-alat" id="katalog" data-cari="katalog pilihan kod g, s, l, m, b senarai semua gaya pergerakan, susun atur, latar dan bunyi dengan kod pilihan. versi gambar sesuai untuk whatsapp. alat">
+<div class="gb"><img src="gambar/katalog.jpg" alt="Pratonton Katalog Pilihan" loading="lazy"><span class="lc b-alat">Alat</span></div>
+<div class="isi"><h3>Katalog Pilihan</h3><p class="lb">Kod G, S, L, M, B</p><p class="ds">Senarai semua gaya pergerakan, susun atur, latar dan bunyi dengan kod pilihan. Versi gambar sesuai untuk WhatsApp.</p>
+<p class="ln"><span title="kit-anggota/katalog-pilihan-tigerscan.png">Gambar katalog</span></p><div class="bts"><span class="bt mati">Fail luar talian sahaja</span></div></div></article></div></section><section class="kp" data-k="arkib"><header><h2>Arkib</h2><p>Versi lama yang disimpan sebagai rujukan sahaja.</p></header><div class="grid"><article class="kad k-arkib" id="arkib" data-cari="versi awal tigerscan kik arkib draf pertama gaya powerpoint ringkas. disimpan untuk rujukan, tidak untuk dipaparkan. rujukan">
+<div class="gb"><img src="gambar/arkib.jpg" alt="Pratonton Versi awal TigerScan KIK" loading="lazy"><span class="lc b-ruj">Rujukan</span></div>
+<div class="isi"><h3>Versi awal TigerScan KIK</h3><p class="lb">Arkib</p><p class="ds">Draf pertama gaya PowerPoint ringkas. Disimpan untuk rujukan, tidak untuk dipaparkan.</p>
+<div class="bts"><span class="bt mati">Fail luar talian sahaja</span></div></div></article></div></section>
+ <p class="tiada" id="tiada">Tiada padanan. Cuba perkataan lain.</p>
+ <section class="kp"><header><h2>Cara bentang</h2><p>Langkah biasa pada hari taklimat.</p></header>
+  <div class="cara">
+   <div><h3>iPad ke TV</h3><p>Buka fail HTML dari folder pembentangan dalam Safari, sambung ke TV, kemudian ketik atau tekan Space untuk mula.</p></div>
+   <div><h3>Dalam talian</h3><p>Tekan Buka pada kad untuk versi claude.ai. Sesuai untuk semakan pantas dari mana-mana peranti.</p></div>
+   <div><h3>Tukar tema</h3><p>Setiap tema dek penuh membawa kandungan agenda yang sama. Pilih satu dan bawa fail itu sahaja.</p></div>
+  </div>
+ </section>
+</div></main>
+<footer>Galeri Tema TigerScan · Kumpulan Kreatif dan Inovatif IPD Hilir Perak · 2026</footer>
+<script>
+{
+const kad=[...document.querySelectorAll('.kad')],kp=[...document.querySelectorAll('section.kp[data-k]')],q=document.getElementById('q'),tiada=document.getElementById('tiada');
+let f='semua';
+const tapis=()=>{const t=q.value.trim().toLowerCase();let n=0;
+ kad.forEach(c=>{const ok=(f==='semua'||c.classList.contains('k-'+f))&&(!t||c.dataset.cari.includes(t));c.style.display=ok?'':'none';if(ok)n++});
+ kp.forEach(s=>{s.style.display=[...s.querySelectorAll('.kad')].some(c=>c.style.display!=='none')?'':'none'});
+ tiada.style.display=n?'none':'block'};
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.cp').forEach(x=>x.classList.toggle('on',x===b));f=b.dataset.f;tapis()}));
+q.addEventListener('input',tapis);
+}
+</script>
+</body>
+</html>

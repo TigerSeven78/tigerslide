@@ -1,5 +1,5 @@
 /* TigerSlide: simpan app untuk guna luar talian. Tukar VERSI setiap kali index.html dikemas kini. */
-var VERSI='tigerslide-v16';
+var VERSI='tigerslide-v17';
 var TERAS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSI).then(function(c){return c.addAll(TERAS);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==VERSI;}).map(function(n){return caches.delete(n);}));}).then(function(){return self.clients.claim();}));});

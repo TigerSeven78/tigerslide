@@ -145,10 +145,27 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .show .x{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:max(14px,env(safe-area-inset-top,0px));z-index:2}
 @media (max-width:600px){.top{position:static}.top .in{gap:8px}.top .btn{height:36px;padding:0 11px;font-size:13px}.brand{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.tpl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 4px}
+.tpl-c{border:2px solid var(--line);border-radius:16px;padding:0;overflow:hidden;background:var(--panel);text-align:left;cursor:pointer;font:inherit;color:inherit}
+.tpl-c[aria-pressed=true]{border-color:#2f6bff;box-shadow:0 0 0 4px rgba(47,107,255,.18)}
+.tpl-c .sw{height:96px;position:relative;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em}
+.tpl-c .sw i{position:absolute;left:14px;right:14px;bottom:12px;height:26px;border-radius:9px}
+.tpl-c .sw.kaca{background:radial-gradient(120% 80% at 50% 38%,#fff,#dde4ee);color:#0B2463}.tpl-c .sw.kaca i{background:rgba(255,255,255,.85);box-shadow:0 6px 14px -6px rgba(11,36,99,.4)}
+.tpl-c .sw.aurora{background:radial-gradient(60% 70% at 15% 10%,#ffd9bf,transparent),radial-gradient(60% 70% at 90% 20%,#cfe3ff,transparent),radial-gradient(60% 70% at 60% 100%,#e5dcff,transparent),#fbf8f3;color:#1b2b5a;font-family:Georgia,serif;font-style:italic}.tpl-c .sw.aurora i{background:#fff;box-shadow:0 6px 14px -6px rgba(27,43,90,.35)}
+.tpl-c .sw.spatial{background:radial-gradient(70% 80% at 20% 0%,#1d5cff,transparent),radial-gradient(60% 70% at 100% 100%,#00b4ff55,transparent),#050c22;color:#eaf2ff}.tpl-c .sw.spatial i{background:rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(170,210,255,.3) inset}
+.tpl-c .tx{padding:10px 12px 12px}.tpl-c .tx b{display:block;font-size:15px}.tpl-c .tx span{font-size:12.5px;color:var(--mute)}
+.lng{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}.lng span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(11,36,99,.07);color:var(--sub)}.lng span.on{background:#2f6bff;color:#fff}
+.zon{border:2px dashed var(--line);border-radius:14px;padding:14px;margin:0 0 10px;cursor:pointer;display:block}
+.zon b{display:block}.zon small{color:var(--mute)}.zon ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+.zon.ada{border-style:solid;border-color:#2f6bff}
+.aiF{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}.aiF summary{font-weight:800;cursor:pointer}
+.aiF input{width:100%;box-sizing:border-box;margin:6px 0;padding:9px 10px;border-radius:10px;border:1px solid var(--line);font:inherit}
+.aiSt{font-size:13px;font-weight:700}.aiSt.ok{color:#1c8a4e}.aiSt.no{color:#b5562a}
 </style>
 
 <div class="top"><div class="in wrap">
   <div class="brand"><i></i><div><b>TigerSlide</b><span>STUDIO SLAID TIGERSCAN</span></div></div>
+  <button class="btn pri" id="bMula" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Mula Baharu</button>
   <button class="btn" id="bBuka" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h16M12 4v11M7 10l5 5 5-5" transform="rotate(180 12 12)"/></svg>Buka / import</button>
   <button class="btn" id="bTayang" type="button"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>Tayang</button>
   <button class="btn pri" id="bSimpan" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>Muat turun untuk bos</button>
@@ -194,6 +211,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
       <div class="sec">
         <h2>Tetapan tayangan</h2>
         <div class="f">
+          <div class="fld"><span>Templat pembentangan</span><div class="tpl-g" id="tTema"></div></div>
           <div class="fld"><span>Muzik latar (tekan A semasa tayangan)</span><div class="gm" id="tMz"></div></div>
           <label class="chk"><input type="checkbox" id="tSfx"> Bunyi kesan peralihan & ketikan</label>
         </div>
@@ -260,6 +278,36 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
   <p id="smRumus" style="margin-top:8px"></p>
   <div class="acts"><button type="button" class="btn" id="smBatal">Kekal sebagai gambar</button><button type="button" class="btn pri" id="smJana">Jana slaid</button></div>
 </div></div>
+<div class="mdl" id="mMula" hidden><div class="box lebar" role="dialog" aria-modal="true" aria-labelledby="mMulaT">
+  <div class="lng"><span data-l="1">1 · Pilih templat</span><span data-l="2">2 · Muat naik</span><span data-l="3">3 · Jana slaid</span></div>
+  <div data-lp="1">
+    <h3 id="mMulaT">Pilih templat pembentangan</h3>
+    <p>Semua slaid akan dijana mengikut templat ini. Boleh ditukar bila-bila masa di Tetapan.</p>
+    <div class="tpl-g" id="tplPilih"></div>
+  </div>
+  <div data-lp="2" hidden>
+    <h3>Muat naik nota dan slaid asal</h3>
+    <p>Boleh pilih banyak fail. Kaburkan dahulu No. KP, plat, nama dan maklumat sulit.</p>
+    <label class="zon" id="zNota"><b>Nota / isi kandungan</b><small>Word (.docx), teks (.txt / .md) atau PDF nota</small><input type="file" id="fNota" multiple hidden accept=".docx,.txt,.md,.pdf,text/plain"><ul></ul></label>
+    <label class="zon" id="zSlaid"><b>Slaid asal</b><small>PowerPoint (.pptx), PDF slaid atau gambar slaid</small><input type="file" id="fSlaid" multiple hidden accept=".pptx,.pdf,image/*"><ul></ul></label>
+    <details class="aiF" id="aiF"><summary>Sambungan AI Claude <span class="aiSt" id="aiSt"></span></summary>
+      <p style="margin:6px 0 0;font-size:13px">Dengan AI, nota disusun semula menjadi slaid yang kemas dan slaid asal dibaca dengan tepat. Tanpa AI, TigerSlide guna bacaan teks biasa.</p>
+      <input id="aiUrl" placeholder="Alamat pelayan AI (https://….workers.dev)" autocomplete="off">
+      <input id="aiKod" placeholder="Kod akses anggota" type="password" autocomplete="off">
+    </details>
+    <label class="chk"><input type="checkbox" id="mGanti" checked> Ganti slaid sedia ada (jika tidak, slaid baharu ditambah di hujung)</label>
+  </div>
+  <div data-lp="3" hidden>
+    <h3>Menjana slaid…</h3>
+    <p id="mProg">Sila tunggu.</p>
+  </div>
+  <div class="acts">
+    <button class="btn" type="button" id="mBatal">Tutup</button>
+    <button class="btn" type="button" id="mUndur" hidden>Kembali</button>
+    <button class="btn pri" type="button" id="mTeruskan">Teruskan</button>
+  </div>
+</div></div>
+
 <div class="mdl" id="mCara" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mCaraT">
   <h3 id="mCaraT">Guna gambar slaid asal</h3>
   <p id="mCaraP"></p>
@@ -691,6 +739,53 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .ts-ls.padat>div{flex:1 1 0;min-height:0}.ts-ls.padat>div>.kaca{height:100%}
 .ts-ls.padat>div>.kaca>.kaca-in{height:100%;align-content:center;padding:8px 22px;row-gap:3px;overflow:hidden}
 .ts-ls.padat .nm{font-size:21px;padding-top:0}.ts-ls.padat .hr{font-size:15.5px;line-height:1.38}.ts-ls.padat .nom{align-self:center;grid-row:span 2}
+
+.tm-aurora{--navy:#1b2b5a;--ink:#1b2b5a;--sub:#5d6888;--mute:#9aa3ba;--gold-tx:#c07a3e;--or:#f0894a}.tm-aurora #vp{background:#fbf8f3}.tm-aurora .beam,.tm-aurora .floor{display:none}.tm-aurora .bg{overflow:hidden}.tm-aurora .bg::before,.tm-aurora .bg::after,.tm-aurora .halo{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.75;animation:tmAp 20s ease-in-out infinite alternate}.tm-aurora .bg::before{width:820px;height:700px;left:-180px;top:-260px;background:#ffd9bf}.tm-aurora .bg::after{width:760px;height:640px;right:-160px;top:-200px;background:#cfe3ff;animation-duration:24s}.tm-aurora .halo{left:520px;top:auto;bottom:-380px;width:900px;height:620px;margin:0;background:#e5dcff;animation-duration:28s}.tm-aurora .grid{left:0;right:0;top:0;bottom:0;height:auto;transform:none;opacity:.35;background-image:radial-gradient(rgba(27,43,90,.10) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}@keyframes tmAp{to{transform:translate(70px,50px) scale(1.08)}}.tm-aurora .lt-malam .ts-lt{background:radial-gradient(70% 60% at 20% 10%,#e3dcff,transparent),radial-gradient(70% 60% at 90% 90%,#cfe0ff,transparent),#f4f2fb}.tm-aurora .lt-fajar .ts-lt{background:radial-gradient(70% 60% at 15% 10%,#ffd8c2,transparent),radial-gradient(70% 60% at 90% 85%,#ffeec9,transparent),#fdf6ee}.tm-aurora .lt-teknologi .ts-lt{background:radial-gradient(70% 60% at 15% 10%,#d4f1e4,transparent),radial-gradient(70% 60% at 90% 85%,#d4ecfb,transparent),#f3f9f8}.tm-aurora .lt-malam .ts-lt::after{display:none}.tm-aurora .lt-malam{--sub:#5d6888}.tm-aurora .lt-malam .vh h1,.tm-aurora .lt-malam .ts-pq blockquote,.tm-aurora .lt-malam .kapsyen{color:var(--navy)}.tm-aurora .lt-malam .vh .k,.tm-aurora .lt-malam .ts-nd .tg,.tm-aurora .lt-malam .ts-pq .who{color:var(--gold-tx)}.tm-aurora .lt-malam .ts-3x .k3,.tm-aurora .lt-teknologi .ts-3x .k3{color:var(--navy)}.tm-aurora .lt-malam [data-gambar],.tm-aurora .lt-teknologi [data-gambar]{background:rgba(255,255,255,.6);color:#8a95b4}.tm-aurora .lt-malam .ts-bd .hd.a{color:var(--sub);background:rgba(27,43,90,.06)}.tm-aurora .lt-malam .ts-rail{background:rgba(27,43,90,.12)}.tm-aurora .vh h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:58px;letter-spacing:-.015em}.tm-aurora .vh h1 em,.tm-aurora .emas{font-style:italic;background:linear-gradient(100deg,#f0894a,#d9a04a 60%,#c99a4a);-webkit-background-clip:text;background-clip:text;color:transparent}.tm-aurora .vh .k{letter-spacing:.3em}.tm-aurora .kapsyen em{color:#e07a3a}.tm-aurora .kaca{background:none;padding:0;border-radius:30px;box-shadow:0 18px 40px -22px rgba(27,43,90,.38)}.tm-aurora .kaca-in{border-radius:30px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.95) inset}.tm-aurora .kaca-in::before,.tm-aurora .kaca-in::after{display:none}.tm-aurora .kaca.sorot{box-shadow:0 0 0 2px rgba(240,137,74,.55),0 24px 50px -22px rgba(240,137,74,.55);transform:translateY(-6px)}.tm-aurora .kaca.gelap .kaca-in{background:linear-gradient(140deg,#ffe2cf,#e8e0ff 55%,#dbe8ff);color:var(--navy)}.tm-aurora .gelap .kad-t{color:var(--navy)}.tm-aurora .gelap .kad-d{color:var(--sub)}.tm-aurora .kad-d{color:var(--sub)}.tm-aurora .nom{color:var(--navy);border-radius:18px;background:#ffe2cf;box-shadow:0 8px 16px -8px rgba(240,137,74,.7)}.tm-aurora .nom.emas{background:linear-gradient(140deg,#f6a56b,#e7b45c);color:#fff;box-shadow:0 8px 18px -8px rgba(240,137,74,.9)}.tm-aurora *:nth-child(7n+2)>.kaca .nom:not(.emas),.tm-aurora .ts-mn-i:nth-child(7n+3) .nom,.tm-aurora .ts-fc3:nth-child(7n+2) .nom:not(.emas){background:#dbe8ff;box-shadow:0 8px 16px -8px rgba(108,143,214,.7)}.tm-aurora *:nth-child(7n+3)>.kaca .nom:not(.emas),.tm-aurora .ts-mn-i:nth-child(7n+4) .nom,.tm-aurora .ts-fc3:nth-child(7n+3) .nom:not(.emas){background:#e8e0ff;box-shadow:0 8px 16px -8px rgba(154,134,224,.7)}.tm-aurora *:nth-child(7n+4)>.kaca .nom:not(.emas),.tm-aurora .ts-mn-i:nth-child(7n+5) .nom,.tm-aurora .ts-fc3:nth-child(7n+4) .nom:not(.emas){background:#d6f2e4;box-shadow:0 8px 16px -8px rgba(79,181,138,.7)}.tm-aurora *:nth-child(7n+5)>.kaca .nom:not(.emas),.tm-aurora .ts-mn-i:nth-child(7n+6) .nom,.tm-aurora .ts-fc3:nth-child(7n+5) .nom:not(.emas){background:#fff0c9;box-shadow:0 8px 16px -8px rgba(217,160,74,.7)}.tm-aurora *:nth-child(7n+6)>.kaca .nom:not(.emas),.tm-aurora .ts-mn-i:nth-child(7n+7) .nom,.tm-aurora .ts-fc3:nth-child(7n+6) .nom:not(.emas){background:#ffdbe4;box-shadow:0 8px 16px -8px rgba(224,123,151,.7)}.tm-aurora *:nth-child(7n+7)>.kaca .nom:not(.emas),.tm-aurora .ts-mn-i:nth-child(7n+1) .nom,.tm-aurora .ts-fc3:nth-child(7n+7) .nom:not(.emas){background:#d9f1fb;box-shadow:0 8px 16px -8px rgba(74,169,207,.7)}.tm-aurora .ts-fc3{background:rgba(255,255,255,.92);border:1.5px solid rgba(255,255,255,1);box-shadow:0 24px 50px -24px rgba(27,43,90,.45)}.tm-aurora .ts-fc3::before{display:none}.tm-aurora .ts-fc3.on{border-color:rgba(240,137,74,.7);box-shadow:0 0 0 4px rgba(240,137,74,.18),0 30px 60px -24px rgba(240,137,74,.55)}.tm-aurora .ts-fc3.kos{background:linear-gradient(140deg,#ffe2cf,#e8e0ff)}.tm-aurora .ts-fc3.kos b{background:linear-gradient(100deg,#f0894a,#c99a4a);-webkit-background-clip:text;background-clip:text}.tm-aurora .ts-3d .pd{background:radial-gradient(circle,rgba(240,137,74,.22),rgba(154,134,224,.1) 45%,transparent 68%)}.tm-aurora .ts-3d .pd i,.tm-aurora .ts-mn-ob .pd i{border-color:rgba(240,137,74,.4)}.tm-aurora .ts-gl{border-color:rgba(154,134,224,.45)}.tm-aurora .ts-gl.eq{border-color:rgba(240,137,74,.6)}.tm-aurora .ts-gl-c{background:radial-gradient(circle at 38% 32%,#fff,rgba(220,210,255,.5) 45%,rgba(207,227,255,.25) 70%,transparent 72%)}.tm-aurora .b-hologram .ts-fc3{background:rgba(255,255,255,.92);color:var(--navy);border-color:rgba(108,143,214,.45)}.tm-aurora .b-hologram .ts-fc3 .kad-t{color:var(--navy)}.tm-aurora .ts-hg-c{color:#3d5aa8;background:repeating-linear-gradient(0deg,rgba(108,143,214,.10) 0 2px,transparent 2px 6px),linear-gradient(180deg,rgba(207,227,255,.9),rgba(232,224,255,.6));border-color:rgba(108,143,214,.5)}.tm-aurora .ts-hg-c small{color:#7d8fc0}.tm-aurora .ts-hg-k{background:linear-gradient(0deg,rgba(108,143,214,.3),rgba(108,143,214,.03))}.tm-aurora .b-terowong .ts-fc3.bkg{background:rgba(255,255,255,.9)}.tm-aurora .ts-tw-r{border-color:rgba(240,137,74,.3)}.tm-aurora .ts-pt{background:linear-gradient(0deg,rgba(27,43,90,.05) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(27,43,90,.05) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(160deg,#fff,#f1ecfb);border-color:rgba(240,137,74,.35)}.tm-aurora .ts-pt-r{border-color:rgba(240,137,74,.8);background:radial-gradient(circle,rgba(240,137,74,.18),rgba(240,137,74,.04))}.tm-aurora .skrin,.tm-aurora .ts-fon{background:linear-gradient(160deg,#fff,#eef0f6);box-shadow:0 40px 70px -30px rgba(27,43,90,.35),0 0 0 1px rgba(255,255,255,.9) inset}.tm-aurora .skrin-in,.tm-aurora .ts-fon .lyr,.tm-aurora .ts-fon .lyr .kosong{background:linear-gradient(170deg,#eef3ff,#e6ebf7);color:#9aa6c4}.tm-aurora .ts-tf.dpn{background:linear-gradient(160deg,#fff,#e9ecf3)}.tm-aurora .ts-tf.dpn>.lyr,.tm-aurora .ts-tf.dpn>.lyr>[data-gambar]{background:linear-gradient(170deg,#eef3ff,#e6ebf7);color:#9aa6c4}.tm-aurora .ts-tf.blk{background:linear-gradient(150deg,#ffe2cf,#e8e0ff)}.tm-aurora .ts-tf.sis{background:linear-gradient(90deg,#d9dde6,#fff,#d9dde6)}.tm-aurora .ts-mn-p{background:none;padding:0;box-shadow:0 30px 60px -34px rgba(27,43,90,.4)}.tm-aurora .ts-mn-p>.in{background:rgba(255,255,255,.62);border-radius:34px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.tm-aurora .ts-mn-i{background:rgba(255,255,255,.9);border-radius:24px}.tm-aurora .ts-mn-i.aktif{box-shadow:0 0 0 2px rgba(240,137,74,.55),0 18px 34px -16px rgba(240,137,74,.55)}.tm-aurora .ts-mn-i.aktif .nom{background:linear-gradient(140deg,#f6a56b,#e7b45c);color:#fff}.tm-aurora .ts-mn-h{font-family:Fraunces,Georgia,serif;font-weight:700}.tm-aurora .ts-mn-h em{font-style:italic;background:linear-gradient(100deg,#f0894a,#c99a4a);-webkit-background-clip:text;background-clip:text}.tm-aurora #dots i.dn{background:#f3b88f}.tm-aurora #dots i.on{background:linear-gradient(90deg,#f0894a,#d9a04a)}.tm-aurora #nav .lbl{background:rgba(255,255,255,.75);color:var(--sub)}.tm-aurora .gbtn{background:rgba(255,255,255,.85);box-shadow:0 6px 16px -8px rgba(27,43,90,.3)}.tm-aurora .gbtn.pri{background:linear-gradient(140deg,#f0894a,#d9a04a);box-shadow:0 10px 22px -10px rgba(240,137,74,.8)}.tm-aurora [data-gambar]{border-color:rgba(240,137,74,.45);background:rgba(255,255,255,.6)}.ringan.tm-aurora .bg::before,.ringan.tm-aurora .bg::after,.ringan.tm-aurora .halo{animation:none}.tm-aurora #stage[data-lt=malam] .tb b,.tm-aurora #stage[data-lt=malam] #kira b{color:var(--navy)}.tm-aurora #stage[data-lt=malam] #nav .lbl{color:var(--sub);background:rgba(255,255,255,.75)}.tm-aurora .kaca.gelap{--gold2:#c07a3e}.tm-aurora .gelap .emas{background-image:linear-gradient(100deg,#f0894a,#c99a4a)!important;font-style:italic;font-family:Fraunces,Georgia,serif}
+.tm-kaca{--navy:#eaf2ff;--ink:#eaf2ff;--sub:rgba(214,228,250,.78);--mute:rgba(190,208,236,.55);--gold-tx:#7cc4ff;--gold:#5aa9ff;--gold2:#9fd6ff;color-scheme:dark}
+.tm-kaca body,body.tm-kaca{background:#030814;font-family:Inter,"Plus Jakarta Sans",system-ui,sans-serif}
+.tm-kaca #vp{background:radial-gradient(120% 90% at 50% 0%,#0c2152 0%,#071431 38%,#030814 80%)}
+.tm-kaca .beam,.tm-kaca .floor{display:none}
+.tm-kaca .bg{overflow:hidden}
+.tm-kaca .bg::before,.tm-kaca .bg::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);mix-blend-mode:screen;animation:tmKc 26s ease-in-out infinite alternate}
+.tm-kaca .bg::before{width:900px;height:900px;left:-220px;top:-340px;opacity:.55;background:radial-gradient(closest-side,#1d5cff,transparent)}
+.tm-kaca .bg::after{width:780px;height:780px;right:-220px;bottom:-300px;opacity:.4;background:radial-gradient(closest-side,#00b4ff,transparent);animation-duration:30s}
+@keyframes tmKc{to{transform:translate(90px,50px) scale(1.08)}}
+.tm-kaca .grid{opacity:.5;background-image:linear-gradient(rgba(120,180,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.10) 1px,transparent 1px)}
+.tm-kaca .halo{background:radial-gradient(closest-side,rgba(60,140,255,.35),transparent)}
+.tm-kaca .ts-lt{background:transparent!important}.tm-kaca .ts-lt::after{display:none}
+.tm-kaca .tb b,.tm-kaca #kira b{color:#fff}.tm-kaca .tb span{color:var(--sub)}
+.tm-kaca .vh h1,.tm-kaca .ts-pq blockquote,.tm-kaca .kapsyen,.tm-kaca .kad-t,.tm-kaca h1,.tm-kaca h2,.tm-kaca h3{color:#fff}
+.tm-kaca .vh h1{font-family:Inter,"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.02em}
+.tm-kaca .vh .k,.tm-kaca .ts-nd .tg,.tm-kaca .ts-pq .who{color:#7cc4ff;letter-spacing:.3em}
+.tm-kaca .vh h1 em,.tm-kaca .emas,.tm-kaca .kapsyen em{background:linear-gradient(100deg,#9fd6ff,#4aa3ff 55%,#7c8cff);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-style:normal}
+.tm-kaca .kad-d,.tm-kaca .lead,.tm-kaca p{color:var(--sub)}
+.tm-kaca .kaca{background:none;padding:0;border-radius:26px;box-shadow:0 30px 70px -24px rgba(0,4,20,.85),0 0 50px -14px rgba(80,180,255,.35)}
+.tm-kaca .kaca-in{border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.045) 45%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 0 0 1px rgba(170,210,255,.22) inset,0 1px 0 rgba(255,255,255,.25) inset;color:#eaf2ff}
+.tm-kaca .kaca-in::before,.tm-kaca .kaca-in::after{display:none}
+.tm-kaca .kaca.sorot{box-shadow:0 0 0 1.5px rgba(124,196,255,.7),0 0 60px -10px rgba(80,170,255,.7);transform:translateY(-6px)}
+.tm-kaca .kaca.gelap .kaca-in{background:linear-gradient(140deg,rgba(40,110,255,.35),rgba(20,40,110,.55));color:#fff}
+.tm-kaca .gelap .kad-t{color:#fff}.tm-kaca .gelap .kad-d{color:var(--sub)}
+.tm-kaca .nom{color:#d9ecff;background:rgba(80,160,255,.16);box-shadow:0 0 0 1px rgba(124,196,255,.45) inset,0 0 24px -6px rgba(80,170,255,.6)}
+.tm-kaca .nom.emas{background:linear-gradient(140deg,#3d8bff,#6f7dff);color:#fff;-webkit-text-fill-color:#fff}
+.tm-kaca .ts-fc3{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(170,210,255,.25);color:#eaf2ff;box-shadow:0 30px 60px -24px rgba(0,4,20,.8)}
+.tm-kaca .ts-fc3::before{display:none}
+.tm-kaca .ts-fc3.on{border-color:rgba(124,196,255,.8);box-shadow:0 0 0 4px rgba(80,170,255,.18),0 0 60px -10px rgba(80,170,255,.6)}
+.tm-kaca .skrin,.tm-kaca .ts-fon{background:linear-gradient(160deg,#1a2440,#0b1228);box-shadow:0 40px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(170,210,255,.25) inset}
+.tm-kaca .skrin-in,.tm-kaca .ts-fon .lyr,.tm-kaca .ts-fon .lyr .kosong{background:linear-gradient(170deg,#0f1b3a,#091330);color:#7f93bd}
+.tm-kaca [data-gambar]{border-color:rgba(124,196,255,.45);background:rgba(255,255,255,.05);color:#8fa6d0}
+.tm-kaca .ts-bd .hd.a{color:#c5cfe2;background:rgba(255,255,255,.1)}.tm-kaca .ts-bd .col.a{background:rgba(255,255,255,.06)}
+.tm-kaca .ts-rail{background:rgba(124,196,255,.25)}
+.tm-kaca .ts-mn-p{background:none}.tm-kaca .ts-mn-p>.in{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(170,210,255,.2)}
+.tm-kaca .ts-mn-i{background:rgba(255,255,255,.07);color:#eaf2ff}
+.tm-kaca .ts-mn-i.aktif{box-shadow:0 0 0 1.5px rgba(124,196,255,.7),0 0 40px -10px rgba(80,170,255,.6)}
+.tm-kaca #nav .lbl{color:#9fd6ff;background:rgba(255,255,255,.08)}
+.tm-kaca .gbtn{background:rgba(255,255,255,.1);color:#eaf2ff;box-shadow:0 0 0 1px rgba(170,210,255,.2) inset}
+.tm-kaca .gbtn svg{stroke:#eaf2ff}
+.tm-kaca .gbtn.pri{background:linear-gradient(140deg,#2f7bff,#5b6cff)}
+.tm-kaca #dots i.dn{background:rgba(124,196,255,.5)}.tm-kaca #dots i.on{background:linear-gradient(90deg,#4aa3ff,#7c8cff)}
+.tm-kaca .sorot .kaca-in,.tm-kaca .kaca.sorot{border-color:rgba(124,196,255,.7)!important}
+.ringan.tm-kaca .bg::before,.ringan.tm-kaca .bg::after{animation:none}
+
 </script>
 <script type="text/plain" id="tplRun">/* ===== Masa jalan tayangan TigerSlide (dibenam dalam fail eksport) =====
    CFG = {mula, semua, auto, sfx, muzik}
@@ -1092,8 +1187,8 @@ function dokumen(o){
   return '<!doctype html>\n<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+
     '<title>Slaid TigerScan'+(o.agenda?' Agenda '+esc(o.agenda):'')+(o.nama?' – '+esc(o.nama):'')+'</title>\n'+
     '<!-- Dijana oleh TigerSlide. Untuk digabung ke fail pembentangan induk: salin setiap <section class="slaid">. -->\n'+
-    '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">\n'+
-    '<style id="teras">'+css+'</style></head><body>\n<div id="vp"><div id="stage">\n'+
+    '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">\n'+
+    '<style id="teras">'+css+'</style></head><body class="'+temaKelas()+'">\n<div id="vp"><div id="stage">\n'+
     '<div class="bg"><div class="beam b1"></div><div class="beam b2"></div><div class="floor"></div><div class="grid"></div><div class="halo"></div></div>\n'+
     '<div class="tb"><i class="lg"></i><div><b>TIGERSCAN</b><span>SMART INSPECTION</span></div></div>\n'+
     '<!-- ===== MULA SLAID ANDA ===== -->\n'+(EKSPORT=true,S.slaid.map(slaidHtml).join('\n'))+(EKSPORT=false,'')+'\n<!-- ===== TAMAT SLAID ANDA ===== -->\n'+
@@ -1885,6 +1980,7 @@ $('bTutupTayang').addEventListener('click',tutupTayang);
 /* ---------- tetapan tayangan + bunyi pratonton ---------- */
 var MZ={tiada:'Tiada',tenang:'Ambien tenang',teknologi:'Ambien teknologi'};
 function tetapan(){
+  if($('tTema'))[].forEach.call($('tTema').children,function(x){x.setAttribute('aria-pressed',String(x.dataset.tema===temaKini()));});
   var t=S.tetapan=S.tetapan||{sfx:true,muzik:'tiada'};
   $('tMz').innerHTML=Object.keys(MZ).map(function(k){var on=(t.muzik||'tiada')===k;return '<button type="button" role="radio" aria-checked="'+on+'" data-mz="'+k+'" class="'+(on?'on':'')+'">'+MZ[k]+'</button>';}).join('');
   $('tSfx').checked=t.sfx!==false;
@@ -1901,6 +1997,93 @@ function dengarMz(k){var a=dCtx();if(!a)return;var g=a.createGain(),os=[];g.gain
 
 /* ---------- lukis semua ---------- */
 function semua(sv){senarai();borang();pratonton();if(sv)simpan();}
+/* ===== TEMPLAT + MULA BAHARU + SAMBUNGAN AI ===== */
+var TEMA={
+  kaca:{n:'Spatial Glass',d:'Templat induk: perak-putih, kaca, navy + emas',c:''},
+  aurora:{n:'Aurora',d:'Cerah lembut, cahaya pastel, tajuk serif',c:'tm-aurora'},
+  spatial:{n:'Kaca Spatial',d:'Gelap biru malam, panel kaca terapung',c:'tm-kaca'}
+};
+function temaKini(){var t=(S.tetapan&&S.tetapan.tema)||'kaca';return TEMA[t]?t:'kaca';}
+function temaKelas(){return TEMA[temaKini()].c;}
+function kadTema(el,pilih,cb){
+  el.innerHTML=Object.keys(TEMA).map(function(k){var t=TEMA[k];return '<button type="button" class="tpl-c" data-tema="'+k+'" aria-pressed="'+(k===pilih)+'"><div class="sw '+k+'">'+t.n+'<i></i></div><div class="tx"><b>'+t.n+'</b><span>'+t.d+'</span></div></button>';}).join('');
+  el.onclick=function(e){var b=e.target.closest('[data-tema]');if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute('aria-pressed',x===b);});cb(b.dataset.tema);};
+}
+/* --- sambungan AI melalui pelayan perantara (Cloudflare Worker) --- */
+var AI_URL_ASAL=''; /* diisi apabila alamat Worker bos diterima */
+function aiCfg(){var c={};try{c=JSON.parse(localStorage.getItem('ts-ai')||'{}');}catch(e){}c.url=c.url||AI_URL_ASAL;return c;}
+function aiSimpan(c){try{localStorage.setItem('ts-ai',JSON.stringify(c));}catch(e){}}
+function blobUrl(b){return new Promise(function(ok,no){if(typeof b==='string')return ok(b);var r=new FileReader();r.onload=function(){ok(r.result);};r.onerror=no;r.readAsDataURL(b);});}
+function jsonDari(t){t=String(t||'').replace(/^[\s\S]*?```(?:json)?\s*/,function(m){return m.indexOf('```')>=0?'':m;}).replace(/```[\s\S]*$/,'');var a=t.indexOf('{'),z=t.lastIndexOf('}');if(a<0||z<a)throw new Error('AI tidak memulangkan data yang sah.');return JSON.parse(t.slice(a,z+1));}
+var aiPelayan={json:async function(arahan,o){
+  var c=aiCfg();if(!c.url||!c.kod)throw {code:'tiada'};
+  var g=[];for(var i=0;i<((o&&o.images)||[]).length&&i<6;i++)g.push(await blobUrl(o.images[i]));
+  var r;try{r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kod:c.kod,gambar:g,teks:arahan,sistem:'Anda pembantu penyusun slaid TigerSlide. Jawab dengan JSON sahaja.'})});}
+  catch(e){throw new Error('Tidak dapat menghubungi pelayan AI. Semak internet.');}
+  var d={};try{d=await r.json();}catch(e){}
+  if(r.status===429)throw {code:'rate_limited'};
+  if(!r.ok)throw new Error(d.ralat||('Pelayan AI ralat '+r.status));
+  return jsonDari(d.jawapan);
+}};
+function aiAda(){var c=aiCfg();return !!(c.url&&c.kod);}
+function aiPasang(){if(!sampleFn&&aiAda())sampleFn=aiPelayan;}
+/* nota → beberapa slaid (AI) */
+var ARAHAN_NOTA='Di bawah ialah nota/isi kandungan untuk pembentangan (Bahasa Melayu). Susun menjadi siri slaid pembentangan yang kemas, satu idea utama setiap slaid, dan pulangkan JSON sahaja.\n'+
+ 'Peraturan: guna HANYA fakta, angka, nama dan istilah yang ada dalam nota. JANGAN reka angka atau fakta baharu; jika angka diperlukan tetapi tiada, tulis [ANGKA]. Ringkaskan ayat panjang menjadi poin padat. Maksimum 6 item setiap slaid, maksimum 25 slaid. Mulakan dengan satu slaid jenis "tajuk".\n'+
+ 'Pilih "jenis" setiap slaid: tajuk, grid (2-4 perkara setara), tangga (langkah/proses), garis (garis masa/fasa), lapisan (hierarki), banding (dua lajur, sebelum lwn selepas), akordion (5-6 perkara / soal-jawab), angka (statistik), petikan, mesej (satu mesej utama), skrin (senarai poin). Pelbagaikan jenis supaya slaid tidak sama rupa.\n'+
+ 'Format: {"slaid":[{"kicker":"","tajuk":"","emas":"perkataan akhir tajuk yang ditekankan","jenis":"...","lead":"","item":[{"tg":"","t":"","d":"","n":"","u":""}],"kiri":"","kanan":"","petikan":"","sumber":""}]}\n\nNOTA:\n';
+async function teksNota(f){
+  var n=f.name||'',ext=(n.split('.').pop()||'').toLowerCase();
+  if(ext==='docx'){var Z=await pustaka('jszip','JSZip'),zip=await Z.loadAsync(f),x=new DOMParser().parseFromString(await zip.file('word/document.xml').async('string'),'application/xml');
+    return [].map.call(x.getElementsByTagName('w:p'),function(p){var st=p.getElementsByTagName('w:pStyle')[0],sv=st?st.getAttribute('w:val')||'':'';var t=[].map.call(p.getElementsByTagName('w:t'),function(t){return t.textContent;}).join('');return t.trim()?((/Heading|Tajuk|Title/i.test(sv)?'# ':'')+t):'';}).filter(Boolean).join('\n');}
+  if(ext==='pdf'){var L=await pustaka('pdf','pdfjsLib');L.GlobalWorkerOptions.workerSrc=LIB.pdfw;var doc=await L.getDocument({data:await f.arrayBuffer()}).promise,o=[];
+    for(var i=1;i<=Math.min(doc.numPages,40);i++){var tc=await (await doc.getPage(i)).getTextContent();o.push(tc.items.map(function(t){return t.str;}).join(' '));}return o.join('\n\n');}
+  return bacaTeks(f);
+}
+async function notaKeSlaid(f){
+  if(!sampleFn)return importSatu(f);
+  var t=(await teksNota(f)).replace(/\n{3,}/g,'\n\n').trim();
+  if(!t)return importSatu(f);
+  stat('AI sedang menyusun nota "'+f.name+'"…','');
+  var o=await sampleFn.json(ARAHAN_NOTA+t.slice(0,18000));caraBaca='AI Claude';
+  return (o&&o.slaid||[]).slice(0,25).map(function(x,i){x.kicker=x.kicker||' ';return dariStruktur(x,f.name,i+1);}).filter(Boolean);
+}
+/* --- aliran Mula Baharu --- */
+var MB={l:1,tema:'kaca',nota:[],slaid:[]};
+function mbLangkah(l){MB.l=l;[].forEach.call(document.querySelectorAll('#mMula [data-lp]'),function(p){p.hidden=+p.dataset.lp!==l;});
+  [].forEach.call(document.querySelectorAll('#mMula [data-l]'),function(x){x.classList.toggle('on',+x.dataset.l<=l);});
+  $('mUndur').hidden=l!==2;$('mTeruskan').hidden=l===3;$('mBatal').hidden=l===3;
+  $('mTeruskan').textContent=l===1?'Teruskan':'Jana slaid';}
+function mbZon(z,arr){var ul=$(z).querySelector('ul');ul.innerHTML=arr.map(function(f){return '<li>'+esc(f.name)+'</li>';}).join('');$(z).classList.toggle('ada',arr.length>0);}
+function aiStatus(){var c=aiCfg();$('aiSt').textContent=c.url&&c.kod?'· disambung':(c.url?'· perlukan kod akses':'· belum disetkan');$('aiSt').className='aiSt '+(c.url&&c.kod?'ok':'no');}
+function bukaMula(){MB={l:1,tema:temaKini(),nota:[],slaid:[]};kadTema($('tplPilih'),MB.tema,function(k){MB.tema=k;});
+  mbZon('zNota',[]);mbZon('zSlaid',[]);var c=aiCfg();$('aiUrl').value=c.url||'';$('aiKod').value=c.kod||'';aiStatus();
+  $('mGanti').checked=!S.slaid.length||S.slaid.every(function(x){return /CONTOH/i.test(JSON.stringify(x));});
+  mbLangkah(1);buka('mMula');}
+$('fNota').addEventListener('change',function(){MB.nota=MB.nota.concat([].slice.call(this.files||[]));mbZon('zNota',MB.nota);this.value='';});
+$('fSlaid').addEventListener('change',function(){MB.slaid=MB.slaid.concat([].slice.call(this.files||[]));mbZon('zSlaid',MB.slaid);this.value='';});
+['aiUrl','aiKod'].forEach(function(id){$(id).addEventListener('change',function(){var c=aiCfg();c.url=$('aiUrl').value.trim();c.kod=$('aiKod').value.trim();aiSimpan(c);if(sampleFn===aiPelayan&&!aiAda())sampleFn=null;aiPasang();aiStatus();});});
+$('mBatal').addEventListener('click',function(){tutup('mMula');});
+$('mUndur').addEventListener('click',function(){mbLangkah(1);});
+$('mTeruskan').addEventListener('click',async function(){
+  if(MB.l===1){S.tetapan.tema=MB.tema;tetapan();simpan();pratonton();mbLangkah(2);return;}
+  if(!MB.nota.length&&!MB.slaid.length){tutup('mMula');stat('Templat '+TEMA[MB.tema].n+' dipilih. Tambah slaid secara manual, atau buka Mula Baharu semula untuk muat naik fail.','ok');return;}
+  mbLangkah(3);aiPasang();salahLuar=[];caraBaca='';var hasil=[],salah=[];
+  var semua_=MB.nota.map(function(f){return {f:f,n:1};}).concat(MB.slaid.map(function(f){return {f:f,n:0};}));
+  for(var i=0;i<semua_.length;i++){var x=semua_[i];$('mProg').textContent='Fail '+(i+1)+' / '+semua_.length+': '+x.f.name+(sampleFn&&x.n?' (AI menyusun nota)':'');
+    try{CARA='tukar';var r=x.n?await notaKeSlaid(x.f):await importSatu(x.f);if(r&&r.length)hasil=hasil.concat(r);else salah.push('Tiada isi dalam "'+x.f.name+'".');}
+    catch(e){if(e&&e.code==='batal')continue;salah.push(e&&e.code==='tiada'?'AI belum disambung.':(e&&e.code==='rate_limited'?'AI sibuk, cuba lagi sebentar.':(e&&e.message)||('"'+x.f.name+'" tidak dapat dibaca.')));}}
+  CARA='';tutup('mMula');
+  if(hasil.length){if($('mGanti').checked){S.slaid=hasil;S.cur=0;}else{var at=S.slaid.length;S.slaid=S.slaid.concat(hasil);S.cur=at;}semua(true);}
+  salah=salah.concat(salahLuar.filter(function(x,i){return salahLuar.indexOf(x)===i;}));
+  var mStat=(hasil.length?hasil.length+' slaid dijana dalam templat '+TEMA[temaKini()].n+(caraBaca?' (dibaca menggunakan '+caraBaca+')':'')+'. Semak teks dan fakta setiap slaid.':'Tiada slaid dijana.')+(salah.length?' '+salah.join(' '):'');setTimeout(function(){stat(mStat,hasil.length&&!salah.length?'ok':'bad');},700);
+});
+$('bMula').addEventListener('click',bukaMula);
+$('tTema')&&kadTema($('tTema'),temaKini(),function(k){S.tetapan.tema=k;simpan();pratonton();});
+aiPasang();
+window.TS_UJI={ai:function(f){sampleFn=f;},S:function(){return S;},dokumen:dokumen,tetapan:tetapan};
+try{if(!localStorage.getItem('ts-mula')){localStorage.setItem('ts-mula','1');setTimeout(bukaMula,400);}}catch(e){}
+
 var o=muat();S.slaid=o.slaid;S.tetapan=o.tetapan||{sfx:true,muzik:'tiada'};S.cur=Math.min(o.cur||0,S.slaid.length-1);
 try{if(localStorage.getItem(KEY+'-tutupPeraturan'))$('rules').open=false;}catch(e){}
 $('rules').addEventListener('toggle',function(){try{localStorage.setItem(KEY+'-tutupPeraturan',$('rules').open?'':'1');}catch(e){}});
