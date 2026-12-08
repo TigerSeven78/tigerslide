@@ -1327,6 +1327,22 @@ html.kv-menu .slaid .kv-hit:hover,html.kv-menu .slaid .kv-hit.tv-hover{box-shado
 .kv-mn{position:absolute;left:0;right:0;top:0;text-align:center;padding-top:30px;pointer-events:none}
 .rbs-kanvas .slaid.rb-_papan{pointer-events:none}.rbs-kanvas .slaid.rb-_papan:not(.aktif){opacity:0}
 .kv-mn h1{font-size:64px;margin:8px 0 10px}.kv-mn p{font-size:22px;color:var(--p-mut)}
+
+/* ===== TEMA CERAH LEMBUT ===== */
+body.tm2-cerah{--p-bg:#f6f8fb;--p-card:#ffffff;--p-ink:#24324d;--p-mut:#74819a;--p-pri:#5b8fd0;--p-pri2:#4677b8;--p-ak:#ee9f7e;--p-ak2:#f6c4ad;--p-soft:#eaf3fb;--p-hud:#5b8fd0;--p-hud2:#ee9f7e;--p-sbg:#090704;--p-sak:#9b6a2e}
+/* reka bentuk gelap jadi cerah: terbalikkan kecerahan, kekalkan warna */
+body.tm2-cerah.rbs-taktikal #stage,body.tm2-cerah.rbs-spatial #stage,body.tm2-cerah.rbs-filem #stage,body.tm2-cerah.rbs-masa #stage,body.tm2-cerah.rbs-pemuka #stage{filter:invert(1) hue-rotate(180deg) saturate(.85)}
+body.tm2-cerah.rbs-taktikal #stage img,body.tm2-cerah.rbs-spatial #stage img,body.tm2-cerah.rbs-filem #stage img,body.tm2-cerah.rbs-masa #stage img,body.tm2-cerah.rbs-pemuka #stage img{filter:invert(1) hue-rotate(180deg)}
+body.tm2-cerah.rbs-taktikal,body.tm2-cerah.rbs-spatial,body.tm2-cerah.rbs-filem,body.tm2-cerah.rbs-masa,body.tm2-cerah.rbs-pemuka{background:#f6f8fb}
+body.tm2-cerah.rbs-filem .fm-grain{opacity:.05}
+body.tm2-cerah.rbs-taktikal,body.tm2-cerah.rbs-spatial,body.tm2-cerah.rbs-filem,body.tm2-cerah.rbs-masa,body.tm2-cerah.rbs-pemuka{--p-sak:#2f64a8;--p-ak2:#2f64a8;--p-ak:#7a3417;--p-pri:#2f64a8;--p-pri2:#244f86;--p-hud:#2f64a8;--p-hud2:#7a3417}
+/* reka bentuk cerah: latar lebih lembut */
+body.tm2-cerah.rbs-bento #stage{background:radial-gradient(60% 60% at 10% 0%,#fff,transparent 60%),radial-gradient(60% 70% at 100% 100%,#fde5d8,transparent 65%),radial-gradient(50% 60% at 90% 10%,#dcecfb,transparent 60%),#f6f8fb}
+body.tm2-cerah .mj-pg{background:#fbfaf6}
+body.tm2-cerah.rbs-kanvas{background-color:#f3f6fa}
+body.tm2-cerah .lp-bg{background:radial-gradient(60% 60% at 20% 10%,#fff,transparent 60%),radial-gradient(50% 60% at 90% 90%,#fde5d8,transparent 60%),#f4f7fb}
+body.tm2-cerah.rbs-taktikal #nav,body.tm2-cerah.rbs-spatial #nav,body.tm2-cerah.rbs-filem #nav,body.tm2-cerah.rbs-masa #nav,body.tm2-cerah.rbs-pemuka #nav{filter:invert(1) hue-rotate(180deg);background:transparent;border-color:transparent;backdrop-filter:none}
+body.tm2-cerah.rbs-taktikal #nav #kira,body.tm2-cerah.rbs-spatial #nav #kira,body.tm2-cerah.rbs-filem #nav #kira,body.tm2-cerah.rbs-masa #nav #kira,body.tm2-cerah.rbs-pemuka #nav #kira{color:#24324d}
 </script>
 <script type="text/plain" id="tplCss2">
 /* ===== TigerSlide: susun atur & gaya pergerakan tambahan (awalan ts-) ===== */
@@ -3529,6 +3545,8 @@ var RB={
    lt:{mesej:'malam',orbit:'malam',o3d:'malam'},lt0:'perak',bn:{tajuk:'loceng',mesej:'loceng'},bn0:'lembut',c:['#eef2f8','#0B2463','#C9A35A']},
  sinematik:{n:'Sinematik Malam',d:'Gelap dan dramatik. Hebat di skrin besar dan dewan.',tema:'spatial',muzik:'teknologi',sfx:true,
    gm:{tajuk:'zum',mesej:'imbas',o3d:'zum',angka:'pantul'},seq:['zum','imbas','putar','kabur','luncur'],lt0:'malam',bn:{tajuk:'dramatik',mesej:'dramatik'},bn0:'imbas',c:['#0a1433','#3d6fe0','#9fc0ff']},
+ cerah:{n:'Cerah Lembut',d:'Latar putih susu, biru langit dan pic lembut. Terang dan tenang, sesuai untuk semua reka bentuk.',tema:'aurora',muzik:'tenang',sfx:true,
+   gm:{tajuk:'kabur',petikan:'kabur'},seq:['naik','kabur','zum','luncur'],lt0:'perak',bn:{tajuk:'loceng'},bn0:'lembut',c:['#fbfaf6','#bfdcf5','#f6c9b4']},
  aurora:{n:'Aurora Lembut',d:'Cerah, pastel dan mesra. Untuk latihan dan sekolah.',tema:'aurora',muzik:'tenang',sfx:true,
    gm:{tajuk:'naik',petikan:'kabur'},seq:['naik','pantul','kabur','luncur'],lt0:'perak',bn:{tajuk:'loceng'},bn0:'lembut',c:['#fbf3ea','#f2a97e','#8fb2f0']},
  teknologi:{n:'Imbasan Teknologi',d:'Garis imbasan dan grid. Untuk sistem, produk digital dan data.',tema:'kaca',muzik:'teknologi',sfx:true,
