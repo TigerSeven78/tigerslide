@@ -351,6 +351,15 @@ a.btn{text-decoration:none;color:inherit}
 .rbsc{max-height:min(66vh,700px);overflow:auto;padding-right:4px}
 .rbsc .rbg{max-height:none;overflow:visible}
 .rbg.r4{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+
+/* ===== KULIT EDITOR: LEMBUT & CERAH (diminta bos) ===== */
+:root[data-theme="light"]{--bg:#f3f6fb;--panel:#ffffff;--panel2:#f6f9fd;--line:#e3e9f3;--fg:#1d2b4a;--sub:#5d6b86;--mute:#97a2b6;--shadow:0 14px 34px -22px rgba(60,90,150,.35);color-scheme:light}
+:root[data-theme="light"] body{background:linear-gradient(155deg,#f6faff 0%,#f5f3fc 48%,#fdf6f0 100%) fixed}
+:root[data-theme="light"] .top{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,214,235,.6);box-shadow:0 6px 24px -20px rgba(60,90,150,.4)}
+:root[data-theme="light"] .rail{background:rgba(255,255,255,.55);border-right-color:rgba(200,214,235,.6)}
+:root[data-theme="light"] .insp{background:rgba(255,255,255,.7);border-left-color:rgba(200,214,235,.6)}
+:root[data-theme="light"] .stage{background:radial-gradient(55% 45% at 20% 10%,rgba(191,220,245,.55),transparent 70%),radial-gradient(50% 45% at 85% 90%,rgba(246,201,180,.45),transparent 70%),radial-gradient(40% 40% at 90% 10%,rgba(214,200,245,.35),transparent 70%)}
+:root[data-theme="light"] .ed{background:transparent}
 </style>
 
 <div class="top"><div class="in wrap">
@@ -3123,6 +3132,8 @@ senarai();borang();
 H=[snap()];hi=0;hBtn();lencana('Disimpan dalam pelayar ini','ok');
 addEventListener('resize',thSkala);
 })();
+/* kulit lembut & cerah sentiasa untuk editor (diminta bos), walaupun peranti dalam mod gelap */
+try{document.documentElement.setAttribute('data-theme','light');}catch(e){}
 
 /* ===== SENTUH + ALAT KAWALAN TELEFON (PeerJS) ===== */
 (function(){
