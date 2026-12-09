@@ -1789,6 +1789,78 @@ body.tm2-cerah.rbs-neon #nav #kira,body.tm2-cerah.rbs-galaksi #nav #kira{color:#
 .rbs-kanvas .kv-nt b{font-size:34px}.rbs-kanvas .kv-nt p{font-size:21px}
 .rbs-filem .fm-c b{font-size:40px}.rbs-filem .fm-c p{font-size:22px}
 .rbs-majalah .mj-it b{font-size:34px}.rbs-majalah .mj-it p{font-size:21px}
+
+
+/* ===== POLES TEMA (tm2-*): palet lebih kaya + suasana cahaya sendiri setiap tema ===== */
+/* lapisan suasana: body::before (cahaya bergerak) + body::after (tekstur/vignet). Tidak sentuh susun atur. */
+body[class*="tm2-"]::before,body[class*="tm2-"]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){body[class*="tm2-"]::before,body[class*="tm2-"]::after{animation:none!important}}
+@keyframes tmDrift{0%{transform:translate3d(-3%,-2%,0) scale(1)}50%{transform:translate3d(3%,2%,0) scale(1.08)}100%{transform:translate3d(-3%,-2%,0) scale(1)}}
+@keyframes tmSapu{0%{transform:translate3d(-60%,0,0) rotate(12deg)}55%,100%{transform:translate3d(160%,0,0) rotate(12deg)}}
+@keyframes tmImbas{0%{transform:translate3d(0,-20vh,0)}100%{transform:translate3d(0,120vh,0)}}
+@keyframes tmKelip{0%,100%{opacity:.25}50%{opacity:.75}}
+@keyframes tmStreak{0%,100%{transform:translate3d(-8%,0,0) scaleX(1);opacity:.55}50%{transform:translate3d(8%,0,0) scaleX(1.15);opacity:.9}}
+
+/* ---------- 1. EKSEKUTIF KACA: navy dalam, emas champagne, kilauan menyapu ---------- */
+body.tm2-eksekutif{--p-pri:#0a2160;--p-pri2:#06174a;--p-ak:#c9a35a;--p-ak2:#ecd08f;--p-soft:#f5efe1;--p-hud:#ecd08f;--p-sak:#ecd08f}
+body.tm2-eksekutif:not(.rbs){--navy:#0a2160;--navy2:#173a8c;--gold:#c9a35a;--gold2:#efd9a6;--gold-tx:#93702c}
+body.tm2-eksekutif::before{inset:-20% -40%;background:linear-gradient(90deg,transparent 42%,rgba(255,240,205,.22) 49%,rgba(255,255,255,.32) 50%,rgba(255,240,205,.22) 51%,transparent 58%);mix-blend-mode:soft-light;animation:tmSapu 9s cubic-bezier(.6,0,.3,1) infinite}
+body.tm2-eksekutif::after{background:radial-gradient(38% 46% at 90% 4%,rgba(236,208,143,.30),transparent 70%),radial-gradient(130% 100% at 50% 45%,transparent 62%,rgba(6,18,52,.20) 100%)}
+body.tm2-eksekutif:not(.rbs-neon) .slaid h1 em{background:linear-gradient(180deg,#f3dc9f 0%,#d4ab5c 55%,#a97b2e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 2. SINEMATIK MALAM: biru dalam, suar kanta anamorfik, vignet filem ---------- */
+body.tm2-sinematik{--p-bg:#070e27;--p-card:#0f1a42;--p-ink:#eef3ff;--p-mut:#a3b3d9;--p-pri:#4a7cff;--p-pri2:#2f58d0;--p-ak:#8fb6ff;--p-ak2:#cfe0ff;--p-soft:#142159;--p-hud:#8fb6ff;--p-hud2:#4a7cff;--p-sbg:#01030b;--p-sak:#9cc2ff}
+body.tm2-sinematik::before{inset:auto -10% 34% -10%;height:3px;background:linear-gradient(90deg,transparent,rgba(120,170,255,.0) 10%,rgba(140,185,255,.85) 48%,#fff 50%,rgba(140,185,255,.85) 52%,rgba(120,170,255,0) 90%,transparent);filter:blur(1.5px);box-shadow:0 0 30px 6px rgba(90,140,255,.35);mix-blend-mode:screen;animation:tmStreak 7s ease-in-out infinite}
+body.tm2-sinematik::after{background:radial-gradient(120% 95% at 50% 48%,transparent 55%,rgba(0,2,10,.55) 100%),radial-gradient(30% 40% at 12% 0%,rgba(74,124,255,.22),transparent 70%)}
+body.tm2-sinematik:not(.rbs-neon) .slaid h1 em{background:linear-gradient(180deg,#ffffff 0%,#b9d0ff 45%,#5f8cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 3. CERAH LEMBUT: putih susu, awan pastel hanyut perlahan ---------- */
+body.tm2-cerah{--p-pri:#4d86cf;--p-pri2:#3a6fb3;--p-ak:#ef9b78;--p-ak2:#f7c2a9;--p-soft:#eaf3fc}
+body.tm2-cerah::before{inset:-15%;background:radial-gradient(30% 34% at 18% 20%,rgba(170,206,245,.55),transparent 70%),radial-gradient(28% 32% at 82% 78%,rgba(250,196,170,.5),transparent 70%),radial-gradient(24% 28% at 78% 16%,rgba(214,198,248,.42),transparent 70%),radial-gradient(22% 26% at 26% 84%,rgba(186,232,214,.38),transparent 70%);mix-blend-mode:multiply;opacity:.55;animation:tmDrift 22s ease-in-out infinite}
+body.tm2-cerah::after{background:radial-gradient(120% 90% at 50% 40%,rgba(255,255,255,.18),transparent 60%)}
+body.tm2-cerah:not(.rbs-taktikal):not(.rbs-spatial):not(.rbs-filem):not(.rbs-masa):not(.rbs-pemuka):not(.rbs-neon):not(.rbs-galaksi) .slaid h1 em{background:linear-gradient(100deg,#4d86cf 0%,#8b7fe0 50%,#ef9b78 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 4. AURORA LEMBUT: pic, lavender, biru, cahaya aurora bergerak ---------- */
+body.tm2-aurora{--p-pri:#e2774a;--p-pri2:#c55f35;--p-ak:#8aa8f2;--p-ak2:#c3b0f7;--p-soft:#fde6d6}
+body.tm2-aurora::before{inset:-20%;background:radial-gradient(34% 30% at 22% 18%,rgba(255,176,140,.6),transparent 70%),radial-gradient(32% 30% at 80% 24%,rgba(170,150,245,.5),transparent 70%),radial-gradient(36% 30% at 60% 88%,rgba(140,185,250,.45),transparent 70%);mix-blend-mode:soft-light;animation:tmDrift 16s ease-in-out infinite}
+body.tm2-aurora::after{background:radial-gradient(130% 100% at 50% 45%,transparent 65%,rgba(120,70,60,.10) 100%)}
+body.tm2-aurora:not(.rbs-neon) .slaid h1 em{background:linear-gradient(100deg,#e2774a 0%,#d46aa0 50%,#8a8cf0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 5. IMBASAN TEKNOLOGI: siaan biru-siber, grid halus, garis imbasan ---------- */
+body.tm2-teknologi{--p-pri:#0a3d86;--p-pri2:#062c66;--p-ak:#1fb8e8;--p-ak2:#7fe6ff;--p-soft:#dcf4fc;--p-hud:#2fe0ff;--p-sak:#2fe0ff}
+body.tm2-teknologi:not(.rbs){--navy:#0a3d86;--navy2:#1555b0;--gold:#1fb8e8;--gold2:#a6ecff;--gold-tx:#0c7ea6}
+body.tm2-teknologi::before{inset:0 0 auto;height:22vh;background:linear-gradient(180deg,transparent,rgba(47,224,255,.10) 80%,rgba(47,224,255,.45) 99%,transparent);mix-blend-mode:screen;animation:tmImbas 6.5s linear infinite}
+body.tm2-teknologi::after{background-image:linear-gradient(rgba(31,184,232,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,184,232,.07) 1px,transparent 1px),radial-gradient(120% 95% at 50% 45%,transparent 60%,rgba(2,20,50,.22) 100%);background-size:48px 48px,48px 48px,100% 100%;-webkit-mask-image:radial-gradient(90% 80% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(90% 80% at 50% 50%,#000 30%,transparent 100%)}
+body.tm2-teknologi:not(.rbs-neon) .slaid h1 em{background:linear-gradient(100deg,#1fb8e8 0%,#2fe0ff 45%,#3b7bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 6. PENTAS EMAS: emas hangat, kilauan berkelip ---------- */
+body.tm2-emas{--p-pri:#0a2160;--p-ak:#e3a133;--p-ak2:#ffcd5c;--p-soft:#fff0cc;--p-hud:#ffcd5c;--p-hud2:#ff8a2a;--p-sak:#ffcd5c}
+body.tm2-emas:not(.rbs){--navy:#0a2160;--gold:#e0a63c;--gold2:#ffd98a;--gold-tx:#a0701a}
+body.tm2-emas::before{background-image:radial-gradient(circle,rgba(255,225,150,.95) 0 1.4px,transparent 2.2px),radial-gradient(circle,rgba(255,240,200,.85) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,205,92,.9) 0 1.8px,transparent 2.6px);background-size:210px 190px,150px 170px,330px 290px;background-position:0 0,60px 90px,120px 40px;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent 100%);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent 100%);animation:tmKelip 3.2s ease-in-out infinite}
+body.tm2-emas::after{background:radial-gradient(70% 45% at 50% 108%,rgba(255,170,60,.30),transparent 70%),radial-gradient(40% 40% at 50% -6%,rgba(255,220,140,.30),transparent 70%),radial-gradient(130% 100% at 50% 45%,transparent 62%,rgba(60,30,0,.16) 100%)}
+body.tm2-emas:not(.rbs-neon) .slaid h1 em{background:linear-gradient(180deg,#ffe7a3 0%,#f0b443 50%,#b97614 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 7. FORMAL SENYAP: grafit, kertas halus, tiada gerakan ---------- */
+body.tm2-formal{--p-pri:#1b2741;--p-pri2:#0f182b;--p-ak:#7f8aa1;--p-ak2:#b9c2d6;--p-soft:#eceff4}
+body.tm2-formal:not(.rbs){--navy:#1b2741;--navy2:#2c3a5a;--gold:#8f99ad;--gold2:#cfd5e2;--gold-tx:#5d6780}
+body.tm2-formal::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.06;mix-blend-mode:multiply}
+body.tm2-formal::after{background:radial-gradient(130% 100% at 50% 45%,transparent 65%,rgba(15,24,43,.12) 100%)}
+body.tm2-formal:not(.rbs) .slaid h1 em{color:#5d6780}
+
+/* ---------- Klasik (templat kaca): latar ikut tema ---------- */
+body.tm2-teknologi:not(.rbs) #vp{background:radial-gradient(120% 80% at 50% 38%,#ffffff 0%,#eef7fc 40%,#cfe3f2 100%)}
+body.tm2-emas:not(.rbs) #vp{background:radial-gradient(120% 80% at 50% 38%,#fffdf7 0%,#fbf2de 45%,#ecd9b0 100%)}
+body.tm2-formal:not(.rbs) #vp{background:radial-gradient(120% 80% at 50% 38%,#ffffff 0%,#f5f6f8 45%,#e1e4ea 100%)}
+body.tm2-eksekutif:not(.rbs) #vp{background:radial-gradient(120% 80% at 50% 38%,#ffffff 0%,#f2f4f9 40%,#d9e0ec 100%)}
+
+/* jubin berwarna (Bento dll): kekalkan kontras, tiada teks gradien */
+body[class*="tm2-"] .slaid .pri h1 em,body[class*="tm2-"] .slaid .gelap h1 em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--p-ak2)!important}
+body.tm2-cerah .slaid .pri h1 em,body.tm2-aurora .slaid .pri h1 em{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.12)}
+body.tm2-formal .slaid .pri h1 em{color:#c9d0de!important}
+/* Sinematik pada reka bentuk berkertas cerah: dakwat kekal gelap, suasana malam di sekeliling */
+body.tm2-sinematik.rbs-lipat,body.tm2-sinematik.rbs-majalah,body.tm2-sinematik.rbs-kubus,body.tm2-sinematik.rbs-poster{--p-ink:#0d1430;--p-mut:#56627f;--p-card:#ffffff;--p-bg:#dfe5f2;--p-soft:#e6edff;--p-ak2:#2f58d0;--p-ak:#4a7cff}
+body.tm2-sinematik.rbs-lipat .slaid h1 em,body.tm2-sinematik.rbs-majalah .slaid h1 em,body.tm2-sinematik.rbs-kubus .slaid h1 em,body.tm2-sinematik.rbs-poster .slaid h1 em{background:linear-gradient(180deg,#5f8cff,#1f3fa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.tm2-sinematik.rbs-lipat::after,body.tm2-sinematik.rbs-majalah::after,body.tm2-sinematik.rbs-kubus::after,body.tm2-sinematik.rbs-poster::after{background:radial-gradient(120% 95% at 50% 48%,transparent 60%,rgba(0,2,10,.32) 100%)}
 </script>
 <script type="text/plain" id="tplCss2">
 /* ===== TigerSlide: susun atur & gaya pergerakan tambahan (awalan ts-) ===== */
