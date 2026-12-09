@@ -512,6 +512,30 @@ a.btn{text-decoration:none;color:inherit}
 .pc-d{margin:8px 0 0;font-size:12.5px;color:var(--mute,#98a2b8);min-height:1.4em}
 .pc-set{display:grid;gap:14px;margin-top:4px}
 .pc-set #bPcLihat{justify-self:start}
+/* --- mod Bebas --- */
+.bb-w{margin:14px 0 6px}
+.bb-w h2{margin-bottom:10px}
+.bb-mod{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bb-mod button{display:grid;gap:3px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--lx-line2,#d5dce9);background:#fff;transition:border-color .15s,box-shadow .15s}
+.bb-mod button b{font-size:13px;font-weight:700;color:var(--lx-ink,#14213d)}
+.bb-mod button small{font-size:11.5px;line-height:1.35;color:var(--lx-mute,#98a2b8)}
+.bb-mod button.on{border-color:var(--lx-gold,#c99a3f);box-shadow:0 0 0 3px rgba(201,154,63,.2)}
+.bb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px;font-size:12px;font-weight:600;color:var(--lx-sub,#5b6680)}
+.bb-ajaib svg{width:15px;height:15px;fill:#c99a3f!important;stroke:none!important}
+.bb-l{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.bb-l li{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:8px;padding:8px 8px 8px 10px;border-radius:12px;background:#fff;border:1px solid var(--lx-line,#e4e9f2)}
+.bb-h{display:flex;align-items:center;gap:9px;min-width:0}
+.bb-h i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:800;background:#13285e;color:#fff}
+.bb-h b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-h small{font-size:11px;color:var(--lx-mute,#98a2b8)}
+.bb-h>div{min-width:0}
+.bb-l select{height:34px;padding:0 8px;font-size:12.5px}
+.bb-lanjut{margin:6px 0 10px}
+.bb-lanjut summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--lx-sub,#5b6680);padding:6px 0}
+.bb-n{font-size:11.5px;color:var(--lx-mute,#98a2b8);margin:4px 0 8px;line-height:1.45}
+.rail .row .bb-tag{grid-column:2;justify-self:start;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#8a6420;background:#f6ecd6;border-radius:6px;padding:2px 7px}
+.bb-l select{padding:0 26px 0 10px!important;line-height:32px;height:34px}
+.bb-top span{line-height:1.3}
 </style>
 
 <div class="top"><div class="in wrap">
@@ -2390,6 +2414,10 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 var p_0=p;p=function(a){p_0(a);sl.forEach(function(e,i){e.classList.toggle('lalu',i<s);});};
 addEventListener('message',function(e){var d=e.data;if(!d||d.tsKawal==null)return;var c=d.tsKawal;if(c==='next'){if(!lepas())f();}else if(c==='prev')b();else if(c==='first')ke(0);else if(c==='last')ke(sl.length-1);else if(c==='peta')peta();});
 var tsK=-1,tsL=-1;if(parent!==window)setInterval(function(){if(s!==tsK||l!==tsL){tsK=s;tsL=l;var h=sl[s]&&sl[s].querySelector('h1,h2,h3');try{parent.postMessage({tsKini:s,tsJum:sl.length,tsTajuk:h?h.textContent.replace(/\s+/g,' ').trim():''},'*');}catch(x){}}},400);
+/* ===== MOD BEBAS (masa jalan): tukar kelas reka bentuk/tema body ikut slaid ===== */
+function bbPakai(){var e=sl[s];if(!e||!e.dataset.bk)return;var k=document.body.className.split(/\s+/).filter(function(c){return c&&!/^(rbs|tm-|tm2-)/.test(c);}),nb=k.concat(e.dataset.bk.split(/\s+/)).join(' ');if(document.body.className!==nb)document.body.className=nb;}
+var p_bb=p;p=function(a){bbPakai();p_bb(a);};bbPakai();
+
 /* bunyi kesan pecah (disintesis) — dikongsi runtime & editor */
 function PCB(a,j){function pcR(x,y){return x+Math.random()*(y-x);}var t=a.currentTime+.02,D=a.destination;
   function hg(d){var b=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),x=b.getChannelData(0);for(var i=0;i<x.length;i++)x[i]=Math.random()*2-1;var n=a.createBufferSource();n.buffer=b;return n;}
@@ -2436,8 +2464,10 @@ function pcJejari(cx,cy,n,R){var A=[],a0=pcR(0,6.28);for(var i=0;i<n;i++)A.push(
 /* ---------- bunyi ---------- */
 function pcBunyi(j){if(!snd||SEMUA||AUTO)return;var a=ac();if(a)try{PCB(a,j);}catch(e){}}
 /* ---------- kesan ---------- */
-function pcMain(j,c){pcHabis();var W=innerWidth,H=innerHeight,BG=pcBG(),L=Math.hypot(W,H);
-  pcBox=document.createElement('div');pcBox.className='pc-box pc-'+j;document.body.appendChild(pcBox);
+var PCV=['--p-bg','--p-card','--p-ink','--p-mut','--p-pri','--p-pri2','--p-ak','--p-ak2','--p-soft','--p-on','--p-hud','--p-hud2','--p-sbg','--p-sak','--navy','--navy2','--gold','--gold2','--gold-tx','--ink','--sub','--mute'];
+function pcVars(){var c=getComputedStyle(document.body);return PCV.map(function(v){var x=c.getPropertyValue(v);return x?v+':'+x.trim():'';}).filter(Boolean).join(';');}
+function pcMain(j,c,bk,vv){pcHabis();var W=innerWidth,H=innerHeight,BG=pcBG(),L=Math.hypot(W,H);
+  pcBox=document.createElement('div');pcBox.className='pc-box pc-'+j;if(bk&&bk!==document.body.className){pcBox.className+=' '+bk.split(/\s+/).filter(function(x){return /^(rbs|tm-|tm2-)/.test(x);}).join(' ');if(vv)pcBox.style.cssText=vv;}document.body.appendChild(pcBox);
   function habis(ms){pcT.push(setTimeout(pcHabis,ms));}
   if(pcRingan()){var e=pcKeping(c,[[0,0],[W,0],[W,H],[0,H]],BG);pcAnim(e,[{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});habis(500);return;}
   var pt=pcPt&&pcPt[0]>0?pcPt:[W*pcR(.42,.58),H*pcR(.4,.55)];pcPt=null;
@@ -2493,7 +2523,7 @@ function pcMain(j,c){pcHabis();var W=innerWidth,H=innerHeight,BG=pcBG(),L=Math.h
   pcHabis();
 }
 var p_pc=p;p=function(a){var d=pcAkhir;
-  if(a>0&&d!==s&&d>=0&&!SEMUA&&!AUTO&&sl[s]&&PCJ[sl[s].dataset.pc]&&sl[d]){var c=pcKlon();p_pc(a);pcAkhir=s;try{pcMain(sl[s].dataset.pc,c);}catch(x){pcHabis();}return;}
+  if(a>0&&d!==s&&d>=0&&!SEMUA&&!AUTO&&sl[s]&&PCJ[sl[s].dataset.pc]&&sl[d]){var c=pcKlon(),bk=document.body.className,vv=pcVars();p_pc(a);pcAkhir=s;try{pcMain(sl[s].dataset.pc,c,bk,vv);}catch(x){pcHabis();}return;}
   p_pc(a);pcAkhir=s;};
 
 if(AUTO){var m=mx(sl[s]),t=setInterval(function(){if(l>=m){clearInterval(t);return;}l++;p(0);},750);}
@@ -4313,7 +4343,7 @@ var RB={
  formal:{n:'Formal Senyap',d:'Gerakan halus, tanpa bunyi. Untuk mesyuarat rasmi.',tema:'kaca',muzik:'tiada',sfx:false,
    gm:{},seq:['naik','kabur'],lt0:'perak',bn:{},bn0:'senyap',c:['#f6f7f9','#1d2a44','#8a95ab']}
 };
-var RBK=Object.keys(RB);
+var RBK=Object.keys(RB);window.TS_RB=RB;
 function gayakan(D,L,mula){var prev=mula>0&&L[mula-1]?L[mula-1].gm:null,k=0;
   for(var i=mula||0;i<L.length;i++){var s=L[i],g=D.gm[s.j];
     if(!g||g===prev){g=D.seq[k%D.seq.length];k++;if(g===prev){g=D.seq[k%D.seq.length];k++;}}
@@ -4327,7 +4357,7 @@ baru=function(j){var o=baru0(j),id=S.tetapan&&S.tetapan.reka;if(id&&RB[id]){var 
 
 /* --- pratonton hidup: dek pengguna dalam reka bentuk + tema --- */
 function docPilih(rbs,id,L,i,auto){var D=RB[id],c=JSON.parse(JSON.stringify(L.slice(0,6)));gayakan(D,c,0);
-  var sL=S.slaid,sT=S.tetapan,sC=S.cur,h;S.slaid=c;S.tetapan=Object.assign({},sT||{},tetapanRB(D,id,rbs),{sfx:false,muzik:'tiada'});S.cur=0;
+  var sL=S.slaid,sT=S.tetapan,sC=S.cur,h;S.slaid=c;S.tetapan=Object.assign({},sT||{},tetapanRB(D,id,rbs),{sfx:false,muzik:'tiada',bebas:false});S.cur=0;
   try{h=dokumen({mula:Math.min(i,c.length-1),tanpaNav:true,semua:!auto,auto:auto});}finally{S.slaid=sL;S.tetapan=sT;S.cur=sC;}return h;}
 var kitar={};
 function kad(jenis,id,on){var x,ch;if(jenis==='rbs'){x=RBX[id];ch='<em>Susun atur, menu &amp; peralihan sendiri</em>';}
@@ -4434,6 +4464,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){hentiSemua(
 /* ===== BAHASA: BM / English untuk antara muka editor ===== */
 (function(){
 var EN={
+'Mod reka bentuk':'Design mode','Satu reka bentuk':'One design','Semua slaid guna reka bentuk yang sama':'All slides use the same design','Bebas ikut bahagian':'Free by section','Setiap bahagian boleh guna reka bentuk berbeza':'Each section can use a different design',
+'Padankan untuk saya':'Match for me','Peralihan bila reka bentuk bertukar':'Transition when the design changes','Pilihan lanjutan: tema setiap bahagian':'Advanced: theme per section','Sama seperti dek':'Same as deck',
+'Lalai: semua bahagian guna tema dek supaya warna seragam.':'Default: every section uses the deck theme so colours stay consistent.',
+'Maksimum 3 reka bentuk dalam satu dek supaya pembentangan kekal kemas. Kanvas Tanpa Had hanya untuk mod Satu reka bentuk.':'Up to 3 designs per deck to keep the presentation tidy. Infinite Canvas is only available in One design mode.',
 'Kesan pecah':'Shatter effect','Kaca berderai':'Shattering glass','Cermin sinematik':'Cinematic mirror','Kertas koyak':'Torn paper','Piksel hancur':'Pixel crumble','Kepingan 3D melayang':'Floating 3D shards','Debu zarah':'Particle dust',
 'Pembukaan sahaja':'Opening only','Setiap bahagian baharu':'Every new section','Setiap slaid':'Every slide','Bila berlaku':'When it happens',
 'Slaid sebelumnya pecah dan mendedahkan slaid baharu, dengan bunyi.':'The previous slide shatters to reveal the new one, with sound.','Lihat contoh kesan':'Preview effect','Lihat contoh':'Preview',
@@ -4638,6 +4672,70 @@ var bo0=borang;borang=function(){bo0.apply(this,arguments);var f=$('form'),s=S.s
 $('form').addEventListener('click',function(e){var b=e.target.closest('[data-spc]');if(b){var s=S.slaid[S.cur];if(b.dataset.spc)s.pc=b.dataset.spc;else delete s.pc;borang();simpan();if(PC[b.dataset.spc])pcDengar(b.dataset.spc);return;}
   var l=e.target.closest('[data-pclihat]');if(l){e.preventDefault();bukaPc(S.slaid[S.cur].pc);}});
 try{tetapan();}catch(e){}try{borang();}catch(e){}
+})();
+
+/* ===== MOD BEBAS: reka bentuk berbeza ikut bahagian ===== */
+(function(){
+var MAKS=3,TAK={kanvas:1};
+function RBm(){return window.TS_RB||{};}
+function bebas(){return !!(S.tetapan&&S.tetapan.bebas);}
+function dek(){return (S.tetapan&&S.tetapan.rbs)||'klasik';}
+/* bahagian: mula pada slaid Tajuk bab; slaid pertama sentiasa mula bahagian 1 */
+function bahagian(L){L=(L||S.slaid).filter(function(x){return x&&x.j!=='_papan';});var B=[];
+  L.forEach(function(x,i){if(i===0||x.j==='tajuk')B.push({n:B.length,mula:x,ah:[]});B[B.length-1].ah.push(x);});
+  B.forEach(function(b){b.rbs=b.n===0?dek():(b.mula.rbs&&RBX[b.mula.rbs]&&!TAK[b.mula.rbs]?b.mula.rbs:dek());b.tm=b.mula.tm&&RBm()[b.mula.tm]?b.mula.tm:'';});return B;}
+function sekOf(s,B){for(var k=0;k<B.length;k++)if(B[k].ah.indexOf(s)>=0&&B.length>1)return B[k];if(s._bb)return {n:s._bb.n,rbs:RBX[s._bb.r]?s._bb.r:dek(),tm:s._bb.t||'',mula:null,ah:[s]};return B[0];}
+function anotasi(){var on=bebas(),B=on?bahagian():[];S.slaid.forEach(function(x){delete x._bb;});B.forEach(function(b){b.ah.forEach(function(x){x._bb={n:b.n,r:b.rbs,t:b.tm};});});}
+window.TS_BAHAGIAN=bahagian;
+/* render setiap slaid dengan reka bentuk + tema bahagiannya */
+var sh1=slaidHtml;
+slaidHtml=function(s,i){if(!bebas()||!s)return sh1(s,i);var B=bahagian(),x=s.j==='_papan'?B[0]:sekOf(s,B);if(!x)return sh1(s,i);
+  var T=S.tetapan,r0=T.rbs,t0=T.reka,m0=T.tema,h,bk,t=x.tm||t0;T.rbs=x.rbs;T.reka=t;if(t&&RBm()[t])T.tema=RBm()[t].tema;
+  try{h=sh1(s,i);bk=temaKelas();}finally{T.rbs=r0;T.reka=t0;T.tema=m0;}
+  var at=' data-bk="'+bk+'" data-sek="'+x.n+'"',pv=B[x.n-1];
+  if(s.j!=='_papan'&&x.mula===s&&pv&&(pv.rbs!==x.rbs||pv.tm!==x.tm)&&h.indexOf('data-pc=')<0&&s.pc!=='tiada'&&T.bebasPc!=='tiada')at+=' data-pc="'+(T.bebasPc||'cermin')+'"';
+  return h.replace('<section','<section'+at);};
+/* padankan: pilih reka bentuk ikut jenis kandungan setiap bahagian */
+var SK={angka:{pemuka:3,bento:2,neon:1},banding:{majalah:2,taktikal:2,lipat:1},garis:{masa:3,filem:1},tangga:{masa:2,lipat:1},gambar:{filem:3,poster:2},video:{filem:3,poster:1},
+  orbit:{spatial:3,galaksi:2,kubus:1},lapisan:{spatial:2,kubus:2},o3d:{kubus:3,spatial:2,galaksi:1},grid:{bento:2,lipat:1,taktikal:1},balik:{bento:2,lipat:1},akordion:{lipat:2,majalah:1},
+  petikan:{poster:2,majalah:2,filem:1},mesej:{poster:2,filem:2,neon:1}};
+function padankan(){var B=bahagian();if(B.length<2)return [];var pilih=[B[0].rbs],hasil=[B[0].rbs];
+  for(var k=1;k<B.length;k++){var sc={};RBXK.forEach(function(r){if(!TAK[r])sc[r]=0;});
+    B[k].ah.forEach(function(x){var m=SK[x.j];if(m)Object.keys(m).forEach(function(r){if(sc[r]!=null)sc[r]+=m[r];});});
+    Object.keys(sc).forEach(function(r){if(r!==hasil[k-1])sc[r]+=1.5;if(pilih.indexOf(r)>=0)sc[r]+=.5;if(pilih.length>=MAKS&&pilih.indexOf(r)<0)sc[r]=-99;});
+    var best=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a];})[0];if(pilih.indexOf(best)<0)pilih.push(best);hasil.push(best);B[k].mula.rbs=best;}
+  return hasil;}
+/* UI dalam tab Templat */
+var kini=document.querySelector('.p-templat .rbkini');
+var W=document.createElement('div');W.className='bb-w';
+W.innerHTML='<h2>Mod reka bentuk</h2><div class="bb-mod" role="radiogroup" aria-label="Mod reka bentuk">'+
+  '<button type="button" data-bbm="satu"><b>Satu reka bentuk</b><small>Semua slaid guna reka bentuk yang sama</small></button>'+
+  '<button type="button" data-bbm="bebas"><b>Bebas ikut bahagian</b><small>Setiap bahagian boleh guna reka bentuk berbeza</small></button></div><div id="bbIsi"></div>';
+if(kini)kini.parentNode.insertBefore(W,kini.nextSibling);
+function pilihan(v,guna,n){return Object.keys(RBX).map(function(r){var tak=TAK[r]||(guna.length>=MAKS&&guna.indexOf(r)<0&&r!==v);return '<option value="'+r+'"'+(r===v?' selected':'')+(tak?' disabled':'')+'>'+RBX[r].n+(TAK[r]?' (mod Satu sahaja)':'')+'</option>';}).join('');}
+function lukis(){var on=bebas();[].forEach.call(W.querySelectorAll('[data-bbm]'),function(b){var y=(b.dataset.bbm==='bebas')===on;b.setAttribute('aria-checked',String(y));b.classList.toggle('on',y);});
+  var I=$('bbIsi');if(!on){I.innerHTML='';return;}
+  var B=bahagian(),guna=[];B.forEach(function(b){if(guna.indexOf(b.rbs)<0)guna.push(b.rbs);});var T=S.tetapan,pc=T.bebasPc||'cermin',PC=window.TS_PC||{};
+  var h='<div class="bb-top"><span>'+B.length+' bahagian · '+guna.length+' / '+MAKS+' reka bentuk</span><button class="btn kecil bb-ajaib" type="button" id="bbPadan"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Padankan untuk saya</button></div>';
+  if(B.length<2)h+='<p class="hint">Dek ini baru ada 1 bahagian. Bahagian baharu bermula pada setiap slaid <b>Tajuk bab</b>. Tambah slaid Tajuk bab untuk mula bahagian baharu.</p>';
+  h+='<ol class="bb-l">'+B.map(function(b){var nm=namaSlaid(b.mula)||('Bahagian '+(b.n+1));return '<li><div class="bb-h"><i>'+(b.n+1)+'</i><div><b>'+esc(nm)+'</b><small>'+b.ah.length+' slaid</small></div></div><select data-bbr="'+b.n+'" aria-label="Reka bentuk bahagian '+(b.n+1)+'">'+pilihan(b.rbs,guna,b.n)+'</select></li>';}).join('')+'</ol>';
+  h+='<div class="fld"><span>Peralihan bila reka bentuk bertukar</span><div class="gm" id="bbPc"><button type="button" data-bbpc="tiada" class="'+(pc==='tiada'?'on':'')+'">Tiada</button>'+Object.keys(PC).map(function(k){return '<button type="button" data-bbpc="'+k+'" class="'+(pc===k?'on':'')+'">'+PC[k]+'</button>';}).join('')+'</div></div>';
+  var RB=RBm();h+='<details class="bb-lanjut"'+(B.some(function(b){return b.tm;})?' open':'')+'><summary>Pilihan lanjutan: tema setiap bahagian</summary><p class="bb-n">Lalai: semua bahagian guna tema dek supaya warna seragam.</p><ol class="bb-l">'+B.map(function(b){return '<li><div class="bb-h"><i>'+(b.n+1)+'</i><div><b>'+esc(namaSlaid(b.mula)||'')+'</b></div></div><select data-bbt="'+b.n+'"><option value="">Sama seperti dek</option>'+Object.keys(RB).map(function(t){return '<option value="'+t+'"'+(b.tm===t?' selected':'')+'>'+RB[t].n+'</option>';}).join('')+'</select></li>';}).join('')+'</ol></details>';
+  h+='<p class="bb-n">Maksimum '+MAKS+' reka bentuk dalam satu dek supaya pembentangan kekal kemas. Kanvas Tanpa Had hanya untuk mod Satu reka bentuk.</p>';
+  I.innerHTML=h;var g=[];B.forEach(function(b){var n=RBX[b.rbs].n;if(g.indexOf(n)<0)g.push(n);});if($('rbKini'))$('rbKini').textContent='Bebas: '+g.join(' + ');}
+function ubah(){semua(true);lukis();}
+W.addEventListener('click',function(e){var m=e.target.closest('[data-bbm]');
+  if(m){var T=S.tetapan=S.tetapan||{};T.bebas=m.dataset.bbm==='bebas';if(T.bebas&&TAK[dek()]){T.rbs='bento';stat('Kanvas Tanpa Had hanya untuk mod Satu reka bentuk. Bahagian 1 ditukar ke Papan Bento.','ok');}ubah();return;}
+  var p=e.target.closest('[data-bbpc]');if(p){S.tetapan.bebasPc=p.dataset.bbpc;lukis();simpan();return;}
+  if(e.target.closest('#bbPadan')){var r=padankan();if(!r.length){stat('Tambah slaid Tajuk bab untuk mula bahagian baharu dahulu.','bad');return;}ubah();stat('Dipadankan: '+r.map(function(x,i){return 'B'+(i+1)+' '+RBX[x].n;}).join(' · '),'ok');}});
+W.addEventListener('change',function(e){var r=e.target.closest('[data-bbr]'),t=e.target.closest('[data-bbt]'),B=bahagian();
+  if(r){var b=B[+r.dataset.bbr];if(b.n===0)S.tetapan.rbs=r.value;else b.mula.rbs=r.value;ubah();}
+  if(t){var b2=B[+t.dataset.bbt];if(t.value)b2.mula.tm=t.value;else delete b2.mula.tm;if(b2.n===0&&!t.value)delete b2.mula.tm;ubah();}});
+/* label rail: tanda bahagian */
+var sen0=senarai;senarai=function(){anotasi();sen0.apply(this,arguments);[].forEach.call($('list').querySelectorAll('.bb-tag'),function(t){t.remove();});if(!bebas())return;var B=bahagian(),rows=$('list').querySelectorAll('.row');
+  B.forEach(function(b){var i=S.slaid.indexOf(b.mula),r=rows[i];if(!r)return;var t=document.createElement('span');t.className='bb-tag';t.textContent='B'+(b.n+1)+' · '+RBX[b.rbs].n;r.appendChild(t);});};
+var tet1=tetapan;tetapan=function(){tet1.apply(this,arguments);try{lukis();}catch(e){}};
+try{lukis();}catch(e){}
 })();
 
 })();
