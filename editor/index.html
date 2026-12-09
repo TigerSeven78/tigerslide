@@ -4124,6 +4124,42 @@ setTimeout(function(){var h=document.querySelector('#remote header');if(h&&!h.qu
 MO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATR});
 pakai(LANG);
 })();
+/* ===== BAHASA dalam slaid tayangan (dokumen pembentangan) ===== */
+(function(){
+var SD={'BERURUTAN':'SEQUENTIAL','PETA SLAID':'SLIDE MAP','Ketik slaid untuk lompat · O / Esc tutup':'Tap a slide to jump · O / Esc to close','Kawalan pembentang':'Presenter controls','/ ketik':'/ tap','Langkah atau slaid seterusnya':'Next step or slide','Undur':'Back','Leret kiri / kanan':'Swipe left / right','Seterusnya / undur (iPad, telefon)':'Next / back (iPad, phone)','Lompat ke slaid':'Jump to slide','Peta slaid':'Slide map','Bunyi hidup / senyap':'Sound on / off','Muzik latar':'Background music','Skrin penuh':'Full screen','Mod ringan (iPad lama)':'Lite mode (older iPads)','Ketik kad':'Tap a card','Fokus / balik / buka jawapan':'Focus / flip / reveal answer','Tutup / lepaskan fokus':'Close / release focus',
+'Peta slaid (O)':'Slide map (O)','Bunyi (M)':'Sound (M)','Muzik latar (A)':'Background music (A)','Skrin penuh (F)':'Full screen (F)','Bantuan (?)':'Help (?)','Seterusnya':'Next',
+'PUTAR DENGAN JARI · SPACE UNTUK SETIAP SISI':'ROTATE WITH A FINGER · SPACE FOR EACH SIDE','Putar objek dengan jari atau tekan Space untuk fokus setiap sisi.':'Rotate the object with a finger or press Space to focus each side.',
+'Menu':'Menu','MENU':'MENU','Pembentangan':'Presentation','Pilih jubin untuk terus ke bahagian itu. Kekunci Home kembali ke papan ini.':'Pick a tile to jump to that section. The Home key returns to this board.',
+'Ringkasan':'Summary','Mula':'Start','Dibentangkan':'Presented by','Pusat':'Core','sisi':'sides','langkah':'steps','fasa':'phases','lapisan':'layers','perkara':'items',
+'PETA OPERASI':'OPERATIONS MAP','Peta Operasi':'Operations Map','Pilih sektor untuk mula. Kekunci Home kembali ke peta.':'Pick a sector to start. The Home key returns to the map.','Pilih panel untuk masuk. Kekunci Home kembali ke menu.':'Pick a panel to enter. The Home key returns to the menu.',
+'TAKLIMAT':'BRIEFING','OPERASI':'OPERATION','TRANSMISI MASUK':'INCOMING TRANSMISSION','IMEJ':'IMAGE','SEBELUM':'BEFORE','SELEPAS':'AFTER','MESEJ UTAMA':'KEY MESSAGE',
+'PILIH BABAK':'CHOOSE A SCENE','Klik bingkai untuk terus ke babak itu. Kekunci Home kembali ke sini.':'Click a frame to jump to that scene. The Home key returns here.',
+'Edisi khas':'Special edition','Dalam edisi ini':'In this issue','Kandungan':'Contents','Pilih tajuk untuk terus ke halaman itu. Kekunci Home kembali ke sini.':'Pick a title to jump to that page. The Home key returns here.','Laporan utama':'Cover story','Foto':'Photo',
+'PETA LALUAN':'ROUTE MAP','Peta laluan':'Route map','Pilih stesen untuk terus ke sana. Kekunci Home kembali ke peta.':'Pick a station to go there. The Home key returns to the map.',
+'Papan Pemuka':'Dashboard','Gambaran keseluruhan':'Overview','LANGSUNG':'LIVE','Semua panel':'All panels','Pilih panel untuk dibuka. Menu sisi sentiasa ada di setiap slaid.':'Pick a panel to open. The side menu is on every slide.','Status':'Status','Sedia dibentang':'Ready to present','Mesej masuk':'Incoming message','Media':'Media',
+'Risalah':'Brochure','Pilih lipatan untuk dibuka. Kekunci Home kembali ke sini.':'Pick a fold to open. The Home key returns here.',
+'Kanvas':'Canvas','Klik mana-mana bingkai untuk terbang ke sana. Kekunci Home kembali ke pandangan penuh.':'Click any frame to fly there. The Home key returns to the full view.',
+'Pilih kotak untuk berpusing ke slaid itu. Kekunci Home kembali ke sini.':'Pick a box to spin to that slide. The Home key returns here.','Pilih papan tanda untuk masuk. Kekunci Home kembali ke sini.':'Pick a sign to enter. The Home key returns here.',
+'Indeks':'Index','Pilih nombor untuk terus ke bahagian itu. Kekunci Home kembali ke sini.':'Pick a number to jump to that section. The Home key returns here.','Sistem suria':'Solar system','Pilih planet untuk melompat ke sana. Kekunci Home kembali ke sini.':'Pick a planet to jump there. The Home key returns here.',
+'Mesej utama':'Key message','Petikan':'Quote','Sumber':'Source','Gambar':'Image','Sebelum':'Before','Selepas':'After',
+'Tajuk bab':'Chapter title','Grid kad':'Card grid','Skrin & poin':'Screen & points','Garis masa':'Timeline','Ekosistem':'Ecosystem','Lapisan':'Layers','Tangga proses':'Process steps','Perbandingan':'Comparison','Kad angka':'Number cards','Gambar penuh':'Full image','Kad balik':'Flip cards','Akordion':'Accordion','Objek 3D':'3D object','Video':'Video'};
+var RXS=[[/^SEKTOR (\d+)( \/ \d+)?$/,'SECTOR $1$2'],[/^BABAK (\d+)/,'SCENE $1'],[/^STESEN (\d+)/,'STATION $1'],[/^Panel (\d+)/,'Panel $1'],[/^Widget (\d+)$/,'Widget $1'],[/^Slaid (\d+)$/,'Slide $1'],[/^SLAID_(\d+)$/,'SLIDE_$1'],[/^Sumber: /,'Source: '],[/^SUMBER: /,'SOURCE: '],[/^BACAAN (\d+)$/,'READING $1'],[/^TITIK (\d+)$/,'POINT $1'],[/^Babak (\d+)/,'Scene $1']];
+var TOAST={'Bunyi senyap':'Sound off','Mod penuh':'Full mode','Mod ringan (untuk peranti lama)':'Lite mode (for older devices)','Muzik latar dimatikan':'Background music off','Muzik latar hidup':'Background music on','Skrin penuh tidak tersedia di sini':'Full screen is not available here','Tiada muzik latar untuk pembentangan ini':'No background music for this presentation','Bunyi hidup':'Sound on'};
+function t1(x){if(SD[x]!=null)return SD[x];for(var k=0;k<RXS.length;k++)if(RXS[k][0].test(x))return x.replace(RXS[k][0],RXS[k][1]);return null;}
+function teksEN(seg){
+  seg=seg.replace(/>([^<>]+)</g,function(m,t){var a=t.match(/^(\s*)([\s\S]*?)(\s*)$/),c=a[2];if(!c)return m;var e=t1(c);return e==null?m:'>'+a[1]+e+a[3]+'<';});
+  return seg.replace(/\b(title|aria-label)="([^"]*)"/g,function(m,k,v){var e=t1(v);return e==null?m:k+'="'+e+'"';});}
+function docEN(h){var out='',re=/<(script|style)\b[\s\S]*?<\/\1>/gi,last=0,m;
+  while((m=re.exec(h))){out+=teksEN(h.slice(last,m.index));var blk=m[0];
+    if(/^<script/i.test(blk))Object.keys(TOAST).forEach(function(k){blk=blk.split("'"+k+"'").join("'"+TOAST[k]+"'");});
+    out+=blk;last=re.lastIndex;}
+  return out+teksEN(h.slice(last));}
+var dok_i=dokumen;
+dokumen=function(o){var h=dok_i(o);try{if(window.TS_BAHASA&&TS_BAHASA.kini()==='en')h=docEN(h).replace(/<html lang="ms"/,'<html lang="en"');}catch(e){}return h;};
+/* tukar bahasa → lukis semula pratonton */
+var pk=TS_BAHASA.pakai;TS_BAHASA.pakai=function(l){pk(l);try{if(typeof pratonton==='function')pratonton(true);}catch(e){}};
+var bb=document.getElementById('bBahasa');if(bb){var nb=bb.cloneNode(true);bb.parentNode.replaceChild(nb,bb);nb.addEventListener('click',function(){TS_BAHASA.pakai(TS_BAHASA.kini()==='en'?'ms':'en');});}
+})();
 
 })();
 </script>
