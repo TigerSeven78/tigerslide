@@ -1,0 +1,155 @@
+/* =====================================================================
+   SISTEM REKA BENTUK TIGERSLIDE (Master Directive s.4)
+   Token pusat untuk ANTARA MUKA editor sahaja. Tidak menyentuh slaid.
+   Dimuat paling akhir; pemilih :root[data-theme] menang atas lapisan lama.
+   ===================================================================== */
+:root[data-theme]{
+  /* warna */
+  --ds-primary:#2563EB;--ds-primary-h:#1D4ED8;--ds-primary-s:rgba(37,99,235,.10);--ds-ring:0 0 0 3px rgba(37,99,235,.22);
+  --ds-navy:#172438;--ds-ws:#F1F3F6;--ds-surface:#FFFFFF;--ds-surface2:#F8FAFC;--ds-hover:#F1F5F9;
+  --ds-text:#172438;--ds-text2:#64748B;--ds-text3:#94A3B8;--ds-border:#DCE2E9;--ds-border2:#E8ECF1;
+  --ds-ok:#15803D;--ds-ok-s:#DCFCE7;--ds-warn:#D97706;--ds-warn-s:#FEF3C7;--ds-err:#DC2626;--ds-err-s:#FEE2E2;
+  /* tipografi */
+  --ds-font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ds-t-xs:12px;--ds-t-sm:13px;--ds-t:14px;--ds-h3:16px;--ds-h2:18px;--ds-h1:22px;
+  /* jarak 4·8·12·16·24·32·48 */
+  --ds-1:4px;--ds-2:8px;--ds-3:12px;--ds-4:16px;--ds-5:24px;--ds-6:32px;--ds-7:48px;
+  /* bentuk */
+  --ds-r-btn:6px;--ds-r-card:8px;--ds-r-mdl:10px;
+  --ds-sh1:0 1px 2px rgba(23,36,56,.06);--ds-sh2:0 1px 2px rgba(23,36,56,.06),0 4px 12px -4px rgba(23,36,56,.10);--ds-sh3:0 12px 32px -8px rgba(23,36,56,.22);
+  --ds-dur:180ms;--ds-ease:cubic-bezier(.2,.7,.2,1);
+  /* petakan pemboleh ubah lama ke token */
+  --f:var(--ds-font);--bg:var(--ds-ws);--panel:var(--ds-surface);--panel2:var(--ds-surface2);--line:var(--ds-border);--fg:var(--ds-text);--sub:var(--ds-text2);--mute:var(--ds-text3);
+  --lx-ink:var(--ds-text);--lx-sub:var(--ds-text2);--lx-mute:var(--ds-text3);--lx-line:var(--ds-border2);--lx-line2:var(--ds-border);--lx-hov:var(--ds-hover);--lx-navy:var(--ds-navy);--lx-gold:var(--ds-primary);--lx-ring:var(--ds-ring);
+  --lx-s1:var(--ds-sh1);--lx-s2:var(--ds-sh2);--lx-s3:var(--ds-sh2);--shadow:var(--ds-sh2);
+  --gold:var(--ds-primary);--gold-bg:rgba(37,99,235,.18);
+}
+/* mod gelap antara muka */
+:root[data-theme].ds-gelap{
+  --ds-primary:#3B82F6;--ds-primary-h:#60A5FA;--ds-primary-s:rgba(59,130,246,.16);--ds-ring:0 0 0 3px rgba(59,130,246,.35);
+  --ds-ws:#0E1623;--ds-surface:#172131;--ds-surface2:#1C2738;--ds-hover:#223047;
+  --ds-text:#E6EBF2;--ds-text2:#9AA8BC;--ds-text3:#6B7A90;--ds-border:#2A374B;--ds-border2:#243044;
+  --ds-ok-s:rgba(21,128,61,.2);--ds-warn-s:rgba(217,119,6,.2);--ds-err-s:rgba(220,38,38,.2);
+  --ds-sh1:none;--ds-sh2:0 1px 2px rgba(0,0,0,.3);--ds-sh3:0 16px 40px -8px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+/* ---------- asas ---------- */
+:root[data-theme] body{font-family:var(--ds-font);font-size:var(--ds-t);color:var(--ds-text);background:var(--ds-ws)!important;-webkit-font-smoothing:antialiased;letter-spacing:0}
+:root[data-theme] body::before,:root[data-theme] body::after{display:none}
+:root[data-theme] :focus-visible{outline:2px solid var(--ds-primary);outline-offset:2px}
+:root[data-theme] *{scrollbar-color:var(--ds-border) transparent}
+
+/* ---------- bar atas ---------- */
+:root[data-theme] .top{background:var(--ds-surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:1px solid var(--ds-border)!important;box-shadow:none!important}
+:root[data-theme] .top .in{min-height:56px;gap:var(--ds-1);padding-inline:var(--ds-3)}
+:root[data-theme] .brand-lg{height:36px}
+:root[data-theme] .dek input{font-size:var(--ds-t);font-weight:600;color:var(--ds-text)}
+:root[data-theme] .simSt{font-size:var(--ds-t-xs);font-weight:500;color:var(--ds-text2)}
+:root[data-theme] .simSt.ok{color:var(--ds-ok)}
+:root[data-theme] .ibt{width:32px;height:32px;border-radius:var(--ds-r-btn);color:var(--ds-text2);transition:background var(--ds-dur),color var(--ds-dur)}
+:root[data-theme] .ibt:hover:not([disabled]){background:var(--ds-hover);color:var(--ds-text)}
+:root[data-theme] .ibt[disabled]{opacity:.4;cursor:not-allowed}
+:root[data-theme] .top .btn{height:32px;padding:0 10px;gap:6px;border-radius:var(--ds-r-btn);border:1px solid transparent;background:transparent;color:var(--ds-text);font-size:var(--ds-t-sm);font-weight:500;box-shadow:none;transition:background var(--ds-dur),border-color var(--ds-dur)}
+:root[data-theme] .top .btn:hover{background:var(--ds-hover);border-color:transparent}
+:root[data-theme] .top .btn svg,:root[data-theme] .ibt svg{width:16px;height:16px;stroke-width:1.75;color:var(--ds-text2)}
+:root[data-theme] .top .btn:hover svg{color:var(--ds-text)}
+:root[data-theme] #bReka{border-color:var(--ds-border);background:var(--ds-surface);box-shadow:none}
+:root[data-theme] #bReka svg{color:var(--ds-primary)}
+:root[data-theme] .top .btn.emas,:root[data-theme] #bTayang{height:32px;padding:0 14px;margin-left:var(--ds-2);border:0;border-radius:var(--ds-r-btn);background:var(--ds-primary)!important;color:#fff;font-weight:600;box-shadow:none}
+:root[data-theme] #bTayang:hover{background:var(--ds-primary-h)!important}
+:root[data-theme] #bTayang svg{color:#fff;fill:#fff;stroke:#fff}
+:root[data-theme] .rules summary{height:32px;border-radius:var(--ds-r-btn);font-size:var(--ds-t-sm);font-weight:500;color:var(--ds-text2)}
+:root[data-theme] .rules summary i{background:var(--ds-warn-s);color:var(--ds-warn)}
+:root[data-theme] #bBahasa,:root[data-theme] .bhs{border-radius:var(--ds-r-btn)}
+:root[data-theme] #bBahasa [aria-pressed=true],:root[data-theme] #bBahasa .on,:root[data-theme] .bhs .on{background:var(--ds-navy);color:#fff;border-radius:4px}
+
+/* ---------- panel kiri / kanan ---------- */
+:root[data-theme] .rail,:root[data-theme] .insp{background:var(--ds-surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:var(--ds-border)!important;box-shadow:none!important}
+:root[data-theme] .rail h2,:root[data-theme] .insp h2{font-size:var(--ds-t-xs);font-weight:600;letter-spacing:.04em;color:var(--ds-text2);text-transform:none}
+:root[data-theme] .rail .row{border-radius:var(--ds-r-card)}
+:root[data-theme] .rail .row:hover{background:var(--ds-hover)}
+:root[data-theme] .rail .row .thb,:root[data-theme] .thb{border-radius:var(--ds-r-btn)!important;border:1px solid var(--ds-border)!important;box-shadow:none!important;outline:0}
+:root[data-theme] .rail .row.on .thb{border-color:var(--ds-primary)!important;box-shadow:0 0 0 2px var(--ds-primary)!important}
+:root[data-theme] .rail .row .t{font-size:var(--ds-t-sm);font-weight:500;color:var(--ds-text)}
+:root[data-theme] .rail .row .n{font-size:var(--ds-t-xs);font-weight:500;color:var(--ds-text3)}
+:root[data-theme] .rail .row.on .n{color:var(--ds-primary)}
+:root[data-theme] .tambah{height:36px;border-radius:var(--ds-r-btn);border:1px dashed var(--ds-border);background:var(--ds-surface);color:var(--ds-text);font-size:var(--ds-t-sm);font-weight:500;box-shadow:none}
+:root[data-theme] .tambah:hover{border-color:var(--ds-primary);color:var(--ds-primary);background:var(--ds-primary-s)}
+:root[data-theme] .tambah svg{color:currentColor}
+
+/* tab */
+:root[data-theme] .tabs{background:var(--ds-hover);border:0;border-radius:var(--ds-r-btn);padding:3px;box-shadow:none}
+:root[data-theme] .tabs button{height:28px;border-radius:4px;font-size:var(--ds-t-sm);font-weight:500;color:var(--ds-text2);box-shadow:none}
+:root[data-theme] .tabs button[aria-selected=true]{background:var(--ds-surface);color:var(--ds-text);font-weight:600;box-shadow:var(--ds-sh1)}
+
+/* medan borang */
+:root[data-theme] .fld>span,:root[data-theme] .insp label>span{font-size:var(--ds-t-xs);font-weight:500;letter-spacing:0;text-transform:none;color:var(--ds-text2)}
+:root[data-theme] input[type=text],:root[data-theme] input[type=search],:root[data-theme] input[type=url],:root[data-theme] input[type=number],:root[data-theme] input:not([type]),:root[data-theme] textarea,:root[data-theme] select{border:1px solid var(--ds-border);background:var(--ds-surface);color:var(--ds-text);border-radius:var(--ds-r-btn);padding:7px 10px;font-size:var(--ds-t);font-weight:400;box-shadow:none;transition:border-color var(--ds-dur),box-shadow var(--ds-dur)}
+:root[data-theme] input:hover:not(:focus),:root[data-theme] textarea:hover:not(:focus),:root[data-theme] select:hover:not(:focus){border-color:var(--ds-text3)}
+:root[data-theme] input:focus,:root[data-theme] textarea:focus,:root[data-theme] select:focus{outline:none;border-color:var(--ds-primary);box-shadow:var(--ds-ring)}
+:root[data-theme] input:disabled,:root[data-theme] textarea:disabled,:root[data-theme] select:disabled{opacity:.55;cursor:not-allowed}
+:root[data-theme] input[aria-invalid=true],:root[data-theme] textarea[aria-invalid=true]{border-color:var(--ds-err);box-shadow:0 0 0 3px var(--ds-err-s)}
+:root[data-theme] .insp .sec h3,:root[data-theme] .insp .sec>b{font-size:var(--ds-t-xs);font-weight:600;letter-spacing:.04em;color:var(--ds-text2)}
+
+/* butang umum dalam panel & modal */
+:root[data-theme] .mdl .btn,:root[data-theme] .insp .btn,:root[data-theme] .stage .btn,:root[data-theme] .pvbar button{border-radius:var(--ds-r-btn);font-size:var(--ds-t-sm);font-weight:500;box-shadow:none;transition:background var(--ds-dur),border-color var(--ds-dur),color var(--ds-dur)}
+:root[data-theme] .mdl .btn:not(.emas):not(.utama),:root[data-theme] .insp .btn:not(.emas),:root[data-theme] .pvbar button{background:var(--ds-surface);border:1px solid var(--ds-border);color:var(--ds-text)}
+:root[data-theme] .mdl .btn:not(.emas):not(.utama):hover,:root[data-theme] .insp .btn:not(.emas):hover,:root[data-theme] .pvbar button:hover{background:var(--ds-hover)}
+:root[data-theme] .mdl .btn.emas,:root[data-theme] .mdl .btn.utama,:root[data-theme] .insp .btn.emas{background:var(--ds-primary)!important;border:1px solid var(--ds-primary);color:#fff;background-image:none!important}
+:root[data-theme] .mdl .btn.emas:hover,:root[data-theme] .insp .btn.emas:hover{background:var(--ds-primary-h)!important}
+:root[data-theme] .btn[disabled],:root[data-theme] button[disabled]{opacity:.45;cursor:not-allowed}
+:root[data-theme] [aria-busy=true]{cursor:progress;opacity:.7}
+
+/* ---------- pentas ---------- */
+:root[data-theme] .stage{background:var(--ds-ws)!important}
+:root[data-theme] .stage::before,:root[data-theme] .stage::after{display:none}
+:root[data-theme] .stage .pv{border-radius:var(--ds-r-card)!important;border:1px solid var(--ds-border)!important;box-shadow:var(--ds-sh2)!important}
+:root[data-theme] .stage .pvbar{font-size:var(--ds-t-xs);color:var(--ds-text2)}
+:root[data-theme] .aibar{border-radius:var(--ds-r-card)!important;border:1px solid var(--ds-border)!important;background:var(--ds-surface)!important;box-shadow:none!important}
+:root[data-theme] .aibar:focus-within{border-color:var(--ds-primary)!important;box-shadow:var(--ds-ring)!important}
+:root[data-theme] .aibar input{border:0!important;box-shadow:none!important;background:transparent!important}
+:root[data-theme] .aibar .btn,:root[data-theme] .aibar button[type=submit],:root[data-theme] #aiJana{background:var(--ds-primary)!important;color:#fff!important;border-radius:var(--ds-r-btn)!important;box-shadow:none!important;background-image:none!important}
+:root[data-theme] .aibar svg.sp{color:var(--ds-primary)}
+:root[data-theme] .aibar .beta{background:var(--ds-hover);color:var(--ds-text2);border-radius:4px}
+:root[data-theme] .kbd{color:var(--ds-text3);font-size:var(--ds-t-xs)}
+:root[data-theme] .kbd b{border-radius:4px;border-color:var(--ds-border);background:var(--ds-surface);color:var(--ds-text2)}
+:root[data-theme] .pt-toast{border-radius:var(--ds-r-btn)!important;font-size:var(--ds-t-sm)!important;box-shadow:var(--ds-sh3)!important}
+
+/* ---------- modal ---------- */
+:root[data-theme] .mdl{background:rgba(15,23,36,.48)}
+:root[data-theme] .mdl .box{background:var(--ds-surface)!important;border:1px solid var(--ds-border)!important;border-radius:var(--ds-r-mdl)!important;box-shadow:var(--ds-sh3)!important;padding:var(--ds-5)}
+:root[data-theme] .mdl h3{font-size:var(--ds-h2);font-weight:600;letter-spacing:-.01em;color:var(--ds-text)}
+:root[data-theme] .mdl h4{font-size:var(--ds-t);font-weight:600}
+:root[data-theme] .mdl p{font-size:var(--ds-t);color:var(--ds-text2)}
+:root[data-theme] .rb-c,:root[data-theme] .kt-k,:root[data-theme] .jn-kad,:root[data-theme] .pus-k{border-radius:var(--ds-r-card)!important;box-shadow:none!important;border:1px solid var(--ds-border)!important;background:var(--ds-surface)!important;transition:border-color var(--ds-dur),box-shadow var(--ds-dur)}
+:root[data-theme] .rb-c:hover,:root[data-theme] .kt-k:hover{border-color:var(--ds-text3)!important}
+:root[data-theme] .rb-c[aria-pressed=true],:root[data-theme] .kt-k.on{border-color:var(--ds-primary)!important;box-shadow:0 0 0 1px var(--ds-primary)!important}
+:root[data-theme] .rb-v,:root[data-theme] .kt-pv{border-radius:6px 6px 0 0!important}
+:root[data-theme] .rb-x b{font-size:var(--ds-t);font-weight:600}
+:root[data-theme] .rb-x span,:root[data-theme] .rb-x em{font-size:var(--ds-t-xs)}
+:root[data-theme] .rules .pop{border-radius:var(--ds-r-card);border:1px solid var(--ds-border);box-shadow:var(--ds-sh3);background:var(--ds-surface)}
+
+/* butang togol mod gelap */
+#bGelap svg{width:16px;height:16px}
+:root[data-theme]:not(.ds-gelap) #bGelap .ik-bulan{display:block}:root[data-theme]:not(.ds-gelap) #bGelap .ik-mentari{display:none}
+:root[data-theme].ds-gelap #bGelap .ik-bulan{display:none}:root[data-theme].ds-gelap #bGelap .ik-mentari{display:block}
+
+@media (prefers-reduced-motion:reduce){:root[data-theme] *{transition-duration:.01ms!important}}
+/* pembetulan keutamaan (lapisan lama guna !important/gradien) */
+:root[data-theme] .tabs{background:var(--ds-hover)!important;background-image:none!important;border:0!important}
+:root[data-theme] .tabs button[aria-selected=true]{background:var(--ds-surface)!important;background-image:none!important}
+:root[data-theme] .tabs button:not([aria-selected=true]){background:transparent!important}
+:root[data-theme] #bBahasa{background:var(--ds-surface)!important;border:1px solid var(--ds-border)!important;box-shadow:none!important}
+:root[data-theme] .btn.kecil,:root[data-theme] .pv-ib{background:var(--ds-surface)!important;border:1px solid var(--ds-border)!important;color:var(--ds-text)!important;border-radius:var(--ds-r-btn)!important;box-shadow:none!important;background-image:none!important;height:28px;font-size:var(--ds-t-xs)!important;font-weight:500!important}
+:root[data-theme] .btn.kecil:hover,:root[data-theme] .pv-ib:hover{background:var(--ds-hover)!important}
+:root[data-theme] .btn.kecil svg,:root[data-theme] .pv-ib svg{color:var(--ds-text2)!important}
+:root[data-theme] .mdl .acts .btn:not(.emas):not(.utama){background:var(--ds-surface)!important;border:1px solid var(--ds-border)!important;color:var(--ds-text)!important;box-shadow:none!important;background-image:none!important}
+:root[data-theme] .mdl .acts .btn{height:34px;border-radius:var(--ds-r-btn)!important}
+:root[data-theme] .rb-x em{color:var(--ds-text2)!important}
+:root[data-theme] .thb,:root[data-theme] .stage .pv,:root[data-theme] .rb-v{background:var(--ds-surface2)!important}
+:root[data-theme] .tabs::before{display:none!important}
+:root[data-theme].ds-gelap .brand-lg{filter:brightness(1.35) saturate(1.1)}
+.rb-g{display:inline-block;margin-left:6px;vertical-align:middle;font-size:10px;font-weight:600;letter-spacing:.02em;padding:2px 6px;border-radius:4px}
+.rb-g-pro{background:var(--ds-primary-s,rgba(37,99,235,.1));color:var(--ds-primary,#2563eb)}
+.rb-g-eks{background:var(--ds-hover,#f1f5f9);color:var(--ds-text2,#64748b)}

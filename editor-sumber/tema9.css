@@ -1,0 +1,100 @@
+/* ===== 9 TEMA PROFESIONAL (dijana oleh jana_tema9.py) =====
+   Warna padu, tiada gradien/neon, fon berpasangan, gerakan terkawal. */
+body.tm2-korporat{--p-pri:#172438;--p-pri2:#0F1A2B;--p-ak:#2563EB;--p-ak2:#93B4F5;--p-soft:#EEF3FD;--p-hud:#2563EB;--p-hud2:#2563EB;--p-sak:#2563EB;--p-ink:#172438;--p-mut:#5B6B82}
+body.tm2-korporat:not(.rbs){--navy:#172438;--navy2:#0F1A2B;--gold:#2563EB;--gold2:#93B4F5;--gold-tx:#2563EB}
+body.tm2-korporat::before,body.tm2-korporat::after{display:none}
+body.tm2-korporat .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-korporat .slaid h1,body.tm2-korporat .slaid h2,body.tm2-korporat .slaid h3{font-family:"Inter",system-ui,sans-serif!important;letter-spacing:-.01em}
+body.tm2-korporat .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#2563EB!important}
+body.tm2-korporat:not(.rbs) #vp{background:linear-gradient(180deg,#FFFFFF,#F4F6F9)}
+body.tm2-keynote{--p-pri:#2A3B5E;--p-pri2:#1B2740;--p-ak:#7AA7FF;--p-ak2:#C7D8FF;--p-soft:#1B2333;--p-hud:#7AA7FF;--p-hud2:#7AA7FF;--p-sak:#7AA7FF;--p-ink:#F5F7FB;--p-mut:#A1AABB;--p-bg:#0B0F19;--p-card:#141A28;--p-sbg:#05070D}
+body.tm2-keynote:not(.rbs){--navy:#2A3B5E;--navy2:#1B2740;--gold:#7AA7FF;--gold2:#C7D8FF;--gold-tx:#7AA7FF}
+body.tm2-keynote::before,body.tm2-keynote::after{display:none}
+body.tm2-keynote::after{display:block;background:radial-gradient(130% 100% at 50% 45%,transparent 62%,rgba(0,0,0,.35) 100%)}
+body.tm2-keynote .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-keynote .slaid h1,body.tm2-keynote .slaid h2,body.tm2-keynote .slaid h3{font-family:"Inter",system-ui,sans-serif!important;letter-spacing:-.01em}
+body.tm2-keynote .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#7AA7FF!important}
+body.tm2-keynote.rbs-lipat,body.tm2-keynote.rbs-majalah,body.tm2-keynote.rbs-kubus,body.tm2-keynote.rbs-poster{--p-ink:#0B0F19;--p-mut:#4b5567;--p-card:#ffffff;--p-bg:#eef1f5;--p-soft:#e9eef7}
+body.tm2-inovasi{--p-pri:#38BDF8;--p-pri2:#0EA5E9;--p-ak:#38BDF8;--p-ak2:#A5E3FB;--p-soft:#13233B;--p-hud:#38BDF8;--p-hud2:#38BDF8;--p-sak:#38BDF8;--p-ink:#EAF1FB;--p-mut:#9DB0C9;--p-bg:#0E1525;--p-card:#162036;--p-sbg:#070C17}
+body.tm2-inovasi:not(.rbs){--navy:#38BDF8;--navy2:#0EA5E9;--gold:#38BDF8;--gold2:#A5E3FB;--gold-tx:#38BDF8}
+body.tm2-inovasi::before,body.tm2-inovasi::after{display:none}
+body.tm2-inovasi .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-inovasi .slaid h1,body.tm2-inovasi .slaid h2,body.tm2-inovasi .slaid h3{font-family:"Inter",system-ui,sans-serif!important;letter-spacing:-.01em}
+body.tm2-inovasi .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#38BDF8!important}
+body.tm2-inovasi .slaid .k,body.tm2-inovasi .slaid .kicker,body.tm2-inovasi .slaid .rb-k{font-family:"JetBrains Mono",ui-monospace,monospace!important;letter-spacing:.08em}
+body.tm2-inovasi.rbs-lipat,body.tm2-inovasi.rbs-majalah,body.tm2-inovasi.rbs-kubus,body.tm2-inovasi.rbs-poster{--p-ink:#0E1525;--p-mut:#4b5567;--p-card:#ffffff;--p-bg:#eef1f5;--p-soft:#e9eef7}
+body.tm2-rasmi{--p-pri:#1E3A5F;--p-pri2:#14294A;--p-ak:#9A6B1F;--p-ak2:#D9B77A;--p-soft:#F3F0E8;--p-hud:#1E3A5F;--p-hud2:#9A6B1F;--p-sak:#9A6B1F;--p-ink:#1B2533;--p-mut:#5A6575}
+body.tm2-rasmi:not(.rbs){--navy:#1E3A5F;--navy2:#14294A;--gold:#9A6B1F;--gold2:#D9B77A;--gold-tx:#9A6B1F}
+body.tm2-rasmi::before,body.tm2-rasmi::after{display:none}
+body.tm2-rasmi .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-rasmi .slaid h1,body.tm2-rasmi .slaid h2,body.tm2-rasmi .slaid h3{font-family:"Inter",system-ui,sans-serif!important;letter-spacing:-.01em}
+body.tm2-rasmi .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#9A6B1F!important}
+body.tm2-rasmi:not(.rbs) #vp{background:linear-gradient(180deg,#FFFFFF,#F5F5F2)}
+body.tm2-data{--p-pri:#0F172A;--p-pri2:#1E293B;--p-ak:#0284C7;--p-ak2:#7DD3FC;--p-soft:#EEF6FB;--p-hud:#0284C7;--p-hud2:#0284C7;--p-sak:#0284C7;--p-ink:#0F172A;--p-mut:#55657A}
+body.tm2-data:not(.rbs){--navy:#0F172A;--navy2:#1E293B;--gold:#0284C7;--gold2:#7DD3FC;--gold-tx:#0284C7}
+body.tm2-data::before,body.tm2-data::after{display:none}
+body.tm2-data .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-data .slaid h1,body.tm2-data .slaid h2,body.tm2-data .slaid h3{font-family:"Inter",system-ui,sans-serif!important;letter-spacing:-.01em}
+body.tm2-data .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#0284C7!important}
+body.tm2-data:not(.rbs) #vp{background:linear-gradient(180deg,#FFFFFF,#F3F6F9)}
+body.tm2-data .slaid{font-variant-numeric:tabular-nums}
+body.tm2-komando{--p-pri:#F59E0B;--p-pri2:#D97706;--p-ak:#F59E0B;--p-ak2:#FCD38A;--p-soft:#1A2638;--p-hud:#F59E0B;--p-hud2:#F59E0B;--p-sak:#F59E0B;--p-ink:#E8EDF3;--p-mut:#9AA8B8;--p-bg:#0D141F;--p-card:#152131;--p-sbg:#060A11}
+body.tm2-komando:not(.rbs){--navy:#F59E0B;--navy2:#D97706;--gold:#F59E0B;--gold2:#FCD38A;--gold-tx:#F59E0B}
+body.tm2-komando::before,body.tm2-komando::after{display:none}
+body.tm2-komando .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-komando .slaid h1,body.tm2-komando .slaid h2,body.tm2-komando .slaid h3{font-family:"Chakra Petch","Inter",system-ui,sans-serif!important;letter-spacing:-.01em}
+body.tm2-komando .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#F59E0B!important}
+body.tm2-komando.rbs-lipat,body.tm2-komando.rbs-majalah,body.tm2-komando.rbs-kubus,body.tm2-komando.rbs-poster{--p-ink:#0D141F;--p-mut:#4b5567;--p-card:#ffffff;--p-bg:#eef1f5;--p-soft:#e9eef7}
+body.tm2-editorial{--p-pri:#1C1917;--p-pri2:#292524;--p-ak:#8C6A3F;--p-ak2:#CDB48C;--p-soft:#F4EFE6;--p-hud:#8C6A3F;--p-hud2:#8C6A3F;--p-sak:#8C6A3F;--p-ink:#1C1917;--p-mut:#6B625A}
+body.tm2-editorial:not(.rbs){--navy:#1C1917;--navy2:#292524;--gold:#8C6A3F;--gold2:#CDB48C;--gold-tx:#8C6A3F}
+body.tm2-editorial::before,body.tm2-editorial::after{display:none}
+body.tm2-editorial .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-editorial .slaid h1,body.tm2-editorial .slaid h2,body.tm2-editorial .slaid h3{font-family:"Playfair Display",Georgia,serif!important;letter-spacing:-.01em;font-weight:600}
+body.tm2-editorial .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#8C6A3F!important}
+body.tm2-editorial:not(.rbs) #vp{background:linear-gradient(180deg,#FBF8F3,#F3EEE5)}
+body.tm2-bisnes{--p-pri:#0B3B2E;--p-pri2:#062A20;--p-ak:#0F8A5F;--p-ak2:#86D3B4;--p-soft:#ECF6F1;--p-hud:#0F8A5F;--p-hud2:#0F8A5F;--p-sak:#0F8A5F;--p-ink:#13241E;--p-mut:#55685F}
+body.tm2-bisnes:not(.rbs){--navy:#0B3B2E;--navy2:#062A20;--gold:#0F8A5F;--gold2:#86D3B4;--gold-tx:#0F8A5F}
+body.tm2-bisnes::before,body.tm2-bisnes::after{display:none}
+body.tm2-bisnes .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-bisnes .slaid h1,body.tm2-bisnes .slaid h2,body.tm2-bisnes .slaid h3{font-family:"Inter",system-ui,sans-serif!important;letter-spacing:-.01em}
+body.tm2-bisnes .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#0F8A5F!important}
+body.tm2-bisnes:not(.rbs) #vp{background:linear-gradient(180deg,#FFFFFF,#F4F7F5)}
+body.tm2-akademik{--p-pri:#1F2A44;--p-pri2:#151D31;--p-ak:#4338CA;--p-ak2:#A5B4FC;--p-soft:#EEF0FB;--p-hud:#4338CA;--p-hud2:#4338CA;--p-sak:#4338CA;--p-ink:#1F2937;--p-mut:#5B6474}
+body.tm2-akademik:not(.rbs){--navy:#1F2A44;--navy2:#151D31;--gold:#4338CA;--gold2:#A5B4FC;--gold-tx:#4338CA}
+body.tm2-akademik::before,body.tm2-akademik::after{display:none}
+body.tm2-akademik .slaid{font-family:"Inter",system-ui,sans-serif}
+body.tm2-akademik .slaid h1,body.tm2-akademik .slaid h2,body.tm2-akademik .slaid h3{font-family:"Fraunces",Georgia,serif!important;letter-spacing:-.01em;font-weight:700}
+body.tm2-akademik .slaid h1 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:#4338CA!important}
+body.tm2-akademik:not(.rbs) #vp{background:linear-gradient(180deg,#FDFDFB,#F4F4F0)}
+body.tm2-korporat .slaid .sorot{box-shadow:0 0 0 2px #2563EB,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-korporat .slaid .sorot .v{background-image:none!important;background-color:#2563EB!important}
+body.tm2-korporat .slaid .kap em{color:#2563EB!important}
+body.tm2-keynote .slaid .sorot{box-shadow:0 0 0 2px #7AA7FF,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-keynote .slaid .sorot .v{background-image:none!important;background-color:#7AA7FF!important}
+body.tm2-keynote .slaid .kap em{color:#7AA7FF!important}
+body.tm2-keynote:not(.rbs) #vp{background:radial-gradient(120% 90% at 50% 0%,#141A28 0%,#0B0F19 60%,#05070D 100%)!important}body.tm2-keynote:not(.rbs){background:#05070D}
+body.tm2-inovasi .slaid .sorot{box-shadow:0 0 0 2px #38BDF8,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-inovasi .slaid .sorot .v{background-image:none!important;background-color:#38BDF8!important}
+body.tm2-inovasi .slaid .kap em{color:#38BDF8!important}
+body.tm2-inovasi:not(.rbs) #vp{background:radial-gradient(120% 90% at 50% 0%,#162036 0%,#0E1525 60%,#070C17 100%)!important}body.tm2-inovasi:not(.rbs){background:#070C17}
+body.tm2-rasmi .slaid .sorot{box-shadow:0 0 0 2px #9A6B1F,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-rasmi .slaid .sorot .v{background-image:none!important;background-color:#9A6B1F!important}
+body.tm2-rasmi .slaid .kap em{color:#9A6B1F!important}
+body.tm2-data .slaid .sorot{box-shadow:0 0 0 2px #0284C7,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-data .slaid .sorot .v{background-image:none!important;background-color:#0284C7!important}
+body.tm2-data .slaid .kap em{color:#0284C7!important}
+body.tm2-komando .slaid .sorot{box-shadow:0 0 0 2px #F59E0B,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-komando .slaid .sorot .v{background-image:none!important;background-color:#F59E0B!important}
+body.tm2-komando .slaid .kap em{color:#F59E0B!important}
+body.tm2-komando:not(.rbs) #vp{background:radial-gradient(120% 90% at 50% 0%,#152131 0%,#0D141F 60%,#060A11 100%)!important}body.tm2-komando:not(.rbs){background:#060A11}
+body.tm2-editorial .slaid .sorot{box-shadow:0 0 0 2px #8C6A3F,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-editorial .slaid .sorot .v{background-image:none!important;background-color:#8C6A3F!important}
+body.tm2-editorial .slaid .kap em{color:#8C6A3F!important}
+body.tm2-bisnes .slaid .sorot{box-shadow:0 0 0 2px #0F8A5F,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-bisnes .slaid .sorot .v{background-image:none!important;background-color:#0F8A5F!important}
+body.tm2-bisnes .slaid .kap em{color:#0F8A5F!important}
+body.tm2-akademik .slaid .sorot{box-shadow:0 0 0 2px #4338CA,0 18px 40px -22px rgba(0,0,0,.35)!important}
+body.tm2-akademik .slaid .sorot .v{background-image:none!important;background-color:#4338CA!important}
+body.tm2-akademik .slaid .kap em{color:#4338CA!important}
+/* kad lebih kemas pada tema profesional: bucu 8px, bayang minimum */
+:is(body.tm2-korporat,body.tm2-keynote,body.tm2-inovasi,body.tm2-rasmi,body.tm2-data,body.tm2-komando,body.tm2-editorial,body.tm2-bisnes,body.tm2-akademik) .slaid :is(.kad,.card,.bt-j,.ts-kad){border-radius:8px}

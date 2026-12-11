@@ -1,0 +1,64 @@
+/* ===== POLES PREMIUM (9 Dis) ===== */
+/* --- Spatial: kad lebih besar, tulisan TV, kilauan & apungan --- */
+.rbs-spatial .sp-arc .sp-gi{padding:38px 36px;min-height:360px}
+.rbs-spatial .sp-gi .no{font-size:60px}
+.rbs-spatial .sp-arc .sp-gi b{font-size:34px}
+.rbs-spatial .sp-arc .sp-gi p{font-size:21px}
+.rbs-spatial .sp-hd h1{font-size:72px}
+.rbs-spatial .sp-gi{position:relative;overflow:hidden}
+.rbs-spatial .sp-gi::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-60%);pointer-events:none}
+.rbs-spatial .slaid.aktif .sp-g.nampak .sp-gi::after{animation:plsheen 1.6s .5s cubic-bezier(.3,0,.2,1) both}
+@keyframes plsheen{to{transform:translateX(60%)}}
+.rbs-spatial .slaid.aktif .sp-arc .sp-gi{animation:plflt 7s ease-in-out infinite alternate}
+.rbs-spatial .slaid.aktif .sp-arc .sp-g:nth-child(2n) .sp-gi{animation-delay:-3.5s}
+@keyframes plflt{to{translate:0 -12px}}
+/* --- Taktikal: kad tak lagi kosong memanjang; bacaan lebih besar --- */
+.rbs-taktikal .tk-g{grid-auto-rows:auto;align-content:center}
+.rbs-taktikal .tk-g .tk-p{min-height:300px;display:flex;flex-direction:column}
+.rbs-taktikal .tk-g .tk-p b{font-size:36px}
+.rbs-taktikal .tk-g .tk-p p{font-size:21px}
+.rbs-taktikal .tk-g .tk-p::after{content:"";display:block;margin-top:auto;height:10px;background:repeating-linear-gradient(90deg,var(--hud) 0 14px,transparent 14px 22px);opacity:.35;-webkit-mask:linear-gradient(90deg,#000 30%,transparent);mask:linear-gradient(90deg,#000 30%,transparent)}
+.rbs-taktikal .slaid.aktif .tk-g .tk-p.nampak::after{animation:pltk 2.4s linear infinite}
+@keyframes pltk{to{background-position:44px 0}}
+.rbs-taktikal .tk-bd{align-items:center}
+.rbs-taktikal .tk-bd .tk-p{min-height:0}
+.rbs-taktikal .tk-bd li{font-size:26px}
+/* --- Papan Pemuka: widget seimbang, tulisan lebih besar --- */
+.rbs-pemuka .db-g{align-content:center;grid-auto-rows:minmax(260px,auto)}
+.rbs-pemuka .db-g.c-hero{grid-auto-rows:auto}
+.rbs-pemuka .db-w.it b,.rbs-pemuka .db-w.tile b{font-size:34px}
+.rbs-pemuka .db-w.it p,.rbs-pemuka .db-w.tile p{font-size:21px}
+.rbs-pemuka .db-w.it::before{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:2px solid color-mix(in srgb,var(--p-ak2) 30%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--p-ak2) 6%,transparent),0 0 0 44px color-mix(in srgb,var(--p-ak2) 4%,transparent)}
+.rbs-pemuka .slaid.aktif .db-w.it.nampak::before{animation:plring 4s ease-in-out infinite}
+@keyframes plring{50%{transform:scale(1.08)}}
+.rbs-pemuka .db-w{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px -24px rgba(0,0,0,.8)}
+.rbs-pemuka .db-w.lst{align-self:center}
+/* --- Kertas Lipat: nombor besar di atas, isi di bawah --- */
+.rbs-lipat .lp-pn{justify-content:flex-end}
+.rbs-lipat .lp-pn .no{font-size:120px;font-weight:800;letter-spacing:-.05em;line-height:.9;margin-bottom:auto;color:color-mix(in srgb,var(--p-ak) 55%,transparent)}
+.rbs-lipat .lp-pn.hot .no{color:color-mix(in srgb,var(--p-ak2) 70%,transparent)}
+.rbs-lipat .lp-pn b{font-size:34px}.rbs-lipat .lp-pn p{font-size:21px}
+.rbs-lipat .lp-pn.num b{margin-top:0}
+.rbs-lipat .lp-bi .lp-pn{justify-content:flex-start}
+.rbs-lipat .lp-bi .lp-pn .no{font-size:22px;letter-spacing:.2em;margin-bottom:10px;line-height:1.2;color:var(--p-ak)}
+.rbs-lipat .lp-pn.mn .no{font-size:80px}
+/* --- Galaksi: panel banding ikut isi --- */
+.rbs-galaksi .gx-bd{bottom:auto;align-items:start}
+.rbs-galaksi .gx-lb b{font-size:30px}.rbs-galaksi .gx-lb p{font-size:20px}
+/* --- Garis Masa 3D: tulisan lebih besar --- */
+.rbs-masa .gm3-c b{font-size:32px}.rbs-masa .gm3-c p{font-size:21px}
+/* --- Kubus 3D: menu kotak 3D sebenar --- */
+.rbs-kubus .kb-box{transform:perspective(1400px) rotateX(-18deg) rotateY(-24deg)}
+.rbs-kubus .kb-box .fr{transform:none}
+.rbs-kubus .kb-box .tp{top:0;left:0;right:0;height:70px;transform-origin:50% 0;transform:rotateX(-90deg);background:color-mix(in srgb,var(--p-pri) 45%,#fff);border-radius:14px 14px 0 0}
+.rbs-kubus .kb-box .sd{top:0;bottom:0;right:0;width:70px;transform-origin:100% 50%;transform:rotateY(-90deg);background:color-mix(in srgb,var(--p-pri2) 75%,#000);border-radius:0 14px 14px 0}
+.rbs-kubus .kb-box:nth-child(even) .tp{background:color-mix(in srgb,var(--p-ak2) 60%,#fff)}
+.rbs-kubus .kb-box:nth-child(even) .sd{background:color-mix(in srgb,var(--p-ak) 70%,#000)}
+.rbs-kubus .kb-box:hover,.rbs-kubus .kb-box.tv-hover,.rbs-kubus .kb-box:focus-visible{transform:perspective(1400px) rotateX(-10deg) rotateY(-14deg) translateY(-14px)}
+.rbs-kubus .kb-t b{font-size:33px}.rbs-kubus .kb-t p{font-size:21px}
+/* --- Umum: tulisan huraian kad lebih mudah dibaca di TV --- */
+.rbs-bento .bt p{font-size:21px}
+.rbs-neon .nn-c b{font-size:33px}.rbs-neon .nn-c p{font-size:21px}
+.rbs-kanvas .kv-nt b{font-size:34px}.rbs-kanvas .kv-nt p{font-size:21px}
+.rbs-filem .fm-c b{font-size:40px}.rbs-filem .fm-c p{font-size:22px}
+.rbs-majalah .mj-it b{font-size:34px}.rbs-majalah .mj-it p{font-size:21px}

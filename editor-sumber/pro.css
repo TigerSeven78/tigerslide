@@ -1,0 +1,253 @@
+/* ===== PRO: tipografi profesional (dijana oleh jana_pro.py; jangan sunting tangan) ===== */
+html .rbs-bento .pill{font-size:20px}
+html .rbs-bento .pill.sm{font-size:16px}
+html .rbs-bento .k{font-size:18px}
+html .rbs-bento h1{font-size:54px}
+html .rbs-bento .hd h1{font-size:50px}
+html .rbs-bento .ld{font-size:23px}
+html .rbs-bento .hero h1{font-size:79px}
+html .rbs-bento .glyph span{font-size:168px}
+html .rbs-bento .bt>p{font-size:22px}
+html .rbs-bento .stw .st{font-size:13px}
+html .rbs-bento .cnt b{font-size:91px}
+html .rbs-bento .cnt span{font-size:24px}
+html .rbs-bento .num b{font-size:79px}
+html .rbs-bento .num .lb{font-size:24px}
+html .rbs-bento .num .src{font-size:16px}
+html .rbs-bento .msg h2{font-size:81px}
+html .rbs-bento .phd h1{font-size:58px}
+html .rbs-bento .phd p{font-size:22px}
+html .tk-top{font-size:21px}
+html .tk-hd h1{font-size:56px}
+html .tk-hd p{font-size:22px}
+html .tk-p p{font-size:21px}
+html .tk-id{font-size:18px}
+html .tk-kap{font-size:24px}
+html .tk-k{font-size:22px}
+html .tk-ct h1{font-size:79px}
+html .tk-wp .tk-p p{font-size:18px}
+html .tk-orb .blip>span{font-size:18px}
+html .tk-orb .blip b{font-size:24px}
+html .tk-p .rd{font-size:84px}
+html .tk-p .src{font-size:15px}
+html .tk-tx .who{font-size:24px}
+html .tk-msg h2{font-size:84px}
+html .tk-ls .row p{font-size:18px}
+html .tk-img .kp{font-size:22px}
+html .sp-k{font-size:20px}
+html .sp-hd h1{font-size:58px}
+html .sp-hd p{font-size:23px}
+html .sp-gi .tg{font-size:16px}
+html .sp-gi p{font-size:21px}
+html .sp-gi .rd{font-size:91px}
+html .sp-gi .src{font-size:15px}
+html .sp-oc .sp-gi b{font-size:24px}
+html .sp-oc .sp-gi p{font-size:18px}
+html .sp-bd li{font-size:24px}
+html .sp-cov h1{font-size:84px}
+html .slab .qm{font-size:112px}
+html .slab .who{font-size:24px}
+html .sp-msg h2{font-size:85px}
+html .sp-rows .sp-gi p{font-size:19px}
+html .sp-pic p{font-size:22px}
+html .fm-bab{font-size:21px}
+html .fm-cov h1{font-size:100px}
+html .fm-hd h1{font-size:71px}
+html .fm-hd.sm h1{font-size:61px}
+html .fm-c span{font-size:18px}
+html .fm-c p{font-size:23px}
+html .fm-kap{font-size:22px}
+html .fm-sh span{font-size:21px}
+html .fm-n b{font-size:105px}
+html .fm-n span{font-size:24px}
+html .fm-n em{font-size:19px}
+html .fm-q p{font-size:56px}
+html .fm-q span{font-size:22px}
+html .fm-msg h2{font-size:58px}
+html .fm-msg h2.b2{font-size:88px}
+html .fm-low h1{font-size:58px}
+html .fm-fr .no{font-size:19px}
+html .fm-fr em{font-size:18px}
+html .mj-top{font-size:19px}
+html .mj-ft{font-size:22px}
+html .mj-k{font-size:20px}
+html .mj-big{font-size:448px}
+html .mj-ct h1{font-size:90px}
+html .mj-hd h1{font-size:64px}
+html .mj-it p{font-size:22px}
+html .mj-kap{font-size:22px}
+html .mj-ph figcaption{font-size:19px}
+html .mj-n b{font-size:105px}
+html .mj-n em{font-size:19px}
+html .mj-q span{font-size:252px}
+html .mj-q p{font-size:60px}
+html .mj-q cite{font-size:22px}
+html .mj-msg h2{font-size:58px}
+html .mj-msg h2.b2{font-size:97px}
+html .mj-kd h1{font-size:85px}
+html .mj-kd p{font-size:24px}
+html .mj-ki em{font-size:24px}
+html .gm3-top{font-size:20px}
+html .gm3-k{font-size:21px}
+html .gm3-hd h1{font-size:58px}
+html .gm3-big{font-size:161px}
+html .gm3-cov h1{font-size:79px}
+html .gm3-c .no{font-size:18px}
+html .gm3-c p{font-size:22px}
+html .gm3-c.num b{font-size:84px}
+html .gm3-c.num em{font-size:18px}
+html .gm3-q p{font-size:54px}
+html .gm3-q span{font-size:21px}
+html .gm3-msg h2{font-size:54px}
+html .gm3-msg h2.b2{font-size:90px}
+html .gm3-bb p{font-size:23px}
+html .gm3-st .no{font-size:18px}
+html .gm3-st b{font-size:24px}
+html .db-lg b{font-size:23px}
+html .db-nv span{font-size:16px}
+html .db-nv b{font-size:21px}
+html .db-tp h3{font-size:24px}
+html .db-live{font-size:16px}
+html .db-pg{font-size:18px}
+html .db-w.hd p{font-size:23px}
+html .db-w.hero h1{font-size:81px}
+html .db-chip{font-size:16px}
+html .db-wt{font-size:16px}
+html .db-w.it p,html .db-w.tile p{font-size:22px}
+html .db-w.kpi b{font-size:84px}
+html .db-w.kpi em{font-size:18px}
+html .db-msgb span{font-size:22px}
+html .db-w.alert h2{font-size:54px}
+html .db-w.alert h2.b2{font-size:82px}
+html .db-w.media p{font-size:22px}
+html .db-kap{font-size:22px}
+html .lp-k{font-size:19px}
+html .lp-hd h1{font-size:56px}
+html .lp-hd p{font-size:24px}
+html .lp-sheet h1{font-size:84px}
+html .lp-pn .no{font-size:18px}
+html .lp-pn p{font-size:22px}
+html .lp-pn.num b{font-size:81px}
+html .lp-pn.num em{font-size:18px}
+html .lp-kap{font-size:21px}
+html .lp-bi li::before{font-size:19px}
+html .lp-note span{font-size:23px}
+html .lp-hf h2{font-size:54px}
+html .lp-hf h2.b2{font-size:85px}
+html .lp-ph p{font-size:22px}
+html .kv-k{font-size:20px}
+html .kv-hd h1{font-size:59px}
+html .kv-cov h1{font-size:91px}
+html .kv-nt .no{font-size:18px}
+html .kv-nt p{font-size:22px}
+html .kv-nt.num b{font-size:79px}
+html .kv-nt.num em{font-size:18px}
+html .kv-kap{font-size:22px}
+html .kv-q span{font-size:154px}
+html .kv-q p{font-size:56px}
+html .kv-q cite{font-size:23px}
+html .kv-msg h2{font-size:56px}
+html .kv-msg h2.b2{font-size:91px}
+html .kv-ph p{font-size:22px}
+html .kv-mn h1{font-size:58px}
+html .kv-mn p{font-size:24px}
+html .kb-pg{font-size:19px}
+html .kb-k{font-size:19px}
+html .kb-hd h1{font-size:59px}
+html .kb-cov h1{font-size:79px}
+html .kb-t .no{font-size:18px}
+html .kb-t p{font-size:22px}
+html .kb-t.num b{font-size:81px}
+html .kb-t.num em{font-size:18px}
+html .kb-kap{font-size:22px}
+html .kb-q span{font-size:168px}
+html .kb-q p{font-size:56px}
+html .kb-q cite{font-size:22px}
+html .kb-msg h2{font-size:58px}
+html .kb-msg h2.b2{font-size:94px}
+html .kb-ph p{font-size:22px}
+html .kb-box .no{font-size:18px}
+html .nn-hud{font-size:19px}
+html .nn-k{font-size:20px}
+html .nn-hd h1{font-size:61px}
+html .nn-cov h1{font-size:91px}
+html .nn-c .no{font-size:18px}
+html .nn-c p{font-size:22px}
+html .nn-c.num b{font-size:81px}
+html .nn-c.num em{font-size:16px}
+html .nn-c.lst li::before{font-size:19px}
+html .nn-kap{font-size:22px}
+html .nn-q p{font-size:52px}
+html .nn-q span{font-size:22px}
+html .nn-msg h2{font-size:52px}
+html .nn-msg h2.b2{font-size:88px}
+html .nn-ph p{font-size:22px}
+html .ps-ft{font-size:20px}
+html .ps-ft b{font-size:22px}
+html .ps-k{font-size:20px}
+html .ps-hd h1{font-size:77px}
+html .ps-big{font-size:364px}
+html .ps-cov h1{font-size:97px}
+html .ps-r p,html .ps-ix span{font-size:22px}
+html .ps-kap{font-size:22px}
+html .ps-n b{font-size:119px}
+html .ps-n em{font-size:19px}
+html .ps-q span{font-size:294px}
+html .ps-q p{font-size:66px}
+html .ps-q cite{font-size:24px}
+html .ps-msg h2{font-size:71px}
+html .ps-msg h2.b2{font-size:119px}
+html .ps-hd.ov h1{font-size:60px}
+html .gx-k{font-size:20px}
+html .gx-hd h1{font-size:58px}
+html .gx-cov h1{font-size:84px}
+html .gx-lb .no{font-size:16px}
+html .gx-lb p{font-size:21px}
+html .gx-kap{font-size:22px}
+html .gx-n b{font-size:84px}
+html .gx-n p{font-size:24px}
+html .gx-n em{font-size:18px}
+html .gx-q p{font-size:56px}
+html .gx-q span{font-size:22px}
+html .gx-msg h2{font-size:54px}
+html .gx-msg h2.b2{font-size:93px}
+html .gx-ph p{font-size:22px}
+html .gx-mp b{font-size:22px}
+html .gx-mp em{font-size:15px}
+html .ks-hud{font-size:18px}
+html .ks-k{font-size:21px}
+html .ks-hd h1{font-size:64px}
+html .ks-cov h1{font-size:103px}
+html .ks-no{font-size:22px}
+html .ks-c p{font-size:23px}
+html .ks-hub b{font-size:91px}
+html .ks-hub span{font-size:18px}
+html .ks-kap{font-size:22px}
+html .ks-p li::before{font-size:16px}
+html .ks-n b{font-size:84px}
+html .ks-n em{font-size:15px}
+html .ks-q .qm{font-size:84px}
+html .ks-q cite{font-size:22px}
+html .ks-msg h2.b2{font-size:85px}
+html .ks-ph p{font-size:23px}
+html .ks-mh{font-size:16px}
+html .ks-mt small{font-size:14px}
+html .ks-mc h1{font-size:56px}
+html .ks-mc p{font-size:22px}
+html .rbs-spatial .sp-gi .no{font-size:54px}
+html .rbs-spatial .sp-arc .sp-gi p{font-size:23px}
+html .rbs-spatial .sp-hd h1{font-size:60px}
+html .rbs-taktikal .tk-g .tk-p p{font-size:23px}
+html .rbs-pemuka .db-w.it p,html .rbs-pemuka .db-w.tile p{font-size:23px}
+html .rbs-lipat .lp-pn .no{font-size:91px}
+html .rbs-lipat .lp-pn p{font-size:23px}
+html .rbs-lipat .lp-bi .lp-pn .no{font-size:24px}
+html .rbs-lipat .lp-pn.mn .no{font-size:67px}
+html .rbs-galaksi .gx-lb p{font-size:22px}
+html .rbs-masa .gm3-c p{font-size:23px}
+html .rbs-kubus .kb-t p{font-size:23px}
+html .rbs-bento .bt p{font-size:23px}
+html .rbs-neon .nn-c p{font-size:23px}
+html .rbs-kanvas .kv-nt p{font-size:23px}
+html .rbs-filem .fm-c p{font-size:24px}
+html .rbs-majalah .mj-it p{font-size:23px}

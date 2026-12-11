@@ -1,0 +1,18 @@
+/* ===== BRAND KIT pada slaid ===== */
+.tb{z-index:6}
+.tb .lg-u{display:block;height:58px;width:auto;max-width:200px;object-fit:contain;flex:none}
+.tb .lg-m{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:800;font-size:21px;letter-spacing:.03em;box-shadow:0 0 0 2.5px var(--gold);flex:none}
+.tb b{white-space:nowrap}
+/* reka bentuk: cip jenama kecil pada menu & tajuk bab sahaja */
+body.rbs .tb{display:none}
+body.rbs #stage:has(.slaid.aktif.rb-_papan) .tb,body.rbs #stage:has(.slaid.aktif.rb-tajuk) .tb{display:flex;top:24px;bottom:auto;right:auto;left:50%;translate:-50% 0;gap:10px;padding:7px 16px 7px 7px;border-radius:40px;
+  background:color-mix(in srgb,var(--p-card,#fff) 82%,transparent);border:1px solid color-mix(in srgb,var(--p-ink,#0e1525) 14%,transparent);
+  box-shadow:0 10px 30px -14px rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:jnMasuk .8s .5s both cubic-bezier(.2,.8,.2,1)}
+body.rbs .tb .lg,body.rbs .tb .lg-m{width:38px;height:38px;font-size:14px}
+body.rbs .tb .lg-u{height:38px;max-width:130px}
+body.rbs .tb.tb-u{padding-left:12px}
+body.rbs .tb b{font-size:16px;color:var(--p-ink,#0e1525);letter-spacing:.02em}
+body.rbs .tb span{font-size:9.5px;letter-spacing:.32em;color:var(--p-mut,#667085)}
+body.rbs .tb b+span{margin-top:1px}
+body.rbs .tb div{display:flex;flex-direction:column;line-height:1.15}
+@keyframes jnMasuk{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
