@@ -28,5 +28,17 @@ await ujian('IndexedDB memulihkan draf bila localStorage hilang + sejarah versi'
   pasti(await pg.evaluate(()=>document.querySelectorAll('#vsIsi .vs-r').length>=1),'tiada versi');await c.close();});
 await ujian('Skrin pembuka dibuka & ditutup (Esc)',async()=>{const c=await b.newContext();const pg=await c.newPage();await pg.goto(URL+'?pembuka=1');await tunggu(2600);
   pasti(await pg.evaluate(()=>!document.getElementById('pembuka').hidden),'tidak dibuka');await pg.keyboard.press('Escape');await tunggu(800);pasti(await pg.evaluate(()=>document.getElementById('pembuka').hidden),'tidak ditutup');await c.close();});
+await ujian('Satu fungsi satu tempat: bar atas ringkas, Gaya, Tambah slaid, Bahan',async()=>{const {pg,er,c}=await halaman(b);
+  const top=await pg.evaluate(()=>[...document.querySelectorAll('.top button,.top summary')].filter(e=>e.offsetWidth>0).map(e=>e.id));
+  pasti(!['bBuka','bReka','bGambar'].some(x=>top.includes(x)),'butang bertindih masih ada: '+top.join(','));pasti(top.includes('bMula')&&top.includes('bKatalog'),'Bahan/Gaya tiada');
+  pasti(await pg.evaluate(()=>document.getElementById('tabs').hidden&&document.getElementById('rules').hidden&&document.getElementById('bMain').hidden),'tab/peraturan/main lama masih kelihatan');
+  const n=await pg.evaluate(()=>TS_UJI.S().slaid.length);await pg.click('#bTambah');await tunggu(1500);
+  pasti(await pg.evaluate(()=>!document.getElementById('mKatalog').hidden&&document.querySelector('[data-kt=sa]').getAttribute('aria-selected')==='true'),'Tambah slaid tidak buka Gaya → Susun atur');
+  await pg.click('#ktG .kt-k[data-k=grid] [data-ktg="3"]');await tunggu(500);pasti(await pg.evaluate(n=>TS_UJI.S().slaid.length===n+1,n),'slaid tidak ditambah');
+  await pg.click('#bKatalog');await tunggu(800);for(const [t,x] of [['rb','rb'],['bn','bn'],['jn','jn']]){await pg.click('[data-kt='+t+']');await tunggu(300);
+    pasti(await pg.evaluate(x=>{const w=document.querySelector('#ktExt [data-ext='+x+']');return w&&!w.hidden&&!document.getElementById('ktExt').hidden;},x),'tetapan '+x+' tiada dalam Gaya');}
+  await pg.keyboard.press('Escape');await pg.click('#ktG').catch(()=>{});await pg.evaluate(()=>document.querySelectorAll('.mdl:not([hidden]) [data-tutup]').forEach(x=>x.click()));await tunggu(300);
+  await pg.click('#bMula');await tunggu(600);pasti(await pg.evaluate(()=>!document.getElementById('mAjaib').hidden&&!!document.getElementById('ajBukaFail')),'Bahan tidak buka');
+  pasti(!er.length,er.join('; '));await c.close();});
 await b.close();
 hasil.forEach(h=>console.log(h[0].padEnd(6),h[1]));const g=hasil.filter(h=>h[0]==='GAGAL').length;console.log('\n'+(hasil.length-g)+' lulus, '+g+' gagal');process.exit(g?1:0);})();

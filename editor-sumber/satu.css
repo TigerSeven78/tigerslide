@@ -1,0 +1,15 @@
+/* ===== satu fungsi, satu tempat ===== */
+#tabs[hidden]{display:none!important}
+.gs-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 12px;padding:8px 10px;border:1px solid var(--ds-border,#DCE2E9);border-radius:8px;background:var(--ds-surface2,#F7F9FB);font-size:12px;color:var(--ds-text2,#5b6675)}
+.gs-row[hidden]{display:none}
+.gs-row .btn{flex:none}
+.kt-ext{margin:0 0 12px;padding:12px 14px;border:1px solid var(--ds-border,#DCE2E9);border-radius:8px;background:var(--ds-surface,#fff);max-height:none}
+.kt-ext[hidden],.kt-ext [hidden]{display:none!important}
+.kt-ext h2{font-size:13px;margin:0 0 8px}
+.kt-ext .jn-w{margin:0;padding:0;border:0}
+.kt-g[hidden]{display:none!important}
+#mKatalog .kt-box{max-height:92vh;overflow:auto}
+html.ds-gelap .gs-row,html.ds-gelap .kt-ext{background:#1b2433;border-color:#2c3a4f}
+/* bar atas kini lebih ringkas: label Bahan sentiasa kelihatan */
+@media (min-width:1181px){.top #bMula .tx{display:inline!important}}
+.gs-row span{line-height:1.35}

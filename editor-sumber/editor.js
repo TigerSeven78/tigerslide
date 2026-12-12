@@ -38,13 +38,18 @@ $('list').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' 
 var insp=$('insp');
 function tab(t){insp.dataset.tab=t;[].forEach.call(document.querySelectorAll('#tabs [data-tab]'),function(b){b.setAttribute('aria-selected',String(b.dataset.tab===t));});try{localStorage.setItem('ts-ed-tab',t);}catch(e){}}
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab);});
-try{tab(localStorage.getItem('ts-ed-tab')||'isi');}catch(e){tab('isi');}
+/* satu tempat sahaja: gaya slaid & tetapan dek kini dalam butang Gaya; panel kanan = isi slaid */
+tab('isi');$('tabs').hidden=true;
 var borang0=borang;
 borang=function(){borang0();var f=$('form'),n=0;[].forEach.call(f.children,function(c){if(n<3&&c.classList.contains('fld')&&c.querySelector('.gm')){c.classList.add('g-gaya');n++;}});
-  var s=S.slaid[S.cur];$('fTitle').textContent=s?'Slaid '+(S.cur+1)+' · '+JN[s.j]:'Isi slaid';};
+  var s=S.slaid[S.cur];$('fTitle').textContent=s?'Slaid '+(S.cur+1)+' · '+JN[s.j]:'Isi slaid';
+  var r=$('gsRow');if(!r){r=document.createElement('div');r.id='gsRow';r.className='gs-row';r.innerHTML='<span id="gsTx"></span><button type="button" class="btn kecil" id="gsBtn">Ubah gaya</button>';$('fTitle').parentNode.insertBefore(r,$('fTitle').nextSibling);
+    $('gsBtn').addEventListener('click',function(){if(window.TS_KATALOG)TS_KATALOG('sa');});}
+  r.hidden=!s;if(s)$('gsTx').textContent='Gerakan: '+(GM[s.gm||'naik']||'')+' · Bunyi: '+(BN[s.bn||'lembut']||'');};
 
 /* --- tambah slaid (modal susun atur) --- */
-$('bTambah').addEventListener('click',function(){buka('mTambah');});
+function bukaTambah(){if(window.TS_KATALOG)TS_KATALOG('sa');else buka('mTambah');}
+$('bTambah').addEventListener('click',bukaTambah);
 $('add').addEventListener('click',function(e){if(e.target.closest('[data-j]'))tutup('mTambah');});
 $('tTutup').addEventListener('click',function(){tutup('mTambah');});
 
@@ -70,7 +75,7 @@ document.addEventListener('keydown',function(e){
   if(taip||m||document.querySelector('.mdl:not([hidden])'))return;
   if((e.key==='ArrowDown'||e.key==='ArrowRight')&&S.cur<S.slaid.length-1){e.preventDefault();S.cur++;semua();}
   else if((e.key==='ArrowUp'||e.key==='ArrowLeft')&&S.cur>0){e.preventDefault();S.cur--;semua();}
-  else if(e.key==='n'||e.key==='N'){e.preventDefault();buka('mTambah');}
+  else if(e.key==='n'||e.key==='N'){e.preventDefault();bukaTambah();}
   else if(e.key==='/'){e.preventDefault();$('aiQ').focus();}
 });
 
@@ -84,7 +89,7 @@ $('dNama').addEventListener('keydown',function(e){if(e.key==='Enter')this.blur()
 $('aiF2').addEventListener('submit',async function(e){
   e.preventDefault();var q=$('aiQ').value.trim();if(!q)return;
   aiPasang();
-  if(!sampleFn){stat('AI belum disambung. Sambungkan pelayan AI dalam Mula Baharu → Sambungan AI Claude. Arahan anda disimpan dalam kotak.','bad');return;}
+  if(!sampleFn){stat('AI belum disambung. Sambungkan pelayan AI dalam Bahan → Sambungan AI Claude. Arahan anda disimpan dalam kotak.','bad');return;}
   var s=S.slaid[S.cur],btn=$('aiGo');btn.disabled=true;btn.textContent='Menjana…';
   try{
     var o=await sampleFn.json(ARAHAN_NOTA+'ARAHAN PENGGUNA UNTUK SLAID INI: '+q+'\n\nISI SLAID SEMASA (JSON):\n'+JSON.stringify(s,function(k,v){return (k==='img'||k==='vid')?undefined:v;}).slice(0,8000));

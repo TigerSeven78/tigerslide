@@ -1,6 +1,8 @@
 /* ===== BAHASA: BM / English untuk antara muka editor ===== */
 (function(){
 var EN={
+'Bahan':'Materials','Gaya':'Style','Main & cuba':'Play & try','Tambah slaid baharu':'Add as new slide','Tukar slaid ini':'Change this slide','Jenama':'Brand','Ubah gaya':'Change style','Pustaka gambar':'Image library','Buka fail TigerSlide (.html)':'Open TigerSlide file (.html)',
+'Satu tempat untuk semua rupa pembentangan: reka bentuk, tema, susun atur, gerakan, bunyi, kesan dan jenama. Ketik kad untuk pratonton, tekan Guna untuk pakai.':'One place for the whole look: design, theme, layout, motion, sound, effects and brand. Tap a card to preview, press Use to apply.',
 'Tetapkan permulaan bahagian':'Set section starts','Mula bahagian di sini':'Start a section here','✓ Mula bahagian':'✓ Section start','Bahagian 1':'Section 1',
 'Gambar':'Images','Katalog':'Catalogue','Pustaka gambar':'Image library','Katalog TigerSlide':'TigerSlide Catalogue','Katalog semua pilihan':'Catalogue of all options',
 'Semua pilihan dalam satu tempat. Setiap pilihan ada kod. Ketik atau tuding kad untuk main pratonton dengan slaid anda, tekan Guna untuk pakai.':'Every option in one place, each with a code. Tap or hover a card to preview with your slide, press Use to apply.',
