@@ -291,3 +291,16 @@ html{--px:0;--py:0}
 /* domino 3D: blok berketebalan */
 .tz-blok::before{content:'';position:absolute;inset:0;border-radius:10px;transform:translateZ(-18px);background:#9fb0cc}
 .tz-dom{transform-style:preserve-3d;transform:rotateX(8deg)}
+/* ilustrasi terbina */
+.tz-ilus svg{width:100%;height:100%;display:block;overflow:visible}
+.tz-ilus{filter:drop-shadow(0 30px 40px rgba(14,42,108,.28))}
+.slaid.aktif .tz-ilus{animation:tzIlus 1.4s .5s cubic-bezier(.2,.8,.2,1) both,tzApung 6s 2s ease-in-out infinite}
+@keyframes tzIlus{from{opacity:0;transform:translateY(60px) rotateY(-30deg) scale(.85)}}
+@keyframes tzApung{50%{transform:translateY(-14px) rotateY(6deg)}}
+.tz-ilus.bab{position:absolute;right:150px;top:250px;width:560px;height:560px;z-index:1;translate:calc(var(--px)*-30px) calc(var(--py)*-20px)}
+.b-bab .tz-bnum{right:auto;left:900px;opacity:.7}
+.b-bab .tz-bab{width:1000px}
+.tz-ilw{display:grid;place-items:center;background:linear-gradient(165deg,rgba(255,255,255,.6),rgba(220,230,248,.35))}
+.tz-ilw .tz-ilus{width:400px;height:400px}
+.tz-ilus.tz-ilai{display:flex;align-items:center;justify-content:center}
+.tz-ilus.tz-ilai img{width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -20px rgba(16,32,70,.45)}

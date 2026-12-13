@@ -20,3 +20,9 @@ html.ds-gelap .gs-row,html.ds-gelap .kt-ext{background:#1b2433;border-color:#2c3
 .bk-w span{font-weight:600;color:var(--ds-text,#172438)}
 .bk-w select{flex:1;min-width:0;height:32px;border-radius:6px;border:1px solid var(--ds-border,#DCE2E9);background:var(--ds-surface,#fff);color:inherit;padding:0 8px;font:inherit}
 .gs-row{flex-wrap:wrap}.gs-row .bk-w{flex:1 1 100%}
+/* Jana: tajuk + isi */
+.ajtajuk{width:100%;height:46px;margin:6px 0 10px;padding:0 14px;border-radius:8px;border:1px solid var(--ds-border,#DCE2E9);font:600 17px/1 var(--ds-font,Inter,sans-serif);color:var(--ds-text,#172438);background:var(--ds-surface,#fff)}
+.ajtajuk:focus{outline:none;border-color:var(--ds-primary,#2563EB);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+#mAjaib #ajTeks{min-height:180px}
+.ajlain{margin-top:10px;font-size:13px}.ajlain summary{cursor:pointer;color:var(--ds-text2,#5b6675);padding:6px 0}
+.ajlain .ajzon{margin-top:6px}

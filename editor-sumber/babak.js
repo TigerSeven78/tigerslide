@@ -63,7 +63,7 @@ B.menu=function(s,i,lk){var L=menuL(),hf=Math.ceil(L.length/2),A='',C='';
   L.forEach(function(x,k){var b='<button class="tz-mi" data-rbke="'+(k+1)+'" style="--i:'+k+'"><span>'+N2(k)+'</span><b>'+E(namaSlaid(x))+'</b><small>'+E(BABAK[pilih(x,k+1)]||'')+'</small></button>';if(k<hf)A+=b;else C+=b;});
   return W(null,i,'<div class="tz-menu"><div class="tz-g tz-mp l">'+A+'</div><div class="tz-g tz-mc"><span class="tz-k"><i></i>Agenda</span><h1>'+E(nama()||'Pembentangan')+'</h1>'+pod('kecil')+'<p>Pilih panel untuk masuk · Home kembali ke menu</p></div><div class="tz-g tz-mp r">'+C+'</div></div>','b-menu');};
 /* 3. tajuk bab */
-B.bab=function(s,i,lk){var n=nom(i);return W(s,i,'<div class="tz-bnum">'+N2(Math.max(0,n))+'</div><div class="tz-bab"><div class="tz-g"><span class="tz-k"><i></i>'+E(s.k||'')+'</span><h1>'+TT(s)+'</h1><div class="tz-gold"></div>'+(s.lead?'<p'+lk()+'>'+E(s.lead)+'</p>':'')+'</div></div>','b-bab');};
+B.bab=function(s,i,lk){var n=nom(i);return W(s,i,ilusApa(s,'bab')+'<div class="tz-bnum">'+N2(Math.max(0,n))+'</div><div class="tz-bab"><div class="tz-g"><span class="tz-k"><i></i>'+E(s.k||'')+'</span><h1>'+TT(s)+'</h1><div class="tz-gold"></div>'+(s.lead?'<p'+lk()+'>'+E(s.lead)+'</p>':'')+'</div></div>','b-bab');};
 /* 4. gunung ais */
 B.ais=function(s,i,lk){var it=senaraiItem(s).slice(0,10),n=it.length,a=Math.max(1,Math.round(n/3)),A='',C='';
   it.forEach(function(c,k){var h='<div class="tz-g tz-ic tz-f" style="--i:'+(k<a?k:k-a)+'"'+lk()+'><span>'+N2(k)+'</span><div><b>'+E(c.t)+'</b>'+(c.d?'<p>'+E(c.d)+'</p>':'')+'</div></div>';if(k<a)A+=h;else C+=h;});
@@ -101,6 +101,7 @@ B.tutup=function(s,i,lk){var t1=s.j==='petikan'?(s.q||''):(s.l1||''),t2=s.j==='p
 B.kaca=function(s,i,lk){var it=senaraiItem(s).slice(0,8),n=it.length,h='',ang=s.j==='angka';
   it.forEach(function(c,k){h+='<div class="tz-g tz-f tz-kd'+(c.sorot?' hot':'')+'" style="--i:'+k+'"'+lk()+'>'+(ang?'<b class="tz-nm">'+num(c)+'<small>'+E(c.u||'')+'</small></b><p>'+E(c.t)+'</p>'+(c.src?'<em>SUMBER: '+E(c.src)+'</em>':''):'<span class="no">'+(c.tg?E(c.tg):N2(k))+'</span><b>'+E(c.t)+'</b>'+(c.d?'<p>'+E(c.d)+'</p>':'')+stw(c))+'</div>';});
   var img=s.j==='skrin'&&s.img?'<div class="tz-g tz-shot tz-f"><img src="'+s.img+'" alt=""></div>':'';
+  if(!img&&n<=3&&!(s.gb&&s.gb.img)){var ik=(s.ilusImg&&!s.ilus)||ilusPilih(s);if(ik)img='<div class="tz-g tz-shot tz-ilw">'+ilusApa(s)+'</div>';}
   return W(s,i,hd(s)+'<div class="tz-kad'+(img?' ada-img':'')+'">'+img+'<div class="tz-kg" style="--c:'+(img?1:(n>4?(n>6?4:3):Math.max(1,n)))+'">'+h+'</div></div>'+(s.kap?'<p class="tz-kap">'+kapHtml(s.kap)+'</p>':''),'b-kaca');};
 B.gambar=function(s,i,lk){return W(s,i,((s.t||s.e)?hd(s):'')+'<div class="tz-g tz-pic">'+(s.img?'<img src="'+s.img+'" alt="">':'<span>Gambar</span>')+(s.kap?'<p>'+kapHtml(s.kap)+'</p>':'')+'</div>','b-kaca');};
 var R={};
@@ -116,7 +117,12 @@ var b0=borang;
 borang=function(){b0.apply(this,arguments);var r=$('gsRow'),s=S.slaid[S.cur];if(!r)return;var w=$('bkW');
   if(!w){w=document.createElement('label');w.id='bkW';w.className='bk-w';w.innerHTML='<span>Babak</span><select id="bkSel" aria-label="Babak gerakan"></select>';r.appendChild(w);
     w.querySelector('select').addEventListener('change',function(){var s=S.slaid[S.cur];if(!s)return;if(this.value)s.bk=this.value;else delete s.bk;semua(true);stat('Babak slaid '+(S.cur+1)+': '+BABAK[pilih(s,S.cur)]+'.','ok');});}
-  var on=(S.tetapan&&S.tetapan.rbs)==='tsk3d',L=on&&s?babakBoleh(s):[];w.hidden=!L.length;if(!L.length)return;
+  var on=(S.tetapan&&S.tetapan.rbs)==='tsk3d',L=on&&s?babakBoleh(s):[];w.hidden=!L.length;
+  var v=$('ilW');if(!v){v=document.createElement('label');v.id='ilW';v.className='bk-w';v.innerHTML='<span>Ilustrasi</span><select id="ilSel" aria-label="Ilustrasi"></select>';r.appendChild(v);
+    v.querySelector('select').addEventListener('change',function(){var s=S.slaid[S.cur];if(!s)return;if(this.value)s.ilus=this.value;else delete s.ilus;semua(true);});}
+  var bolehIl=on&&s&&(s.j==='tajuk'||((s.j==='grid'||s.j==='skrin')&&!s.img));v.hidden=!bolehIl;
+  if(bolehIl){var a0=s.ilus;delete s.ilus;var au=ilusPilih(s);if(a0)s.ilus=a0;$('ilSel').innerHTML='<option value="">Automatik: '+esc(au)+'</option>'+Object.keys(ILUS).map(function(k){return '<option value="'+k+'"'+(s.ilus===k?' selected':'')+'>'+k+'</option>';}).join('')+'<option value="tiada"'+(s.ilus==='tiada'?' selected':'')+'>Tiada ilustrasi</option>';}
+  if(!L.length)return;
   var auto=pilihAuto(s,S.cur);
   $('bkSel').innerHTML='<option value="">Automatik: '+esc(BABAK[auto]||'')+'</option>'+L.map(function(k){return '<option value="'+k+'"'+(s.bk===k?' selected':'')+'>'+esc(BABAK[k])+'</option>';}).join('');};
 })();

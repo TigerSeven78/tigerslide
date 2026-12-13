@@ -94,7 +94,7 @@ function ajL(l){[].forEach.call(document.querySelectorAll('#mAjaib [data-al]'),f
   [].forEach.call(document.querySelectorAll('#mAjaib [data-ls]'),function(x){x.classList.toggle('on',+x.dataset.ls<=l);});
   $('ajTeruskan').hidden=l!==1;$('ajSiap').hidden=l!==3;$('ajUndur').hidden=l!==3;AJ.l=l;}
 function ajSenarai(){var ul=$('ajFail');ul.innerHTML=AJ.fail.map(function(f,i){return '<li><span>'+esc(f.name)+'</span><button type="button" class="ib" data-rm="'+i+'" aria-label="Buang"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>';}).join('');$('ajZon').classList.toggle('ada',AJ.fail.length>0);}
-function bukaAjaib(){AJ={fail:[],hasil:[],P:{rbs:(S.tetapan&&S.tetapan.rbs)||'tsk3d',tema:(S.tetapan&&S.tetapan.reka)||'korporat'}};$('ajTeks').value='';ajSenarai();ajL(1);
+function bukaAjaib(){AJ={fail:[],hasil:[],P:{rbs:(S.tetapan&&S.tetapan.rbs)||'tsk3d',tema:(S.tetapan&&S.tetapan.reka)||'korporat'}};$('ajTeks').value='';if($('ajTajuk'))$('ajTajuk').value='';ajSenarai();ajL(1);
   if($('aiF')&&$('aiF').parentNode!==$('ajAi'))$('ajAi').appendChild($('aiF'));try{aiStatus();}catch(e){}
   $('ajGanti').checked=!S.slaid.length||S.slaid.every(function(x){return /CONTOH/i.test(JSON.stringify(x));});buka('mAjaib');}
 bukaMula=bukaAjaib;
@@ -102,29 +102,33 @@ $('fAj').addEventListener('change',function(){AJ.fail=AJ.fail.concat([].slice.ca
 $('ajFail').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b){e.preventDefault();AJ.fail.splice(+b.dataset.rm,1);ajSenarai();}});
 ['dragover','dragenter'].forEach(function(ev){$('ajZon').addEventListener(ev,function(e){e.preventDefault();this.classList.add('seret');});});
 ['dragleave','drop'].forEach(function(ev){$('ajZon').addEventListener(ev,function(e){e.preventDefault();this.classList.remove('seret');if(ev==='drop'){AJ.fail=AJ.fail.concat([].slice.call(e.dataTransfer.files||[]));ajSenarai();}});});
-$('ajContoh').addEventListener('click',function(){$('ajTeks').value='# Taklimat Projek Bilik Darjah Pintar\nObjektif: meningkatkan penglibatan murid melalui teknologi.\n## Masalah semasa\n- Murid cepat hilang fokus\n- Bahan mengajar tidak interaktif\n- Guru sukar memantau kemajuan\n## Penyelesaian\n- Paparan interaktif di setiap kelas\n- Kuiz digital masa nyata\n- Laporan kemajuan automatik\n## Langkah pelaksanaan\n1. Kajian keperluan\n2. Projek rintis 3 kelas\n3. Latihan guru\n4. Perluasan ke semua kelas\n## Mesej utama\nTeknologi yang betul menjadikan setiap murid lebih bersedia.';});
+$('ajContoh').addEventListener('click',function(){if($('ajTajuk'))$('ajTajuk').value='Taklimat Projek Bilik Darjah Pintar';$('ajTeks').value='Objektif: meningkatkan penglibatan murid melalui teknologi.\n## Masalah semasa\n- Murid cepat hilang fokus\n- Bahan mengajar tidak interaktif\n- Guru sukar memantau kemajuan\n## Penyelesaian\n- Paparan interaktif di setiap kelas\n- Kuiz digital masa nyata\n- Laporan kemajuan automatik\n## Langkah pelaksanaan\n1. Kajian keperluan\n2. Projek rintis 3 kelas\n3. Latihan guru\n4. Perluasan ke semua kelas\n## Mesej utama\nTeknologi yang betul menjadikan setiap murid lebih bersedia.';});
 function jenisNota(f){var e=(f.name.split('.').pop()||'').toLowerCase();return /^(docx|txt|md)$/.test(e);}
 $('ajTeruskan').addEventListener('click',async function(){
   if(AJ.l!==1)return;
-  var t=$('ajTeks').value.trim(),senarai_=AJ.fail.slice();
-  if(t)senarai_.unshift(new File([t],'nota-ditampal.txt',{type:'text/plain'}));
-  if(!senarai_.length){$('ajMsg').textContent='Muat naik fail atau tampal teks dahulu. Tekan "Cuba contoh" jika mahu lihat cara ia berfungsi.';return;}
+  var t=$('ajTeks').value.trim(),tj=($('ajTajuk')&&$('ajTajuk').value.trim())||'',senarai_=AJ.fail.slice();aiPasang();
+  if(!t&&tj&&!senarai_.length){if(sampleFn)t='Tajuk pembentangan: '+tj+'\nSediakan isi pembentangan yang tersusun untuk tajuk ini. Jangan reka angka, statistik atau nama; tulis [ANGKA] jika perlu.';
+    else{$('ajMsg').textContent='Tanpa sambungan AI, TigerSlide perlukan isi. Tampal nota atau senarai perkara di bawah tajuk.';return;}}
+  if(t)senarai_.unshift(new File([(tj&&!/^\s*#/.test(t)?'# '+tj+'\n':'')+t],'nota-ditampal.txt',{type:'text/plain'}));
+  if(!senarai_.length){$('ajMsg').textContent='Tulis tajuk dan isi dahulu. Tekan "Cuba contoh" jika mahu lihat cara ia berfungsi.';return;}
+  AJ.tajuk=tj;
   $('ajMsg').textContent='';ajL(2);aiPasang();salahLuar=[];caraBaca='';var hasil=[],salah=[];
   for(var i=0;i<senarai_.length;i++){var f=senarai_[i];$('ajProg').textContent='Membaca '+(i+1)+' / '+senarai_.length+': '+f.name;$('ajBar').style.width=Math.round((i+.3)/senarai_.length*100)+'%';
     try{CARA='tukar';var r=jenisNota(f)?await notaKeSlaid(f):await importSatu(f);if(r&&r.length)hasil=hasil.concat(r);else salah.push('Tiada isi dalam "'+f.name+'".');}
     catch(e){if(e&&e.code==='batal')continue;salah.push((e&&e.message)||('"'+f.name+'" tidak dapat dibaca.'));}}
   CARA='';$('ajBar').style.width='100%';
   if(!hasil.length){ajL(1);$('ajMsg').textContent='Tiada slaid dapat dijana. '+salah.join(' ');return;}
+  if(AJ.tajuk&&hasil[0]&&!(hasil[0].j==='tajuk'&&hasil[0].t&&hasil[0].t.indexOf(AJ.tajuk.split(' ')[0])>=0)){var tj0={id:uid(),j:'tajuk',k:'',t:AJ.tajuk,e:'',lead:'',gm:'naik',bn:'loceng'};hasil.unshift(tj0);}
   AJ.hasil=hasil;AJ.salah=salah.concat(salahLuar);
-  $('ajJum').textContent=hasil.length+' slaid siap dibaca'+(caraBaca?' ('+caraBaca+')':'')+'. Pilih reka bentuk:';
-  ajL(3);duaGaleri2($('ajG'),$('ajT'),hasil,AJ.P);
+  /* proaktif: terus siap dengan reka bentuk lalai (tukar kemudian dalam Gaya) */
+  $('ajSiap').click();
 });
 $('ajUndur').addEventListener('click',function(){hentiSemua();ajL(1);});
 $('ajSiap').addEventListener('click',function(){hentiSemua();var D=RB[AJ.P.tema];gayakan(D,AJ.hasil,0);
   if($('ajGanti').checked){S.slaid=AJ.hasil;S.cur=0;}else{var at=S.slaid.length;S.slaid=S.slaid.concat(AJ.hasil);S.cur=at;}
-  S.tetapan=Object.assign({},S.tetapan||{},tetapanRB(D,AJ.P.tema,AJ.P.rbs));tetapan();tutup('mAjaib');semua(true);rbLabel();
+  S.tetapan=Object.assign({},S.tetapan||{},tetapanRB(D,AJ.P.tema,AJ.P.rbs));if(AJ.tajuk&&$('ajGanti').checked){S.nama=AJ.tajuk;if($('dNama'))$('dNama').value=AJ.tajuk;}tetapan();tutup('mAjaib');semua(true);rbLabel();
   setTimeout(function(){pratonton(true);},250);
-  stat('Siap! '+AJ.hasil.length+' slaid dalam tema '+D.n+' + '+RBX[AJ.P.rbs].n+'. Semak fakta setiap slaid, kemudian tekan Tayang.'+(AJ.salah.length?' '+AJ.salah.join(' '):''),AJ.salah.length?'':'ok');});
+  stat('Siap! '+AJ.hasil.length+' slaid dengan reka bentuk '+RBX[AJ.P.rbs].n+'. Babak 3D dan ilustrasi dipilih automatik. Semak fakta, kemudian tekan Tayang. Tukar rupa dalam Gaya.'+(AJ.salah.length?' '+AJ.salah.join(' '):''),AJ.salah.length?'':'ok');});
 $('ajBatal').addEventListener('click',function(){hentiSemua();tutup('mAjaib');});
 rbLabel();
 /* --- teks/nota tanpa AI: pecah ikut tajuk #, senarai bernombor = tangga, 'mesej' = mesej utama --- */
