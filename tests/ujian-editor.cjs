@@ -40,5 +40,12 @@ await ujian('Satu fungsi satu tempat: bar atas ringkas, Gaya, Tambah slaid, Baha
   await pg.keyboard.press('Escape');await pg.click('#ktG').catch(()=>{});await pg.evaluate(()=>document.querySelectorAll('.mdl:not([hidden]) [data-tutup]').forEach(x=>x.click()));await tunggu(300);
   await pg.click('#bMula');await tunggu(600);pasti(await pg.evaluate(()=>!document.getElementById('mAjaib').hidden&&!!document.getElementById('ajBukaFail')),'Bahan tidak buka');
   pasti(!er.length,er.join('; '));await c.close();});
+await ujian('TigerScan Kaca 3D: babak dipilih automatik ikut isi + pemilih babak',async()=>{
+  const dek=JSON.stringify({nama:'Uji',tetapan:{rbs:'tsk3d',reka:'korporat',sfx:false},cur:0,slaid:[{id:'a',j:'tajuk',t:'Uji'},{id:'b',j:'grid',t:'Kesan',kad:[{t:'Satu menyebabkan dua'},{t:'Dua'},{t:'Tiga'}]},{id:'c',j:'orbit',t:'Ekosistem',it:[{t:'A'},{t:'B'},{t:'C'}]},{id:'d',j:'mesej',l1:'Akhir',l2:'Tamat'}]});
+  const {pg,er,c}=await halaman(b,dek);const bk=await pg.evaluate(()=>TS_UJI.S().slaid.map((s,i)=>TS_BABAK(s,i+1)).join(','));
+  pasti(bk==='depan,domino,orbit,tutup','babak salah: '+bk);
+  await pg.click('#bTayang');await tunggu(1500);const f=pg.frameLocator('#show iframe');
+  pasti(await f.locator('section[data-babak=orbit]').count()===1,'tiada babak orbit dalam tayangan');
+  pasti(await pg.evaluate(()=>!!document.getElementById('bkSel')),'pemilih babak tiada');pasti(!er.length,er.join('; '));await c.close();});
 await b.close();
 hasil.forEach(h=>console.log(h[0].padEnd(6),h[1]));const g=hasil.filter(h=>h[0]==='GAGAL').length;console.log('\n'+(hasil.length-g)+' lulus, '+g+' gagal');process.exit(g?1:0);})();

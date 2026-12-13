@@ -94,7 +94,7 @@ function ajL(l){[].forEach.call(document.querySelectorAll('#mAjaib [data-al]'),f
   [].forEach.call(document.querySelectorAll('#mAjaib [data-ls]'),function(x){x.classList.toggle('on',+x.dataset.ls<=l);});
   $('ajTeruskan').hidden=l!==1;$('ajSiap').hidden=l!==3;$('ajUndur').hidden=l!==3;AJ.l=l;}
 function ajSenarai(){var ul=$('ajFail');ul.innerHTML=AJ.fail.map(function(f,i){return '<li><span>'+esc(f.name)+'</span><button type="button" class="ib" data-rm="'+i+'" aria-label="Buang"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>';}).join('');$('ajZon').classList.toggle('ada',AJ.fail.length>0);}
-function bukaAjaib(){AJ={fail:[],hasil:[],P:{rbs:(S.tetapan&&S.tetapan.rbs)||'bento',tema:(S.tetapan&&S.tetapan.reka)||'korporat'}};$('ajTeks').value='';ajSenarai();ajL(1);
+function bukaAjaib(){AJ={fail:[],hasil:[],P:{rbs:(S.tetapan&&S.tetapan.rbs)||'tsk3d',tema:(S.tetapan&&S.tetapan.reka)||'korporat'}};$('ajTeks').value='';ajSenarai();ajL(1);
   if($('aiF')&&$('aiF').parentNode!==$('ajAi'))$('ajAi').appendChild($('aiF'));try{aiStatus();}catch(e){}
   $('ajGanti').checked=!S.slaid.length||S.slaid.every(function(x){return /CONTOH/i.test(JSON.stringify(x));});buka('mAjaib');}
 bukaMula=bukaAjaib;

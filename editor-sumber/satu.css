@@ -13,3 +13,10 @@ html.ds-gelap .gs-row,html.ds-gelap .kt-ext{background:#1b2433;border-color:#2c3
 /* bar atas kini lebih ringkas: label Bahan sentiasa kelihatan */
 @media (min-width:1181px){.top #bMula .tx{display:inline!important}}
 .gs-row span{line-height:1.35}
+
+/* pratonton editor (semua langkah dipaparkan): tunjuk keadaan akhir babak */
+.bk-w{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px}
+.bk-w[hidden]{display:none}
+.bk-w span{font-weight:600;color:var(--ds-text,#172438)}
+.bk-w select{flex:1;min-width:0;height:32px;border-radius:6px;border:1px solid var(--ds-border,#DCE2E9);background:var(--ds-surface,#fff);color:inherit;padding:0 8px;font:inherit}
+.gs-row{flex-wrap:wrap}.gs-row .bk-w{flex:1 1 100%}
